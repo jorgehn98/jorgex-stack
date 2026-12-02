@@ -1,6 +1,6 @@
 # Compatibilidad con skills.sh
 
-`skills.sh` es la CLI (y el catálogo) de skills individuales de [skills.sh](https://skills.sh). Stack publica en su propio repositorio el archivo `skills.sh.json` para que la página del repositorio agrupe las veintidós skills por categoría y la ruta de búsqueda quede explícita, sin crear un segundo repositorio ni un canal de instalación propio.
+`skills.sh` es la CLI (y el catálogo) de skills individuales de [skills.sh](https://skills.sh). Stack publica en su propio repositorio el archivo `skills.sh.json` para que la página del repositorio agrupe las veintitrés skills por categoría y la ruta de búsqueda quede explícita, sin crear un segundo repositorio ni un canal de instalación propio.
 
 ## Hechos verificados
 

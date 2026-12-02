@@ -31,4 +31,4 @@ Run only on explicit request. A retrospective is not a phase after every task.
 
 ## Output
 
-The few changes most likely to help, each with its evidence, expected benefit and uncertainty. For an escape, the smallest change that would have caught it, or none when no cheap one exists. Proposals need normal approval before implementation.
+The few changes most likely to help, each with its evidence, expected benefit and uncertainty. For an escape, the smallest change that would have caught it, or none when no cheap one exists. Proposals need normal approval before implementation. End by asking the user which proposals to apply, naming them, so none is left assumed applied.
