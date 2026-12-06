@@ -17,6 +17,7 @@
         "simplifier",
         "xreview",
         "diagnose",
+        "web-performance",
         "lean-code",
         "project-architect"
       ]

@@ -4,12 +4,12 @@ Las skills de Stack viven en origen agrupadas por categoría (`stack/skills/<cat
 
 ## Categorías
 
-- **engineering:** flujo de trabajo, roles de delegación, revisión, diagnóstico y arquitectura, `core-build` (construir o reconstruir un dominio como núcleo) y `software-factory`.
+- **engineering:** flujo de trabajo, roles de delegación, revisión, diagnóstico y arquitectura, `core-build` (construir o reconstruir un dominio como núcleo), `web-performance` (medir y mejorar el rendimiento web sin regresiones) y `software-factory`.
 - **productivity:** aclarar, especificar, cerrar y explicar (`grilling`, `second-opinion`, `to-spec`, `close`, `retro`, `what`).
 - **marketing:** dirección visual, páginas de conversión y crecimiento orgánico. Una sola categoría para marketing y creativo porque se usan encadenadas. `visual-director` es el límite: también sirve a interfaces de producto.
 - **agent-tooling:** crear skills y servidores MCP.
 
-No hay una categoría `core`: con veintitrés skills sería una abstracción de más, y `productivity` cumple ese papel.
+No hay una categoría `core`: con veinticuatro skills sería una abstracción de más, y `productivity` cumple ese papel.
 
 ## Decisiones
 
