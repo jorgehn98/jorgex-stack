@@ -4,7 +4,7 @@ Measure, budget and fix speed (Core Web Vitals) and accessibility (WCAG 2.2 AA) 
 
 Index: [Input](#input) · [Decide](#decide) · [Do](#do) · [Deliverable](#deliverable) · [Verify](#verify) · [Audit](#audit) · [Gate](#gate)
 
-This phase comes after 07, 08 and 09 because the form, analytics and consent banner weigh the most; measuring earlier gives a false baseline. 05-seo.md keeps the basic CWV thresholds; the method is here.
+This phase comes after 07, 08 and 09 because the form, analytics and consent banner weigh the most; measuring earlier gives a false baseline. 05-seo.md keeps the basic CWV thresholds. The measurement method (Chrome DevTools traces, comparable runs, per-metric diagnosis of LCP, INP and CLS, checking for regressions) belongs to the `web-performance` skill if it is installed; this phase keeps what is specific to a marketing page.
 
 ## Input
 
@@ -21,7 +21,7 @@ Ask the user; do not assume:
 
 ## Do
 
-Order: baseline, budgets, LCP, CLS, INP, third parties, delivery, accessibility, monitoring.
+Order: baseline, budgets, Core Web Vitals, third parties, delivery, accessibility, monitoring.
 
 ### 1. Measure properly: lab vs field data
 
@@ -30,7 +30,7 @@ Order: baseline, budgets, LCP, CLS, INP, third parties, delivery, accessibility,
 - **Measure a production build, never the development server**: locally that is the built output served as it ships; when the difference matters (CDN, cache, compression, third-party scripts), measure the deployed build in staging or production, because a development build measures none of those.
 - A new page has no field data: CrUX needs enough traffic and 28 days. Until then, use lab data with a slow mobile profile and throttled network, test on a real low-end Android and run RUM from day one.
 - In a site-wide audit, measure the pages of the funnel (the two or three slowest plus the page the CTA leads to), not only the homepage.
-- Measure 3-5 times and use the median. Record the baseline (date, tool, device profile) so you can compare.
+- Measure with `web-performance` if installed (baseline, interleaved runs and median, before and after under the same conditions); otherwise measure 3-5 times and use the median. Record the baseline (date, tool, device profile) so you can compare.
 - The Lighthouse score is a summary, not the goal: the goal is field metrics and conversion.
 
 ### 2. Budgets
@@ -41,36 +41,21 @@ Order: baseline, budgets, LCP, CLS, INP, third parties, delivery, accessibility,
 - **Composition before cuts.** When a budget is exceeded, find out what is in it before removing anything: a bundle analyzer (webpack-bundle-analyzer, the framework's build report) shows which dependency, route or asset contributes the weight. The usual results: replacing a full-library import with the modules actually used, and loading heavy widgets (maps, video, chat, charts, editors) through a dynamic import so they never enter the initial bundle.
 - Enforce them on every deploy (Lighthouse CI, bundlesize or the bundler's features) so a regression fails the build. Without CI, manual review with the checklist in 11-qa-launch-iteration.md.
 
-### 3. LCP (main element)
+### 3. Core Web Vitals on a marketing page
 
-- Four parts, indicative proportions: TTFB (~40%), resource load delay (< 10%), load duration (~40%), render delay (< 10%). The delays should tend to zero.
-- **Early discovery**: the LCP image with `src`/`srcset` in the HTML, not injected by JS or hidden in `data-src`; if it is a CSS background or a font, use `<link rel="preload">`; `fetchpriority="high"` on one or two images at most (if everything is a priority, nothing is); `fetchpriority="low"` off-screen.
-- **`loading="lazy"` on the LCP image always makes it worse**: do not lazy-load the hero; it is the most repeated mistake of automatic implementations.
-- **Paint early**: reduced or inline critical CSS; no synchronous scripts in `<head>` (`defer`); server-rendered or prerendered HTML (05 and 06 also require it); split long tasks.
-- **Deliver fast**: `srcset`/`sizes`, AVIF/WebP, subsetted fonts and a `font-display` other than `auto`/`block`, CDN, long cache, no redirects.
-- **TTFB**: HTML from the CDN edge and no unique parameters that defeat the cache.
-- Shrinking the resource without touching render delay only moves the saving elsewhere; measuring only in local Lighthouse gives a false picture.
+Diagnose each metric from a trace with `web-performance` if installed, which carries the per-metric method; without it, use DevTools Performance and fix the dominant part. What fails most often on a landing:
 
-### 4. CLS (stability)
+- **LCP**: the hero. Its image in the HTML (`src`/`srcset`, not injected by JS or in `data-src`), with `fetchpriority="high"` and **never `loading="lazy"`**, the most repeated mistake of automatic implementations; server-rendered or prerendered HTML (05 and 06 also require it); no synchronous scripts in `<head>`.
+- **CLS**: **the cookie banner is an overlay or sits in reserved space, never pushing content**: it appears after paint and is the most common shift. Also media without `width`/`height`, embeds without reserved space and fonts that reflow the text. Keep bfcache eligibility.
+- **INP**: the interactions of the page, measured during load, when the thread is busiest: menu, accepting or rejecting cookies, typing in the form, CTA, FAQ and accordions, price selector. The handler does the visual update; saving and analytics are deferred.
 
-- Causes: images and videos without `width`/`height`, embeds and iframes without reserved space (including injected ones), fonts that reflow the text, banners, animations of layout properties.
-- Fixes: `width`/`height` or `aspect-ratio` on all media; `min-height` for embeds (and keep the gap if they fail to load); fonts with `font-display: optional` or an adjusted fallback using `size-adjust`, `ascent-override`, `descent-override`, `line-gap-override`; animate with `transform`, not `top`/`left`/`box-shadow`; keep bfcache eligibility.
-- **The cookie banner is an overlay or sits in reserved space, never pushing content**: it appears after paint and is the most common shift.
-- In field data, CLS counts the whole life of the page (shifts within 500 ms of an interaction are excluded).
-
-### 5. INP (responsiveness)
-
-- It counts the slowest interaction of the visit. On a marketing page: menu, accepting or rejecting cookies, typing in the form, CTA, FAQ and accordions, price selector.
-- Fixes: fewer long tasks on load, yield to the main thread (`setTimeout`), have the handler do only the visual update and defer saving and analytics, avoid layout thrashing, small DOM, `content-visibility` off-screen.
-- Diagnosis: field data first (RUM or PageSpeed) to learn which interaction fails; reproduce it in the lab during load, when the thread is busiest; profile in DevTools. Fix the worst one and measure again.
-
-### 6. Third parties (the biggest cost)
+### 4. Third parties (the biggest cost)
 
 - web.dev rules: providers that ship less code; a budget for third parties; **one provider per function** (no two tag managers or two analytics tools); **no synchronous third-party JS on the critical path**; A/B test scripts hold back content even if asynchronous; avoid duplicate libraries from different embeds; **test third-party failure**, which can block rendering for 10-80 s (WebPageTest can simulate it).
 - Usual techniques (verify in current documentation): `async`/`defer`, loading after consent or first interaction, **facades** (image + click) for video, chat and maps, self-hosting fonts and libraries (fewer connections and no transfer of the visitor's IP: see 09), `preconnect` only to critical origins, analytics and pixels after load and never blocking the CTA.
 - Inventory: `script | purpose | weight | when it loads | cost in TBT/INP | can it be removed?`. Anything without an owner and a purpose is removed.
 
-### 7. Delivery: server, cache, CDN (site-level)
+### 5. Delivery: server, cache, CDN (site-level)
 
 - Brotli or gzip for HTML, CSS, JS and SVG; HTTP/2 or HTTP/3; modern TLS; CDN in front of the origin; images through the CDN with negotiated format and responsive sizes.
 - Cache (web.dev): resources with a hash in the file name get `Cache-Control: max-age=31536000` (`immutable` is ignored by some browsers); **HTML with `no-cache`** (revalidates with ETag and gets a 304) so a deploy arrives right away; `no-store` only for what must never be stored; `public`/`private` depending on whether a CDN may store it.
@@ -78,7 +63,7 @@ Order: baseline, budgets, LCP, CLS, INP, third parties, delivery, accessibility,
 - **If the page has its own backend** (the form handler, an API route), keep it in the same region as the data or the service it reads on every request: a cross-region hop adds to TTFB on each submission. A static page has no such concern.
 - Security headers are in 11-qa-launch-iteration.md.
 
-### 8. Accessibility (WCAG 2.2 AA)
+### 6. Accessibility (WCAG 2.2 AA)
 
 It is a reasonable target and also a legal risk (lawsuits in the US; an obligation for certain services in the EU, see 09). Automated analysis detects only part of the problems (30-40% is cited; one source says ~57%), so combine it with manual review.
 
@@ -91,7 +76,7 @@ It is a reasonable target and also a legal risk (lawsuits in the US; an obligati
 - The new 2.2 criteria are the ones that most escape automated analysis: one cited test detected 0 of 21 hidden-focus failures and 6 of 32 target-size failures.
 - Test flow: axe, WAVE or Lighthouse; keyboard only; screen reader (NVDA on Windows, VoiceOver on Mac/iOS) on the main flow (arrive, understand, form, submit); 200% zoom and 320 px; measure touch targets in DevTools.
 
-### 9. Monitoring
+### 7. Monitoring
 
 - RUM from day one or, at minimum, Search Console + CrUX once there is data; monthly review of field LCP/INP/CLS, mobile and desktop.
 - Regression alerts in the pipeline and a new measurement after changing third parties, template or provider. Quarterly review: third parties, weight, images, typefaces, cache and compression.
@@ -105,7 +90,7 @@ It is a reasonable target and also a legal risk (lawsuits in the US; an obligati
 
 ## Verify
 
-- PageSpeed Insights and Lighthouse with a slow mobile profile against the deployed build, median of 3-5 runs; DevTools (Performance, Network) for the LCP element and long tasks.
+- PageSpeed Insights for field data on the deployed build; lab traces with a slow mobile profile and the median of several runs, with `web-performance` if installed; DevTools (Performance, Network) for the LCP element and long tasks.
 - Inspect the served HTML: LCP image without `loading="lazy"`, with `fetchpriority`, `width`/`height` on media.
 - `curl -I` on the HTML and on hashed resources to check compression and `Cache-Control`.
 - Reload with the consent banner active: no content shift.
