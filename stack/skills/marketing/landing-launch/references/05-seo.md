@@ -26,9 +26,9 @@ Priority: 1) crawling and indexing, 2) technical base and speed, 3) on-page, 4) 
 - After publishing, request indexing once in Search Console and do not repeat it. If it is still not indexed after a few weeks, diagnose the cause instead of resubmitting.
 
 ### 2. Technical and speed
-The measurement method, budgets and fixes are in 10; the thresholds and basic rules stay here.
+Budgets and fixes are in 10, and the measurement method in the `web-performance` skill if installed; the thresholds and basic rules stay here.
 - Core Web Vitals: LCP < 2.5 s, INP < 200 ms, CLS < 0.1. Measure with PageSpeed Insights and the Search Console field data, not only in the lab: the lab does not reflect real users.
-- Images: WebP/AVIF, explicit dimensions (they prevent CLS), lazy loading except the hero image (deferring it delays LCP) and preload of the LCP image; fonts loaded in a way that does not block rendering.
+- Images: WebP/AVIF, explicit dimensions (they prevent CLS), lazy loading except the hero image (deferring it delays LCP) and `fetchpriority="high"` on the LCP image (preload only if it is discovered late); fonts loaded in a way that does not block rendering.
 - Mobile first: viewport, tap targets, no horizontal scroll, same content as on desktop.
 - HTTPS everywhere, no mixed content, HTTP to HTTPS redirect.
 - The CTA and the headline must not depend on JS hydration.

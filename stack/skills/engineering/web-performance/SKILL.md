@@ -20,7 +20,7 @@ chrome-devtools start --isolated --headless --acceptInsecureCerts --performanceC
 chrome-devtools stop
 ```
 
-`--acceptInsecureCerts` admits the local self-signed certificate. `--performanceCrux=false` keeps local and private URLs away from the CrUX API; enable CrUX only for public production URLs whose field data you want. Never attach the user's own browser profile or authenticated sessions without explicit permission.
+`--acceptInsecureCerts` admits the local self-signed certificate, but for every site that daemon visits: use it only for local URLs, never to log in to a remote environment. `--performanceCrux=false` keeps local and private URLs away from the CrUX API; enable CrUX only for public production URLs whose field data you want. Never attach the user's own browser profile or authenticated sessions without explicit permission.
 
 ## Thresholds
 
@@ -59,6 +59,8 @@ Lab traces diagnose and compare; field data (CrUX, Search Console, first-party R
 ## Scripts
 
 ```bash
+export PERF_DIR=<private work dir outside the repo>   # certificate, traces and results
+
 # One-time certificate (the server prints this command if it is missing)
 openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj /CN=localhost \
   -keyout "$PERF_DIR/key.pem" -out "$PERF_DIR/cert.pem"
@@ -68,13 +70,15 @@ node scripts/serve-h2.mjs <build-dir> 4301 --cert-dir "$PERF_DIR" [--fallback in
 
 # 5 interleaved runs, then medians
 for r in 1 2 3 4 5; do for u in / /pricing; do
-  scripts/measure.sh mobile base-r$r out.tsv "https://localhost:4301$u"
-  scripts/measure.sh mobile cand-r$r out.tsv "https://localhost:4302$u"
+  bash scripts/measure.sh mobile base-r$r "$PERF_DIR/out.tsv" "https://localhost:4301$u"
+  bash scripts/measure.sh mobile cand-r$r "$PERF_DIR/out.tsv" "https://localhost:4302$u"
 done; done
-python3 scripts/median.py out.tsv
+python3 scripts/median.py "$PERF_DIR/out.tsv"
 ```
 
-`measure.sh` writes LCP, TTFB, CLS and a resource summary per URL (`resources.js`: transfer size, request, JavaScript and image counts, data requests matching `DATA_PATTERN`, HTML size, DOM nodes) and keeps each trace in `$PERF_DIR/traces`. It aborts if the CLI is missing or too old, if no daemon is running, if a local HTTPS URL meets a daemon without `--acceptInsecureCerts`, and if emulation, navigation, the trace or the resource summary fails.
+`serve-h2.mjs` resolves `/path`, `/path/index.html` and `/path.html` inside the build directory, so prerendered and static exports work; `--fallback` serves a SPA shell for anything else.
+
+`measure.sh` writes LCP, TTFB, CLS and a resource summary per URL (`resources.js`: HTTP status, transfer size, request, JavaScript and image counts, data requests matching `DATA_PATTERN`, HTML size, DOM nodes) and keeps each trace in `$PERF_DIR/traces`. Transfer sizes are 0 for cross-origin resources without `Timing-Allow-Origin`, so third-party weight is undercounted; `req=250+` means the resource timing buffer filled up. It aborts if `PERF_DIR` is unset, the CLI is missing or too old, no daemon is running or it is not `--isolated`, a local HTTPS URL meets a daemon without `--acceptInsecureCerts`, emulation, navigation, the trace or the resource summary fails, the page does not answer with a 2xx status, or the trace format is not the expected one.
 
 ## Guardrails
 

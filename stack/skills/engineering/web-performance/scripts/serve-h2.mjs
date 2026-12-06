@@ -52,6 +52,7 @@ try {
 }
 
 const fallback = values.fallback ? resolve(root, values.fallback) : null;
+if (fallback && !fallback.startsWith(root + sep)) fail(`fallback must be inside root: ${fallback}`);
 if (fallback && !statSync(fallback, { throwIfNoEntry: false })?.isFile()) fail(`fallback not found: ${fallback}`);
 
 const types = {
@@ -78,11 +79,17 @@ const types = {
   '.webm': 'video/webm',
 };
 
+// Any stat error (ENOENT, ENOTDIR for /file.html/x, ...) means there is nothing to serve.
 function isFile(file) {
-  return statSync(file, { throwIfNoEntry: false })?.isFile() ?? false;
+  try {
+    return statSync(file).isFile();
+  } catch {
+    return false;
+  }
 }
 
-// Resolves inside <root> only; anything that escapes it is treated as not found.
+// Resolves inside <root> only; anything that escapes it is treated as not found. Tries
+// /path, /path/index.html and /path.html, the layouts static exports use. Symlinks are followed.
 function lookup(urlPath) {
   let path;
   try {
@@ -90,10 +97,11 @@ function lookup(urlPath) {
   } catch {
     return null;
   }
-  let file = resolve(root, `.${path}`);
-  if (file !== root && !file.startsWith(root + sep)) return null;
-  if (statSync(file, { throwIfNoEntry: false })?.isDirectory()) file = join(file, 'index.html');
-  return isFile(file) ? file : null;
+  if (path.includes('\0')) return null;
+  const file = resolve(root, `.${path}`);
+  if (file === root) return isFile(join(root, 'index.html')) ? join(root, 'index.html') : null;
+  if (!file.startsWith(root + sep)) return null;
+  return [file, join(file, 'index.html'), `${file}.html`].find(isFile) ?? null;
 }
 
 createSecureServer({ ...tls, allowHTTP1: true }, (req, res) => {

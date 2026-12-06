@@ -45,9 +45,9 @@ Order: baseline, budgets, Core Web Vitals, third parties, delivery, accessibilit
 
 Diagnose each metric from a trace with `web-performance` if installed, which carries the per-metric method; without it, use DevTools Performance and fix the dominant part. What fails most often on a landing:
 
-- **LCP**: the hero. Its image in the HTML (`src`/`srcset`, not injected by JS or in `data-src`), with `fetchpriority="high"` and **never `loading="lazy"`**, the most repeated mistake of automatic implementations; server-rendered or prerendered HTML (05 and 06 also require it); no synchronous scripts in `<head>`.
-- **CLS**: **the cookie banner is an overlay or sits in reserved space, never pushing content**: it appears after paint and is the most common shift. Also media without `width`/`height`, embeds without reserved space and fonts that reflow the text. Keep bfcache eligibility.
-- **INP**: the interactions of the page, measured during load, when the thread is busiest: menu, accepting or rejecting cookies, typing in the form, CTA, FAQ and accordions, price selector. The handler does the visual update; saving and analytics are deferred.
+- **LCP**: the hero. Its image in the HTML (`src`/`srcset`, not injected by JS or in `data-src`), with `fetchpriority="high"` and **never `loading="lazy"`**, the most repeated mistake of automatic implementations; `<link rel="preload">` only when it is a CSS background or a font and the trace shows it is discovered late; `fetchpriority="low"` off-screen; server-rendered or prerendered HTML (05 and 06 also require it); no synchronous scripts in `<head>`; responsive AVIF/WebP and fonts with a `font-display` other than `auto`/`block`.
+- **CLS**: **the cookie banner is an overlay or sits in reserved space, never pushing content**: it appears after paint and is the most common shift. Also `width`/`height` or `aspect-ratio` on all media, `min-height` for embeds, fonts with `font-display: optional` or a metric-adjusted fallback, animations with `transform` instead of layout properties. Keep bfcache eligibility. Field CLS counts the whole life of the page, except shifts within 500 ms of an interaction.
+- **INP**: the interactions of the page, measured during load, when the thread is busiest: menu, accepting or rejecting cookies, typing in the form, CTA, FAQ and accordions, price selector. The handler does the visual update and yields to the main thread; saving and analytics are deferred; a small DOM and `content-visibility` off-screen help.
 
 ### 4. Third parties (the biggest cost)
 
