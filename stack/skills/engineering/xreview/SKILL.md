@@ -37,8 +37,9 @@ Resolve the base in this order; never default to `main`:
 
 - Zero to three reviewers. Zero does not waive deterministic verification.
 - Launch one general subagent per reviewer and tell it to load that skill by name. Never load a reviewer skill in the agent holding the conversation: that is not an independent review.
+- If you cannot launch subagents (you are one yourself), do not review it yourself either: return to the parent one brief per reviewer (role skill, scope, `base...head` with its SHAs, worktree, diff path) and stop.
 - Give each one its primary scope (paths or hunks and the risk it owns) and the support context it needs, not the whole parent conversation.
-- Tell the reviewers not to run Git; hand over the diff text and the SHAs.
+- Tell the reviewers not to run Git or shell. Write the diff to a scratchpad file and pass its path and the SHAs; they read it in ranges with their read tool.
 - Reviewers must not modify files. The existing `implementer` applies approved fixes and simplifications. No comment writer, tester or specialist chain.
 - A writer finishing, a commit, a test run or marking Ready does not trigger a review.
 

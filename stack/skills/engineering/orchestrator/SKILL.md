@@ -11,7 +11,7 @@ Own the result, not a procession of agents.
 
 - **Direct**: clear goal, understood contract, bounded scope and sufficient verification. It needs an agreement and proportionate verification, not formal documents.
 - **Formal**: anything else. Use `to-spec` to prepare `work/{name}/PRD.md`, `plan.md` and `tasks/*.md`, and present the plan for approval before implementing.
-- Formal work with a real design fork (several plausible approaches, a contract change, a migration or a costly reversal): have `to-spec` write only the PRD and stop, then launch the runtime's general subagent with the `analyst` skill, told to read and follow `~/.agents/skills/second-opinion/SKILL.md` (do not read it yourself). Give it the PRD, the key paths and a neutral problem statement without your preferred approach. Weigh its answer against the PRD's constraints and your judgment, update the PRD's technical decisions, then have `to-spec` finish plan and tasks. Skip it when the approach is obvious.
+- Formal work with a real design fork (several plausible approaches, a contract change, a migration or a costly reversal): have `to-spec` write only the PRD and stop, then launch the runtime's general subagent with the `analyst` skill, told to also load `second-opinion` by name with the Skill tool (do not load it yourself). Give it the PRD, the key paths and a neutral problem statement without your preferred approach. Weigh its answer against the PRD's constraints and your judgment, update the PRD's technical decisions, then have `to-spec` finish plan and tasks. Skip it when the approach is obvious.
 - Small is not automatically safe: configuration, publication, permissions and security changes can be high risk in few lines. Do not route by file count or elapsed time.
 - If scope, risk or uncertainty grows, promote to formal before continuing.
 - A material scope change updates the PRD first, then plan and tasks, and needs approval of that change, not a restarted interview.
@@ -40,10 +40,10 @@ Roles are skills, not agents. Load one yourself when you are going to do the wor
 
 ## Delegate
 
-- Use the runtime's general subagent: `general-purpose` in Claude Code, `worker` in Codex, `general` in OpenCode, `delegate` in Pi. Do not delegate to a read-only explorer: in at least one runtime it cannot load skills.
+- Use the runtime's general subagent: `general-purpose` in Claude Code, `worker` in Codex, `general` in OpenCode, `delegate` in Pi. Do not delegate to a read-only explorer: in at least one runtime it cannot load skills. Inside a session these native subagents are the only delegation; coordinating several separate sessions is a different layer, run by the user's own tooling, and this skill neither drives it nor replaces native subagents with it.
 - Name the role skill by its exact ID, and give the worker the bounded outcome, relevant files, closed decisions, expected verification and the exact task path. Do not copy the whole conversation.
 - Work directly when a handoff adds little value.
-- Readers receive the diff and history from you; they do not run Git or shell.
+- Readers do not run Git or shell: write the diff and the history they need to a scratchpad file and pass its path and the SHAs; they read it in ranges with their read tool.
 - For a direct simplification, load `implementer` with `lean-code`; no prior `simplifier` pass is required.
 - One writer per worktree, and that worktree is its only write root. After a writer finishes, confirm the main checkout is still clean: a prompt is not a boundary.
 - Writers run in parallel only when they do not touch the same files; readers can.

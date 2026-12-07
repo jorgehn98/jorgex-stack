@@ -65,6 +65,7 @@ Make one decision per behavior change, before writing a test:
 - What was implemented and where.
 - Verification actually run: command, environment, scope and outcome, with the limits of that evidence.
 - Remaining limitations. Never claim a test, deployment or cleanup that did not happen.
+- Before returning, stop what you started (servers, test suites, watchers) and include the check that they are gone; never hand back with your own work still running in the background.
 - The visible flows the change touches.
 
 ## Delegation
