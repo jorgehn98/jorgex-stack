@@ -166,6 +166,27 @@ it.each(["claude-code", "codex"] as const)("refreshes complete official Engram o
   }
 });
 
+it.each([
+  ["the dev channel", "opencode v0.0.0-dev-1407", false],
+  ["a stable v2", "opencode v2.0.20", true],
+])("runs opencode upgrade only outside %s", async (_label, version, upgrades) => {
+  // Real fake binary: both the version check and the dev-channel check read its --version.
+  const bin = path.join(root, "opencode-bin");
+  fs.writeFileSync(bin, `#!/bin/sh\necho "${version}"\n`, { mode: 0o755 });
+  vi.spyOn(detection, "lookPath").mockImplementation((command) => command === "browse" ? "/fake/browse" : null);
+  const info = vi.spyOn(p.log, "info").mockImplementation(() => {});
+  const calls: Array<[string, string[]]> = [];
+  const execute = (target: string, args: string[]) => { calls.push([target, args]); return ""; };
+  expect(await runInstall({ runtimes: ["opencode"], dryRun: false, yes: true, engramBin: "/fake/engram", execute,
+    verifyEngram: async () => true,
+    detect: () => ({ id: "opencode", name: "opencode", installed: true, binPath: bin, configDir: path.join(root, "opencode") }) })).toBe(0);
+  expect(calls.some(([target, args]) => target === bin && args[0] === "upgrade")).toBe(upgrades);
+  expect(calls).toContainEqual(["/fake/engram", ["setup", "opencode"]]);
+  const notice = "OpenCode canal dev: se actualiza desde su app; Stack no ejecuta upgrade";
+  if (upgrades) expect(info).not.toHaveBeenCalledWith(notice);
+  else expect(info).toHaveBeenCalledWith(notice);
+});
+
 it("stops before Claude Code's Engram setup when the binary predates --allow-memory-writes", async () => {
   // Without the flag an older Engram opens its interactive menu instead of failing.
   vi.mocked(detection.engramVersion).mockReturnValue("3.6.2");

@@ -73,7 +73,7 @@ The canonical workflow is [orchestrator](stack/skills/engineering/orchestrator/S
 | --- | --- |
 | Claude Code | Native subagents, skill links, `~/.agents/AGENTS.md` with a minimal bridge in `~/.claude/CLAUDE.md`, and fresh permissions; official Engram plugin/MCP. No additional browser. |
 | Codex | Shared skills, global instructions and fresh permissions; official Engram plugin/hooks/MCP. No desktop browser added. |
-| OpenCode v2 | Native permissions, server `opencode.json(c)`, client `cli.json`, local panel `./tui/subagents`; full official Engram setup and Browse. V1 is not supported. |
+| OpenCode v2 | Native permissions, server `opencode.json(c)`, client `cli.json`, local panel `./tui/subagents`; full official Engram setup and Browse. V1 is not supported. The development channel, whose binary reports `opencode v0.0.0-dev-<build>`, counts as v2. |
 | Official Pi | Instructions, local header, MCP configuration, a fresh permission policy and the skills catalog visible to its general subagent; native extensions installed by Pi, including Engram and compact-tools. No imposed theme and no jorgex-pi installer. |
 
 Effective paths respect each runtime's native configuration and environment variables. Context7 uses an empty placeholder so every user connects their own account; credentials are never distributed. The [writing style](docs/references/writing-style.md) is projected into all runtimes, with no programmatic overlay.
