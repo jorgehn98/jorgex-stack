@@ -24,7 +24,7 @@ En OpenCode el modelo y la variante van en un solo campo (`provider/model#varian
 ## Límites
 
 - La solo lectura de `analyst`, `reviewer`, `security-auditor` y `simplifier` es una instrucción de la skill. Después de un lector, el orchestrator comprueba `git status`.
-- Los hijos no subdelegan.
+- Los hijos no subdelegan, y el runtime tampoco suele permitirlo: en Claude Code un subagente no puede lanzar otros, y en OpenCode `agent()` falla con «agent() cannot start agents this deep (limit 1)» salvo que se suba `experimental.subagent_depth`. Por eso lo que necesite subagentes, como los revisores de `xreview`, lo lanza el padre.
 - La skill se carga por su ID exacto. En OpenCode el hijo ve el catálogo; en Pi depende del override de abajo.
 
 ## Pi

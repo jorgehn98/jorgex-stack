@@ -114,6 +114,16 @@ export function buildScopedPlan(adapter: Adapter, ctx: InstallContext, scope: Op
   if (scope.section === "config") return [...adapter.planMainConfig(loadCanonicalMcp(ctx.stackDir), ctx), ...planSystemPrompt(adapter, ctx), ...(adapter.planAdditionalResources?.(ctx) ?? []).flatMap((action) => planOwnedProjection(action, ctx))];
   return buildPlan(adapter, ctx);
 }
+/** First Engram release with `setup claude-code --allow-memory-writes`. */
+const ENGRAM_MIN_CLAUDE_VERSION = "3.7.0";
+function engramAtLeast(version: string | null, minimum: string): boolean {
+  const parse = (value: string) => /^(\d+)\.(\d+)\.(\d+)$/.exec(value)?.slice(1).map(Number);
+  const have = version === null ? undefined : parse(version);
+  const need = parse(minimum)!;
+  if (!have) return false;
+  for (let i = 0; i < 3; i++) if (have[i] !== need[i]) return have[i]! > need[i]!;
+  return true;
+}
 /** True when Engram already records a protocol mode for the runtime, or its record cannot be read. */
 function hasEngramProtocolMode(id: RuntimeId): boolean {
   // Engram ignora un ENGRAM_DATA_DIR en blanco y usa ~/.engram; se replica para leer el mismo registro.
@@ -320,6 +330,8 @@ export async function runInstall(opts: InstallOptions): Promise<number> {
           engramPrepared = true;
           if (acquired.warning) p.log.warn(acquired.warning);
         }
+        // Un Engram previo no conoce --allow-memory-writes y abriría su menú interactivo: se para antes de tocar nada.
+        if (id === "claude-code" && !engramAtLeast(engramVersion(engram), ENGRAM_MIN_CLAUDE_VERSION)) throw new Error(`Engram: versión no verificable o anterior a ${ENGRAM_MIN_CLAUDE_VERSION}; Claude Code la necesita para su setup.`);
         const configChanges = diffPlan(adapter.planMainConfig(loadCanonicalMcp(ctx.stackDir), ctx));
         const initialConfig = configChanges.filter((change) => change.status !== "unchanged");
         for (const { action } of initialConfig) assertProjectionPath(action.target, HOME);
@@ -385,7 +397,11 @@ export async function runInstall(opts: InstallOptions): Promise<number> {
           // Engram repite su protocolo en el hook de inicio y en las instrucciones del MCP; slim retira la copia del hook.
           // Solo Claude Code lo aplica, y un modo ya registrado es elección del usuario: no se pisa.
           const slim = id === "claude-code" && !hasEngramProtocolMode(id);
-          execute(engram, slim ? ["setup", id, "--protocol=slim"] : ["setup", id], nativeEnv);
+          // Auto mode deniega las escrituras MCP cuyo input reescribe el hook de Engram; el flag las permite (sin
+          // mem_delete ni mem_merge_projects) y el hook sigue validando la sesión.
+          if (id === "claude-code") p.log.info("Engram: su setup añade a settings.json reglas allow para sus tools de escritura de memoria (sin mem_delete ni mem_merge_projects).");
+          const args = id === "claude-code" ? ["setup", id, ...slim ? ["--protocol=slim"] : [], "--allow-memory-writes"] : ["setup", id];
+          execute(engram, args, nativeEnv);
           if (id === "claude-code") { execute(bin, ["plugin", "marketplace", "update", "engram"]); execute(bin, ["plugin", "update", "engram"]); }
           if (id === "codex") { execute(bin, ["plugin", "marketplace", "upgrade", "engram"]); execute(bin, ["plugin", "add", "engram@engram"]); }
           if (!(await verify(id, configDir, engram))) throw new Error("Engram: setup incompleto; faltan capas oficiales, revisa doctor.");

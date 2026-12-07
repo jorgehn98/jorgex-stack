@@ -20,11 +20,11 @@ let root: string;
 beforeEach(() => {
   root = fs.mkdtempSync("/var/tmp/jx-native-lifecycle-"); isolated.root = root;
   vi.stubEnv("ENGRAM_DATA_DIR", ""); // the installer must read Engram's record under the per-test HOME, never the real one
-  vi.spyOn(detection, "engramVersion").mockReturnValue("3.0.0");
-  const name = expectedEngramAssetName("3.0.0", process.platform, process.arch);
-  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ tag_name: "v3.0.0", assets: [{
+  vi.spyOn(detection, "engramVersion").mockReturnValue("3.7.0");
+  const name = expectedEngramAssetName("3.7.0", process.platform, process.arch);
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ tag_name: "v3.7.0", assets: [{
     name, state: "uploaded", size: 1, digest: `sha256:${"0".repeat(64)}`,
-    browser_download_url: `https://github.com/Gentleman-Programming/engram/releases/download/v3.0.0/${name}`,
+    browser_download_url: `https://github.com/Gentleman-Programming/engram/releases/download/v3.7.0/${name}`,
   }] }))));
 });
 afterEach(() => { fs.rmSync(root, { recursive: true, force: true }); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
@@ -128,7 +128,7 @@ it.each([
   expect(await runInstall({ runtimes: ["claude-code"], dryRun: false, yes: true, engramBin: "/fake/engram", execute,
     verifyEngram: vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true),
     detect: () => ({ id: "claude-code", name: "claude-code", installed: true, binPath: "/fake/claude-code", configDir: path.join(root, ".claude") }) })).toBe(0);
-  expect(calls).toContainEqual(["/fake/engram", ["setup", "claude-code"]]);
+  expect(calls).toContainEqual(["/fake/engram", ["setup", "claude-code", "--allow-memory-writes"]]);
   expect(fs.readFileSync(path.join(root, ".engram", "protocol-mode.json"), "utf8")).toBe(record);
 });
 
@@ -155,7 +155,7 @@ it.each(["claude-code", "codex"] as const)("refreshes complete official Engram o
     detect: () => ({ id: runtime, name: runtime, installed: true, binPath: `/fake/${runtime}`, configDir }) })).toBe(0);
   expect(globalThis.fetch).toHaveBeenCalledOnce();
   expect(calls.some(([, args]) => args[0] === "export")).toBe(false);
-  expect(calls).toContainEqual(["/fake/engram", runtime === "claude-code" ? ["setup", runtime, "--protocol=slim"] : ["setup", runtime]]);
+  expect(calls).toContainEqual(["/fake/engram", runtime === "claude-code" ? ["setup", runtime, "--protocol=slim", "--allow-memory-writes"] : ["setup", runtime]]);
   expect(calls.some(([, args]) => args.some((arg) => /browser-control|@opencode\/browse/.test(arg)))).toBe(false);
   if (runtime === "claude-code") expect(calls).toContainEqual(["/fake/claude-code", ["plugin", "update", "engram"]]);
   else {
@@ -164,6 +164,26 @@ it.each(["claude-code", "codex"] as const)("refreshes complete official Engram o
     expect(calls).toContainEqual(["/fake/codex", ["plugin", "marketplace", "upgrade", "engram"]]);
     expect(calls).toContainEqual(["/fake/codex", ["plugin", "add", "engram@engram"]]);
   }
+});
+
+it("stops before Claude Code's Engram setup when the binary predates --allow-memory-writes", async () => {
+  // Without the flag an older Engram opens its interactive menu instead of failing.
+  vi.mocked(detection.engramVersion).mockReturnValue("3.6.2");
+  const name = expectedEngramAssetName("3.6.2", process.platform, process.arch);
+  vi.mocked(globalThis.fetch).mockResolvedValue(new Response(JSON.stringify({ tag_name: "v3.6.2", assets: [{
+    name, state: "uploaded", size: 1, digest: `sha256:${"0".repeat(64)}`,
+    browser_download_url: `https://github.com/Gentleman-Programming/engram/releases/download/v3.6.2/${name}`,
+  }] })));
+  const calls: Array<[string, string[]]> = [];
+  const execute = (bin: string, args: string[]) => { calls.push([bin, args]); return ""; };
+  const error = vi.spyOn(p.log, "error").mockImplementation(() => {});
+  expect(await runInstall({ runtimes: ["claude-code"], dryRun: false, yes: true, engramBin: "/fake/engram", execute, verifyEngram: async () => true,
+    detect: () => ({ id: "claude-code", name: "claude-code", installed: true, binPath: "/fake/claude-code", configDir: path.join(root, ".claude") }) })).toBe(1);
+  expect(error).toHaveBeenCalledWith(expect.stringContaining("versión no verificable o anterior a 3.7.0"));
+  // It stops before the runtime update, configuration and backups, not just before Engram's setup.
+  expect(calls).toEqual([]);
+  expect(fs.existsSync(path.join(root, ".claude"))).toBe(false);
+  expect(fs.existsSync(path.join(root, ".jorgex-stack", "backups"))).toBe(false);
 });
 
 it.each(["install", "update"] as const)("%s resolves an outdated Engram but makes no changes when the binary update is declined", async (command) => {

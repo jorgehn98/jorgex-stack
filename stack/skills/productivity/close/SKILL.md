@@ -33,7 +33,7 @@ Rules for the work directory and intermediate merges live in the orchestrator's 
 
 Write one session summary, once, after cleanup so it includes what could not be cleaned: goal, what was done, decisions, pending, next step. Do not repeat what `mem_save` already stored.
 
-Call `mem_session_summary`. If it is rejected for any reason, save it once with the CLI (`engram save "Session summary: <project>" "<content>" --project <project>`) and do not retry through MCP. If both fail, say so and include the summary text in the report.
+Call `mem_session_summary`. If it is rejected, apply the global instructions' Engram CLI fallback with the title `Session summary: <project>`. If both fail, say so and include the summary text in the report.
 
 ## 5. Report
 
