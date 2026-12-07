@@ -4,6 +4,7 @@
 
 - Trabajo ordinario sin prompts de aprobación (Claude, en modo automático, los pide tras bloqueos repetidos): lectura, edición, shell, red y herramientas.
 - Únicos denies de Stack: lectura y edición de rutas de secretos.
+- Claude Code: el setup oficial de Engram, lanzado por Stack con `--allow-memory-writes`, añade `allow` para sus doce tools de escritura de memoria en los dos prefijos MCP, porque el modo automático deniega las llamadas cuyo input reescribe el hook de Engram. Quedan fuera `mem_delete` y `mem_merge_projects`; el hook sigue validando la sesión. [Detalle](claude-code-limits.md).
 - Los roles de análisis no modifican archivos ni ejecutan shell: es una instrucción de la skill, no una frontera que Stack imponga. La política no autoriza merges, publicaciones ni ampliar el encargo.
 - No es un sandbox: un proceso arbitrario puede leer lo que las reglas de herramientas no ven, y el agente puede editar su propio archivo de política, que dejaría de aplicarse en la sesión siguiente. Cero credenciales en ejemplos, fixtures y logs.
 
