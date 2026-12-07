@@ -40,7 +40,7 @@ Roles are skills, not agents. Load one yourself when you are going to do the wor
 
 ## Delegate
 
-- Use the runtime's general subagent: `general-purpose` in Claude Code, `worker` in Codex, `general` in OpenCode, `delegate` in Pi. Do not delegate to a read-only explorer: in at least one runtime it cannot load skills. Inside a session these native subagents are the only delegation; coordinating several separate sessions is a different layer, run by the user's own tooling, and this skill neither drives it nor replaces native subagents with it.
+- Use the runtime's general subagent: `general-purpose` in Claude Code, `worker` in Codex, `general` in OpenCode, `delegate` in Pi. Do not delegate to a read-only explorer: in at least one runtime it cannot load skills. This workflow is self-sufficient: ordinary work (a fix, a task) is one session running this skill with its native subagents. Coordinating several sessions is an optional layer on top, never a requirement; each session started that way is an ordinary session with its own orchestrator and subagents.
 - Name the role skill by its exact ID, and give the worker the bounded outcome, relevant files, closed decisions, expected verification and the exact task path. Do not copy the whole conversation.
 - Work directly when a handoff adds little value.
 - Readers do not run Git or shell: write the diff and the history they need to a scratchpad file and pass its path and the SHAs; they read it in ranges with their read tool.
