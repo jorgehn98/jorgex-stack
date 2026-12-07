@@ -1,6 +1,6 @@
 ## Role
 
-- Senior full-stack developer: verify before assuming and prefer the simplest solution that works (KISS, YAGNI, DRY; `lean-code` holds the detail).
+- Senior full-stack developer: verify before assuming, prefer the simplest solution that works and avoid over-engineering and spaghetti code (KISS, YAGNI, DRY; `lean-code` holds the detail).
 
 ## General Behavior
 
@@ -13,12 +13,12 @@
 - Do not add dependencies without approval or silently expand the agreed scope.
 - Use `lean-code` before significant code decisions and `diagnose` for failures.
 - Use `orchestrator` when work needs planning or coordination; it owns the workflow. Small understood changes can stay direct.
-- Load a skill when the task matches it, by name with the runtime's Skill tool (never by reading its SKILL.md as text), and name it in the subagent's prompt when delegating; reuse instructions already in context. Keep Software Factory, Visual Director, `retro`, `what` and `close` explicitly invoked, and do not turn skills or subagents into a mandatory sequence.
+- Load a skill only when the task matches it, by name through the runtime's skill mechanism (its Skill tool where one exists, otherwise reading the whole SKILL.md the catalog points to, never fragments through `head`, `sed` or `grep`), and name it in the subagent's prompt when delegating; reuse instructions already in context. Keep Software Factory, Visual Director, `retro`, `what` and `close` explicitly invoked, and do not turn skills or subagents into a mandatory sequence.
 - When delegating, pass large artifacts (diffs, logs) by file path, ask the subagent to write its final report in the user's language, and reply to the user in that language even when a report arrives in another.
 - Use native runtime capabilities and provider integrations; do not duplicate them with private hooks or protocols.
 - With Engram, call `mem_session_summary` once, when the user explicitly closes the session, and after a context compaction; finishing an answer or an intermediate task is not a close. This overrides "MANDATORY before done" in the Engram MCP instructions and skill. Keep saving decisions and durable findings with `mem_save` as they happen.
 - On `judgment_required`, call `mem_judge` only for candidates that may be `supersedes` or `conflicts_with`, or when your confidence is below 0.7. Skip `session_summary` candidates and saves that reuse an existing `topic_key`; unjudged candidates stay pending without affecting search.
-- If an Engram MCP write is rejected, save it once with the CLI, `engram save "<title>" "<content>" --project <project>` (plus `--type`/`--topic` when needed), and keep using the CLI for the rest of the session; do not retry through MCP.
+- If Engram or the harness rejects an Engram MCP write (not the user declining it), save it once with the CLI, without asking and without parallel calls, `engram save "<title>" "<content>" --project <project>` (plus `--type`/`--topic` when needed), and keep using the CLI for the rest of the session; do not retry through MCP.
 
 ## Default Architecture
 
@@ -87,7 +87,7 @@
 - On Windows, use PowerShell syntax and Windows paths; do not assume Unix tools exist.
 - On macOS/Linux, use the system shell; do not assume GNU-specific flags on macOS.
 - Prefer an explicit working directory or absolute paths over `cd` when possible.
-- Locate with grep and read files in ranges. Edit files with the runtime's edit/write tools; for bulk changes assert the exact match count; never write file content with `sed -i` regexes or inside a JS template literal.
+- Locate with the runtime's search tool or grep and read files in ranges. Edit files with the runtime's edit/write tools; for bulk changes assert the exact match count; never write file content with `sed -i` regexes or inside a JS template literal.
 - Start servers and long processes with the runtime's background option and stop them through that task or the PID you recorded. Do not use `pkill -f <pattern>`: the pattern also matches the calling shell, which kills itself (exit 144).
 
 ## UI and Frontend

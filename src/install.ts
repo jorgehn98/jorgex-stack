@@ -330,6 +330,8 @@ export async function runInstall(opts: InstallOptions): Promise<number> {
           engramPrepared = true;
           if (acquired.warning) p.log.warn(acquired.warning);
         }
+        // Un Engram previo no conoce --allow-memory-writes y abriría su menú interactivo: se para antes de tocar nada.
+        if (id === "claude-code" && !engramAtLeast(engramVersion(engram), ENGRAM_MIN_CLAUDE_VERSION)) throw new Error(`Engram: versión no verificable o anterior a ${ENGRAM_MIN_CLAUDE_VERSION}; Claude Code la necesita para su setup.`);
         const configChanges = diffPlan(adapter.planMainConfig(loadCanonicalMcp(ctx.stackDir), ctx));
         const initialConfig = configChanges.filter((change) => change.status !== "unchanged");
         for (const { action } of initialConfig) assertProjectionPath(action.target, HOME);
@@ -396,9 +398,8 @@ export async function runInstall(opts: InstallOptions): Promise<number> {
           // Solo Claude Code lo aplica, y un modo ya registrado es elección del usuario: no se pisa.
           const slim = id === "claude-code" && !hasEngramProtocolMode(id);
           // Auto mode deniega las escrituras MCP cuyo input reescribe el hook de Engram; el flag las permite (sin
-          // mem_delete ni mem_merge_projects) y el hook sigue validando la sesión. Un Engram previo no conoce el
-          // flag y abriría su menú interactivo: se exige la versión que lo trae.
-          if (id === "claude-code" && !engramAtLeast(engramVersion(engram), ENGRAM_MIN_CLAUDE_VERSION)) throw new Error(`Engram: Claude Code requiere Engram ${ENGRAM_MIN_CLAUDE_VERSION} o posterior; actualízalo desde el menú.`);
+          // mem_delete ni mem_merge_projects) y el hook sigue validando la sesión.
+          if (id === "claude-code") p.log.info("Engram: su setup añade a settings.json reglas allow para sus tools de escritura de memoria (sin mem_delete ni mem_merge_projects).");
           const args = id === "claude-code" ? ["setup", id, ...slim ? ["--protocol=slim"] : [], "--allow-memory-writes"] : ["setup", id];
           execute(engram, args, nativeEnv);
           if (id === "claude-code") { execute(bin, ["plugin", "marketplace", "update", "engram"]); execute(bin, ["plugin", "update", "engram"]); }

@@ -45,9 +45,9 @@ La alternativa es quitar esa línea `deny` del perfil en `config.toml`, tras un 
 ## Preservación
 
 - Se siembra solo en configuración ausente o vacía, con aviso.
-- Una configuración existente no se reescribe: en Claude y Pi se conserva byte a byte. Si difiere del default se avisa sin volcar contenido; Stack no ofrece reemplazo: edítala a mano después de un backup.
+- Una configuración existente no se reescribe: en Claude y Pi se conserva byte a byte. Si difiere del default se avisa sin volcar contenido; Stack no ofrece reemplazo: edítala a mano después de un backup. Excepción en Claude: las reglas `allow` de escritura de memoria las añade el setup oficial de Engram (con `--allow-memory-writes`), tras el backup `engram-setup` de `settings.json`; repetir el setup es idempotente (mismas 24 entradas, `settings.json` idéntico).
 - Pi: la política se crea solo si el archivo no existe. Una instalación que no la tenga pasa del default del proveedor (preguntar) a `yoloMode` la próxima vez que se aplique la configuración.
-- Desinstalar no retira los permisos sembrados en ningún runtime: el modo automático de Claude, el perfil de Codex y la política de Pi permanecen hasta que se editen a mano.
+- Desinstalar no retira los permisos sembrados en ningún runtime: el modo automático de Claude, las reglas `allow` de Engram, el perfil de Codex y la política de Pi permanecen hasta que se editen a mano.
 - Configuración inválida, ilegible o en conflicto bloquea la unidad. [Retirada](../../README.md#preservation-and-removal).
 
 ## Roles

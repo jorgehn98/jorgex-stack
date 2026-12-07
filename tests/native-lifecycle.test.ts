@@ -176,9 +176,14 @@ it("stops before Claude Code's Engram setup when the binary predates --allow-mem
   }] })));
   const calls: Array<[string, string[]]> = [];
   const execute = (bin: string, args: string[]) => { calls.push([bin, args]); return ""; };
+  const error = vi.spyOn(p.log, "error").mockImplementation(() => {});
   expect(await runInstall({ runtimes: ["claude-code"], dryRun: false, yes: true, engramBin: "/fake/engram", execute, verifyEngram: async () => true,
     detect: () => ({ id: "claude-code", name: "claude-code", installed: true, binPath: "/fake/claude-code", configDir: path.join(root, ".claude") }) })).toBe(1);
-  expect(calls.some(([bin]) => bin === "/fake/engram")).toBe(false);
+  expect(error).toHaveBeenCalledWith(expect.stringContaining("versión no verificable o anterior a 3.7.0"));
+  // It stops before the runtime update, configuration and backups, not just before Engram's setup.
+  expect(calls).toEqual([]);
+  expect(fs.existsSync(path.join(root, ".claude"))).toBe(false);
+  expect(fs.existsSync(path.join(root, ".jorgex-stack", "backups"))).toBe(false);
 });
 
 it.each(["install", "update"] as const)("%s resolves an outdated Engram but makes no changes when the binary update is declined", async (command) => {
