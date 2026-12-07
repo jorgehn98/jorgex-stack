@@ -88,12 +88,18 @@ export function detectOpenCode(): RuntimeDetection {
  * de error/dependencia o cualquier texto adicional devuelve null para que el
  * caller falle cerrado y nunca asuma v1 ni v2. Reutiliza runDetectedBin
  * (timeout y maxBuffer acotados); no añade una familia de detectores.
+ *
+ * Excepción: el canal de desarrollo de OpenCode v2 (OpenCode Rune) responde
+ * `opencode v0.0.0-dev-<build>` y comparte la configuración de v2, así que ese
+ * literal exacto cuenta como major 2. Si el canal dev pasara a otra versión
+ * mayor, esta regla hay que revisarla. Cualquier otro 0.0.0 conserva su major.
  */
 export function opencodeMajorVersion(bin: string): number | null {
   const out = runDetectedBin(bin, ["--version"], 5_000);
   if (out === null) return null;
   const lines = out.split(/\r?\n/).map((line) => line.trim()).filter((line) => line !== "");
   if (lines.length !== 1) return null;
+  if (/^opencode v0\.0\.0-dev-\d+$/.test(lines[0]!)) return 2;
   const match = /^opencode\s+v?(\d+)\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/i.exec(lines[0]!)
     ?? /^(\d+)\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.exec(lines[0]!);
   return match ? Number(match[1]) : null;
