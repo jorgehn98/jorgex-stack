@@ -95,14 +95,33 @@ export function detectOpenCode(): RuntimeDetection {
  * mayor, esta regla hay que revisarla. Cualquier otro 0.0.0 conserva su major.
  */
 export function opencodeMajorVersion(bin: string): number | null {
+  const line = opencodeVersionLine(bin);
+  if (line === null) return null;
+  if (OPENCODE_DEV_CHANNEL.test(line)) return 2;
+  const match = /^opencode\s+v?(\d+)\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/i.exec(line)
+    ?? /^(\d+)\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.exec(line);
+  return match ? Number(match[1]) : null;
+}
+
+/**
+ * True solo para el canal dev de OpenCode v2. Su binario lo gestiona la app del
+ * canal: `opencode upgrade` podría sustituirlo por la estable, así que Stack no
+ * lo ejecuta ahí.
+ */
+export function isOpenCodeDevChannel(bin: string): boolean {
+  const line = opencodeVersionLine(bin);
+  return line !== null && OPENCODE_DEV_CHANNEL.test(line);
+}
+
+// Sin bandera `i` a propósito: solo el literal exacto del canal dev cuenta.
+const OPENCODE_DEV_CHANNEL = /^opencode v0\.0\.0-dev-\d+$/;
+
+/** Única línea no vacía de `--version`, o null si no hay exactamente una. */
+function opencodeVersionLine(bin: string): string | null {
   const out = runDetectedBin(bin, ["--version"], 5_000);
   if (out === null) return null;
   const lines = out.split(/\r?\n/).map((line) => line.trim()).filter((line) => line !== "");
-  if (lines.length !== 1) return null;
-  if (/^opencode v0\.0\.0-dev-\d+$/.test(lines[0]!)) return 2;
-  const match = /^opencode\s+v?(\d+)\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/i.exec(lines[0]!)
-    ?? /^(\d+)\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.exec(lines[0]!);
-  return match ? Number(match[1]) : null;
+  return lines.length === 1 ? lines[0]! : null;
 }
 
 export function detectClaudeCode(): RuntimeDetection {

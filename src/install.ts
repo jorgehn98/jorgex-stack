@@ -8,7 +8,7 @@ import { codexAdapter } from "./adapters/codex.js";
 import { opencodeAdapter } from "./adapters/opencode.js";
 import { piAdapter } from "./adapters/pi.js";
 import { HOME, dataDir, samePath, stackRoot } from "./lib/paths.js";
-import { detectEngram, engramVersion, lookPath, opencodeMajorVersion, planDetectedBinCommand } from "./lib/detect.js";
+import { detectEngram, engramVersion, isOpenCodeDevChannel, lookPath, opencodeMajorVersion, planDetectedBinCommand } from "./lib/detect.js";
 import { isContainedIn, readTextIfExists, sameFileContent, writeText } from "./lib/fsx.js";
 import { removeNativeHooks } from "./lib/hooks-format.js";
 import { createBackup } from "./lib/backup.js";
@@ -387,7 +387,11 @@ export async function runInstall(opts: InstallOptions): Promise<number> {
           }
         } else {
           if (id === "claude-code") execute(bin, ["update"]);
-          if (id === "opencode") { execute(bin, ["upgrade"]); assertOpenCodeV2Preflight(opts, bin); }
+          if (id === "opencode") {
+            if (isOpenCodeDevChannel(bin)) p.log.info("OpenCode canal dev: se actualiza desde su app; Stack no ejecuta upgrade");
+            else execute(bin, ["upgrade"]);
+            assertOpenCodeV2Preflight(opts, bin);
+          }
           if (id === "codex") execute(bin, ["update"]);
           createBackup(engramSetupBackupTargets(id, configDir), "engram-setup", path.join(state, "backups"));
           const verify = opts.verifyEngram ?? (async (runtime, directory, engramBin) => (await officialSetupVerifiers[runtime]?.({ configDir: directory, engramBin, homeDir: HOME }))?.ok === true);

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { opencodeMajorVersion } from "../src/lib/detect.js";
+import { isOpenCodeDevChannel, opencodeMajorVersion } from "../src/lib/detect.js";
 
 const tempDirs: string[] = [];
 
@@ -38,6 +38,8 @@ describe.skipIf(process.platform === "win32")("opencodeMajorVersion", () => {
     ["opencode v0.0.0-dev-1407a\n", 0],
     ["opencode v0.0.0-nightly-1407\n", 0],
     ["opencode v0.1.0-dev-1407\n", 0],
+    // The dev rule is case-sensitive on purpose: only the exact literal counts as v2.
+    ["OpenCode v0.0.0-dev-1407\n", 0],
   ])("keeps the real major of %j", (stdout, major) => {
     expect(opencodeMajorVersion(fakeOpenCode(stdout))).toBe(major);
   });
@@ -49,5 +51,14 @@ describe.skipIf(process.platform === "win32")("opencodeMajorVersion", () => {
     "",
   ])("fails closed on %j", (stdout) => {
     expect(opencodeMajorVersion(fakeOpenCode(stdout))).toBeNull();
+  });
+
+  it.each([
+    ["opencode v0.0.0-dev-1407\n", true],
+    ["opencode v2.0.20\n", false],
+    ["OpenCode v0.0.0-dev-1407\n", false],
+    ["opencode v0.0.0-dev-1407\nopencode v2.0.0\n", false],
+  ])("recognises %j as the dev channel: %s", (stdout, dev) => {
+    expect(isOpenCodeDevChannel(fakeOpenCode(stdout))).toBe(dev);
   });
 });
