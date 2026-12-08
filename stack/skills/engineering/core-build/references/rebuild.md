@@ -55,16 +55,16 @@ If preview environments are seeded with a fixture that runs from the main line, 
 
 ## While building
 
-- The new core is in the owner map from the first stage, and the guardians check that it imports nothing from the old module.
+- The guardians check that the new core imports nothing from the old module, which the owner map declares as frozen legacy until the cutover deletes it.
 - New tests are written for the new core. Old tests stay untouched until the cutover deletes them with their code, after the regression cases they covered exist in the new suite.
 - Consumers are switched in their own stage, not as a side effect of building the core.
-- Close each stage with a parity check against production for the behaviour it replaced: what a user can do and see today, and whether the new core still allows it or the owner accepted the loss. Record it in the stage's QA file. Losses first found at the cutover arrive all at once, after months on a long-lived branch, when they are expensive to restore and there is no time left to decide.
+- Close each stage with a parity check against production for the behaviour it replaced: what a user can do and see today, and whether the new core still allows it or the owner accepted the loss. Record it in the stage's QA file, or in its stage design when the stage has no screens. Losses first found at the cutover arrive all at once, when they are expensive to restore and there is no time left to decide.
 
 ## Cutover and deletion
 
 Before the cutover PR, two checks are part of the method, not extras:
 
-- **Parity review against production, by domain.** For each domain, list what a user can do and see today in production and confirm the new core still allows it, screen by screen, or that the owner accepted the loss. Start from the per-stage checks and cover what changed in production since. Record the result with blockers and accepted losses.
+- **Parity review against production, by domain.** Repeat the per-stage parity check for each whole domain, screen by screen, starting from the stage records and covering what changed in production since. Record the result with blockers and accepted losses.
 - **Release rehearsal on a restored copy of production.** Restore a recent production dump in an isolated database, apply the whole release, and compare data before and after (row counts and per-column fingerprints) plus targeted checks. Repeat it on the frozen candidate commit. Keep the rehearsal scripts in the repository, not in a temporary work folder, so the next cutover reuses them.
 
 Then:

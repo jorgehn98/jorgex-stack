@@ -14,8 +14,6 @@ There is no inventory, no migration and no cutover. The risk changes too: buildi
 
 When a consumer is planned but not yet built, define the channel it will use in the core design and leave it unbuilt. Build it in the stage where that consumer appears. A channel with no consumer is not built yet.
 
-## Boundary from day one
+## What the new core replaces
 
-The rule that consumers reach the core only through its channels is easiest to keep when it holds from the first commit. Declare the core in the owner map with the thin core, so the guardians cover it before any consumer exists to break it. In a project without guardians, the first core is the moment to create them ([guardians.md](guardians.md)).
-
-In an existing app, a new core usually replaces something: the queries a section wrote for itself before the core existed, or a first channel the slice outgrew. The rule "Replacing a path deletes it" in step 6 of `SKILL.md` applies to it: the change that switches a consumer, or the next one, deletes the old path.
+In an existing app, a new core usually replaces something: the queries a section wrote for itself before the core existed, or a first channel the slice outgrew. "Replacing a path deletes it" (step 6 of `SKILL.md`) applies to it.

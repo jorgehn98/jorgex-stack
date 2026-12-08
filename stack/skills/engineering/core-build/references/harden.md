@@ -1,6 +1,6 @@
 # Harden branch: an existing core structure that is eroding
 
-Read this when the app is already organized in cores and boundaries are being crossed again, the guardians are uneven or silently empty, or new code lands without an owner. The work applies the trunk to the guardians and the debt instead of to one core: it plans with step 5 of `SKILL.md` and runs its changes with the rules of step 6.
+Read this when the app is already organized in cores and boundaries are being crossed again, the guardians are uneven or silently empty, or new code lands without an owner. The work applies the trunk to the guardians and the debt instead of to one core: once step 1 of `SKILL.md` has chosen this branch, it skips steps 2 to 4 (except recording decisions as step 2 says), plans with `to-spec` using the order of work below instead of step 5's stage list, runs its changes with the rules of step 6, and closes with the done criterion below instead of "Finish".
 
 ## Audit before planning
 
@@ -12,10 +12,10 @@ Done when every area has its findings with evidence and every escape names the g
 
 ## Order of work
 
-1. **Rescue lost decisions** into the versioned per-core logs of step 2. They are the cheapest thing to save and the first to vanish when work folders are cleaned.
+1. **Rescue lost decisions** into the versioned per-core logs of step 2 first: they are the cheapest thing to save.
 2. **Fix the recent degradation**, the crossings added since the structure was established, so the state frozen next is a clean starting point.
 3. **Build the guardians** ([guardians.md](guardians.md)) with the current state frozen in the ratchet and every `retire` entry assigned to a task. From then on nothing new can cross. Before they land, tell the other active sessions what they will check, so work in flight does not turn red on arrival.
-4. **Retire the debt** task by task: each change removes its ratchet entries and adds none. An entry becomes `permanent` only when a written rule or decision makes it legitimate.
+4. **Retire the debt** task by task: each change removes its ratchet entries and adds none.
 5. **Document**: the map as the source of ownership, the ratchet as the known debt, how to add a core, and the project instructions that make agents declare owners and fix the class of a crossing.
 
 ## Done
