@@ -19,6 +19,7 @@ Own the result, not a procession of agents.
 ## Clarify and decide
 
 - Combine questions with targeted code inspection. Use `grilling` when product decisions are unclear; investigate facts yourself.
+- Ask for a user decision in a message of its own that opens with the question, with the options and your recommendation below; never bury it inside a status or progress update, where it goes unanswered.
 - Inspect callers, constraints and existing coverage before choosing a solution; use `lean-code` for code-bearing work.
 - A recommendation from the `analyst` role is evidence, not an order. Close scope, approach, invariants and test seam yourself before delegating.
 - Stop clarifying once the remaining choices do not change the result or the risk.
@@ -68,6 +69,7 @@ Roles are skills, not agents. Load one yourself when you are going to do the wor
 
 - Consolidate documentation once behavior is stable, and only for a concrete reader or need.
 - Use `xreview` on a coherent candidate while the PR is still draft; how the review runs and how findings are consolidated lives only there. Early review is the exception: one specialist, for a concrete risk checks do not cover.
+- Never ask a writing subagent to run `xreview`: a subagent cannot launch independent reviewers. Run it yourself on the SHA the writer delivers.
 - Follow the project's Git rules for worktrees, commits, draft and Ready. Ready means implementation, necessary review and fixes are finished.
 - Check the actual candidate and its required CI before integration. Never merge without explicit user authorization. After that order you may enable auto-merge on that PR and stop watching its checks, since required checks still gate the merge; never enable it without the order. Confirm the PR reports auto-merge as enabled and retry once if it does not.
 - Delivery report: PR, candidate and checks; two to four bullets of what changed; verification run, with the flows walked and not walked; pending items and real friction observed.
