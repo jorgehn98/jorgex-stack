@@ -17,6 +17,7 @@ description: Implement a bounded change with its tests and the small documentati
 - Follow the conventions of the touched files and their neighbours; do not introduce a new pattern without need.
 - Use `lean-code` for significant code decisions; reuse it if already loaded. Prefer deleting an unnecessary mechanism over wrapping it.
 - Inspect real inputs, callers and enforced invariants before inventing edge cases.
+- Edit files with the edit tool. When a script must edit them, replace literally (split/join, or a function as the replacement) instead of an API that interprets patterns in the new text: JavaScript `String.replace` turns `$$` into `$` and expands `$&` and `$1`. This matters most with SQL and shell, where `$` is common.
 
 ## Testing decision
 
@@ -63,7 +64,7 @@ Make one decision per behavior change, before writing a test:
 ## Result
 
 - What was implemented and where.
-- Verification actually run: command, environment, scope and outcome, with the limits of that evidence.
+- Verification actually run: command, environment, the commit SHA each check ran on, scope and outcome, with the limits of that evidence.
 - Remaining limitations. Never claim a test, deployment or cleanup that did not happen.
 - Before returning, stop what you started (servers, test suites, watchers) and include the check that they are gone; never hand back with your own work still running in the background.
 - The visible flows the change touches.

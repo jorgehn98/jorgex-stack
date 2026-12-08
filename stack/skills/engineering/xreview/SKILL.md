@@ -22,7 +22,8 @@ Resolve the base in this order; never default to `main`:
 3. The branch directly underneath: the candidate whose merge-base with HEAD is closest to HEAD.
 4. Ask.
 
-- Record base SHA, head SHA and merge-base, and say why that base was selected. Review `git diff <base>...<head>`.
+- Compare against the freshly fetched remote base: run `git fetch` and use `origin/<base>`, never the local branch, which may lag behind. If the base exists only locally, say so in the report.
+- Record base SHA, head SHA and merge-base, and say why that base was selected. Review `git diff origin/<base>...<head>`.
 - Working tree: state which staged, unstaged and untracked changes are included. They are not evidence for a committed SHA; never stage files to manufacture evidence.
 - Sanity check: start from `--name-only`. If the list is far larger than the work, the base is wrong: stop and resolve it again.
 - Pass the exact `work/{name}` path when there is one. Do not infer it from the branch; if there is none, say so.
