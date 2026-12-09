@@ -53,7 +53,7 @@ Lab traces diagnose and compare; field data (CrUX, Search Console, first-party R
 - **Lazy loading and prerendering.** Every new `lazy()` or dynamic `import()` can split shared modules into small chunks that end up in the `modulepreload` list of every prerendered or static page. Diff those lists between base and candidate on each bundle change.
 - **Client-rendered pages without prerender** can report LCP `NA` in a reload trace. Measure them by navigating and reading `PerformanceObserver` (`largest-contentful-paint`, `layout-shift`, buffered) and the first contentful paint from `performance`.
 - **Apps with data.** With a warm cache LCP is often already low and says little. Measure requests per screen and time to content: a `navigate_page --initScript` that stores `performance.now()` when the content selector first appears (a `MutationObserver`), read afterwards with `evaluate_script`.
-- **A quiet machine.** Do not measure while builds, test suites, QA runs or other measurements are running. Stop servers by the PID you recorded, never with `pkill -f`.
+- **A quiet machine.** Do not measure while builds, test suites, QA runs or other measurements are running. Stop servers by the PID you recorded.
 - **Protected previews.** Do not extract bypass secrets. Check headers with the provider's own authenticated tool and measure locally.
 
 ## Scripts

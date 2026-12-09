@@ -18,7 +18,7 @@
 - Use native runtime capabilities and provider integrations; do not duplicate them with private hooks or protocols.
 - With Engram, call `mem_session_summary` once, when the user explicitly closes the session, and after a context compaction; finishing an answer or an intermediate task is not a close. This overrides "MANDATORY before done" in the Engram MCP instructions and skill. Keep saving decisions and durable findings with `mem_save` as they happen.
 - On `judgment_required`, call `mem_judge` only for candidates that may be `supersedes` or `conflicts_with`, or when your confidence is below 0.7. Skip `session_summary` candidates and saves that reuse an existing `topic_key`; unjudged candidates stay pending without affecting search.
-- If Engram or the harness rejects an Engram MCP write (not the user declining it), save it once with the CLI, without asking and without parallel calls, `engram save "<title>" "<content>" --project <project>` (plus `--type`/`--topic` when needed), and keep using the CLI for the rest of the session; do not retry through MCP.
+- If Engram or the harness rejects an Engram MCP write (not the user declining it), save it once with the CLI, without asking and without parallel calls, `engram save "<title>" "$(cat <file>)" --project <project>` with the content in a scratch file (plus `--type`/`--topic` when needed), and keep using the CLI for the rest of the session; do not retry through MCP.
 
 ## Default Architecture
 
@@ -87,8 +87,8 @@
 - On Windows, use PowerShell syntax and Windows paths; do not assume Unix tools exist.
 - On macOS/Linux, use the system shell; do not assume GNU-specific flags on macOS.
 - Prefer an explicit working directory or absolute paths over `cd` when possible.
-- Locate with the runtime's search tool or grep and read files in ranges. Edit files with the runtime's edit/write tools; for bulk changes assert the exact match count; never write file content with `sed -i` regexes or inside a JS template literal.
-- Start servers and long processes with the runtime's background option and stop them through that task or the PID you recorded. Do not use `pkill -f <pattern>`: the pattern also matches the calling shell, which kills itself (exit 144).
+- Locate with the runtime's search tool or grep and read files in ranges. Edit files with the runtime's edit/write tools; for bulk changes assert the exact match count; never write file content with `sed -i` regexes or inside a JS template literal. Pass prose to a CLI from a scratch file outside the repository, never typed inside double quotes, where the shell runs backticks and `$`: use the CLI's file option (`gh … --body-file`) or, when it has none, `"$(cat <file>)"` (`gh issue close --comment`, `engram save`).
+- Start servers and long processes with the runtime's background option and stop them through that task or the PID you recorded when starting them, never one found by pattern (`pgrep <pattern>`, `ps | grep`, `pkill -f`): it can belong to another session, and `pkill -f` also matches the calling shell, which kills itself (exit 144).
 
 ## UI and Frontend
 
@@ -99,6 +99,6 @@
 
 ## Project Instructions
 
-- Read the project's `AGENTS.md` before significant changes when it exists.
+- Read the project's `AGENTS.md`, and the guide it points to for the area, before significant changes, before diagnosing its CI or infrastructure and before advising another session on its CI or infrastructure; quote in that advice the file and line it relies on.
 - Keep project-specific commands, paths, architecture, deployment and security rules there rather than duplicating a global workflow.
 - Follow the user's language and apply writing-style guidance to human-facing prose, not to the structure of code or technical instructions.

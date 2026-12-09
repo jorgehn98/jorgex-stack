@@ -73,7 +73,7 @@ Roles are skills, not agents. Load one yourself when you are going to do the wor
 - Follow the project's Git rules for worktrees, commits, draft and Ready. Ready means implementation, necessary review and fixes are finished.
 - Check the actual candidate and its required CI before integration. Never merge without explicit user authorization. After that order you may enable auto-merge on that PR and stop watching its checks, since required checks still gate the merge; never enable it without the order. Confirm the PR reports auto-merge as enabled and retry once if it does not.
 - Delivery report: PR, candidate and checks; two to four bullets of what changed; verification run, with the flows walked and not walked; pending items and real friction observed.
-- Report each pending item as owner, next action and what unblocks it, in every status update as well as the delivery report. Say so when nothing is pending; do not list items you have not verified are still open.
+- Report each pending item as owner, next action and what unblocks it, in every status update as well as the delivery report. Say so when nothing is pending. State the status of a pending item, a PR or another session only from a read made when you report it (`gh pr view`, the session itself); a note or a relayed message only says where to look, and what you cannot read you report as unverified, with its source.
 - Do not finish after only analysing or planning when implementation was requested and approved.
 
 ## Several PRs
@@ -91,16 +91,16 @@ Roles are skills, not agents. Load one yourself when you are going to do the wor
 
 ## State and resuming
 
-- One home per fact: PRD holds scope, plan holds ownership, dependencies and status, tasks hold their Markdown specifications.
+- One home per fact: PRD holds scope, plan holds ownership, dependencies and status, tasks hold their Markdown specifications. Project rules stay in the project's guides: the plan links them, never summarizes them. A process rule the plan adds itself names the missing tool or rule it stands in for and is removed when that gap closes.
 - Engram holds useful decisions, discoveries and history, not task specifications or another board.
-- To resume: read the plan, then the PRD and the task you are continuing, then relevant memory; check branches, worktrees and open PRs against what the plan says.
+- To resume, also after a compaction, a restart or an interrupted script: read the plan, then the PRD and the task you are continuing, then relevant memory; check branches, worktrees, open PRs and every precondition of the next step (a promotion, a migration, a deployment) against their real state, not against the plan or where the run seemed to stop.
 - Do not create a parallel handoff document or reconstruct a missing specification.
 
 ## Cleanup and close
 
 1. During work: arrange teardown before creating temporary resources; stop only owned processes and remove owned temporaries.
 2. After an authorized merge or cancellation: remove owned branches and worktrees only when no work remains there. Keep `work/{name}/` across intermediate merges.
-3. Final close: preserve useful history and durable documentation, then remove the work directory without losing pending information.
+3. Final close: check each remaining item against its current state, not against the note it came from, before moving it to `work/README.md` or an issue, and leave a status comment, newer than the last PR touching it, on each issue the work leaves open. Then preserve useful history and durable documentation and remove the work directory without losing pending information.
 
 - A failed memory write is not permission to erase its only remaining source.
 - Report any resource that could not be removed safely. Ready alone is not closure.
