@@ -24,9 +24,9 @@ Run only on explicit request. A retrospective is not a phase after every task.
 
 ## Before recommending
 
-- Check existing instructions and tools first. If a rule already exists, find out why it was not effective instead of duplicating it.
+- Check existing instructions and tools first: global instructions, skills and the project's guides. If a rule already exists, find out why it was not effective instead of duplicating it. If a proposal contradicts a rule in force, name that rule and propose changing it or drop the proposal.
 - Compare equivalent bounded tasks before recommending a global model or effort change.
-- Prefer deletion, consolidation or a better division of responsibility.
+- Prefer deletion, consolidation, a better division of responsibility or a tooling fix over a new process rule. A process rule that covers a tooling gap names the fix that retires it.
 - Do not add checks, agents, dependencies or permissions automatically.
 
 ## Output

@@ -19,7 +19,7 @@ If behavior, usage or operation changed, update the docs or list them as pending
 
 List what the session owns, act, then verify each item (`git worktree list`, `git branch --list`, a PID that no longer exists).
 
-- Processes and servers: only those this session started, by recorded PID or task. Never `pkill -f`.
+- Processes and servers: only those this session started, by recorded PID or task. Never a PID found by pattern (`pgrep`, `ps | grep`, `pkill -f`).
 - Browser tabs and sessions the task opened.
 - Temporary files and scratch directories the session created.
 - Worktree and branches: only if merged or cancelled and no work remains there. Move the shell to the repository root before removing a worktree; a shell left inside a removed directory loses every later command. Before deleting a remote branch, check the ref exists (`git ls-remote --heads`); a missing ref is not an error. Never delete an unmerged branch, a branch with a PR awaiting merge, or one that is not the session's.

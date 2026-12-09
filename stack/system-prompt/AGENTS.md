@@ -87,8 +87,8 @@
 - On Windows, use PowerShell syntax and Windows paths; do not assume Unix tools exist.
 - On macOS/Linux, use the system shell; do not assume GNU-specific flags on macOS.
 - Prefer an explicit working directory or absolute paths over `cd` when possible.
-- Locate with the runtime's search tool or grep and read files in ranges. Edit files with the runtime's edit/write tools; for bulk changes assert the exact match count; never write file content with `sed -i` regexes or inside a JS template literal.
-- Start servers and long processes with the runtime's background option and stop them through that task or the PID you recorded. Do not use `pkill -f <pattern>`: the pattern also matches the calling shell, which kills itself (exit 144).
+- Locate with the runtime's search tool or grep and read files in ranges. Edit files with the runtime's edit/write tools; for bulk changes assert the exact match count; never write file content with `sed -i` regexes or inside a JS template literal. Pass prose to a CLI through a file, never as a quoted argument where the shell runs backticks and `$`: `gh` bodies and comments with `--body-file` (`gh issue close` has none: comment with `gh issue comment --body-file`, then close).
+- Start servers and long processes with the runtime's background option and stop them through that task or the PID you recorded when starting them, never one found by pattern (`pgrep`, `ps | grep`, `pkill -f`): it can belong to another session, and `pkill -f` also matches the calling shell, which kills itself (exit 144).
 
 ## UI and Frontend
 
@@ -99,6 +99,6 @@
 
 ## Project Instructions
 
-- Read the project's `AGENTS.md` before significant changes when it exists.
+- Read the project's `AGENTS.md`, and the guide it points to for the area, before significant changes, before diagnosing its CI or infrastructure and before advising another session on them; cite the line an advice relies on.
 - Keep project-specific commands, paths, architecture, deployment and security rules there rather than duplicating a global workflow.
 - Follow the user's language and apply writing-style guidance to human-facing prose, not to the structure of code or technical instructions.
