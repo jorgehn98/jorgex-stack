@@ -4,12 +4,9 @@ The contract handed to `orchestrator` or `implementer` when triage ends in apply
 
 ## Rules
 
-- Describe behavior and interfaces: types, signatures, config shapes, contracts.
-- No file paths and no line numbers; they go stale. Those belong in the triage report, not here.
-- Say what, not how. The implementer explores the code and chooses the approach.
-- Acceptance criteria are concrete and each one checkable on its own.
-- State what is out of scope, to stop adjacent work.
-- For a PR, "current behavior" is the state of the diff and the brief says what is left to finish or fix, not how to rebuild it.
+- Describe behavior and interfaces (types, signatures, config shapes, contracts), not how to implement them. The implementer explores the code.
+- No file paths and no line numbers; they go stale. Those belong in the triage report.
+- For a PR, "current behavior" is the state of the diff, and the brief says what is left to finish or fix.
 
 ## Template
 
@@ -29,14 +26,8 @@ What must be true afterwards, including edge cases and errors.
 - `Name`: what changes and why
 
 **Acceptance criteria:**
-- [ ] criterion 1
-- [ ] criterion 2
+- [ ] criterion, checkable on its own
 
 **Out of scope:**
 - what must not change
 ```
-
-## Weak versus strong
-
-Weak: "Fix the date bug in the handler around line 150."
-Strong: "Dates before 1970 are rendered as empty. They should render in ISO format like every other date, and parsing must not change for dates after 1970. Criteria: a pre-1970 date renders; a post-1970 date renders byte for byte as before; a test covers both."
