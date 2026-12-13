@@ -16,6 +16,8 @@
         "security-auditor",
         "simplifier",
         "xreview",
+        "triage",
+        "open",
         "diagnose",
         "web-performance",
         "lean-code",
