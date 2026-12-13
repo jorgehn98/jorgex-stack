@@ -81,13 +81,13 @@ Rank material by how immediately the agent needs it:
 
 - **In-skill step** — an ordered action in SKILL.md. Each step ends on a **completion criterion**: the condition that says the work is done. Make it checkable — can the agent tell done from not-done? — and, where it matters, exhaustive ("every modified model accounted for", not "produce a change list"). A vague criterion invites finishing early.
 - **In-skill reference** — a definition, rule or fact consulted on demand. A flat peer-set is a fine arrangement, not a smell: every rule of a review on one rung is still reference.
-- **External reference** — reference moved into a linked file (`references/`, `agents/`), reached by a pointer and loaded only when the pointer fires.
+- **External reference** — reference moved into a linked file (`references/`), reached by a pointer and loaded only when the pointer fires.
 
 A demanding completion criterion drives the legwork, whether the skill has steps or not: "every rule applied" binds a flat reference as "every step done" binds a sequence.
 
 #### Progressive Disclosure
 
-Moving material down the ladder keeps SKILL.md legible; moving too much hides what the agent needs. The test is **branching**: a branch is one path a run can take through the skill. Inline what every branch needs; point at what only some branches reach. A pointer's wording, not its target, decides whether the agent gets there — name the condition, not the file ("read this before grading a run that used scripts").
+Moving material down the ladder keeps SKILL.md legible; moving too much hides what the agent needs. The test is **branching**: a branch is one path a run can take through the skill. Inline what every branch needs; point at what only some branches reach. A pointer's wording, not its target, decides whether the agent gets there — name the condition, not the file ("read this before packaging a skill that has scripts").
 
 Keep 500 lines as a warning, not as the criterion. Keep a concept's definition, rules and caveats under one heading, so reading one part brings its neighbours. When a reference file is long enough that a run reads it in parts, give it a table of contents.
 
@@ -202,5 +202,7 @@ python -m scripts.package_skill <path/to/skill-folder>
 ```
 
 After packaging, give the user the resulting `.skill` file path.
+
+If the skill directory is read-only, copy the skill to a writable directory, edit and package from the copy, and keep the directory name and the `name` frontmatter unchanged so the installed skill is replaced rather than duplicated.
 
 If your runtime has a todo list, add these steps to it so you don't forget them.
