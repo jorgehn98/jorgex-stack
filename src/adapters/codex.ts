@@ -9,7 +9,6 @@ import { HOME, samePath } from "../lib/paths.js";
 import { readTextIfExists } from "../lib/fsx.js";
 import {
   readTomlSection,
-  hasTomlChildSection,
   headerName as tomlHeaderName,
   multilineStringMask,
   removeTomlSection,
@@ -97,46 +96,6 @@ function parseTomlString(raw: string | undefined): string | undefined {
     return value.slice(1, -1);
   }
   return undefined;
-}
-
-function context7HttpSection(server: CanonicalMcp["servers"][string]): string {
-  const body = [`url = ${tomlString(server.url!)}`];
-  const envHeaders: string[] = [];
-  const literalHeaders: string[] = [];
-  for (const [key, raw] of Object.entries(server.headers ?? {})) {
-    const envRef = /^\$\{(\w+)\}$/.exec(raw);
-    if (envRef) envHeaders.push(`${tomlString(key)} = ${tomlString(envRef[1]!)}`);
-    else literalHeaders.push(`${tomlString(key)} = ${tomlString(raw)}`);
-  }
-  if (literalHeaders.length > 0) body.push(`http_headers = { ${literalHeaders.join(", ")} }`);
-  if (envHeaders.length > 0) body.push(`env_http_headers = { ${envHeaders.join(", ")} }`);
-  return body.join("\n");
-}
-
-function isCompatibleContext7Server(server: CanonicalMcp["servers"][string], section: string | null): boolean {
-  if (server.transport !== "http" || typeof server.url !== "string" || section === null) return false;
-  const url = tomlAssignment(section, "url");
-  const command = tomlAssignment(section, "command");
-  const type = tomlAssignment(section, "type");
-  const enabled = tomlAssignment(section, "enabled");
-  const declaredType = type.present ? parseTomlString(type.raw) : "http";
-  return url.present
-    && parseTomlString(url.raw) === server.url
-    && !command.present
-    && declaredType === "http"
-    && (!enabled.present || enabled.raw?.trim() === "true");
-}
-
-function isCanonicalContext7Server(server: CanonicalMcp["servers"][string], section: string | null, config: string | null): boolean {
-  return isCompatibleContext7Server(server, section) && section!.trim() === context7HttpSection(server)
-    && !hasTomlChildSection(config, "mcp_servers.context7");
-}
-
-function assertCompatibleContext7(server: CanonicalMcp["servers"][string], section: string | null, config: string | null): void {
-  if ((section === null && hasTomlChildSection(config, "mcp_servers.context7"))
-    || (section !== null && !isCompatibleContext7Server(server, section))) {
-    throw new Error("Codex: MCP 'context7' entra en conflicto con una definición existente (endpoint, tipo o estado nativo incompatible). Conserva la configuración y corrige el conflicto antes de reintentar.");
-  }
 }
 
 const CODEX_PERMISSION_HEADERS = {
@@ -260,11 +219,6 @@ export const codexAdapter: Adapter = {
     const configOwnership: ConfigOwnershipChange[] = [];
     let ensureDirs: string[] | undefined;
 
-    const context7 = canonical.servers.context7;
-    if (context7 !== undefined) {
-      assertCompatibleContext7(context7, readTomlSection(contentSource, "mcp_servers.context7"), contentSource);
-    }
-
     // Permisos por defecto: solo en config fresca o vacía. Una config
     // existente no se auto-expande jamás.
     if (contentSource === null) {
@@ -347,15 +301,6 @@ export const codexAdapter: Adapter = {
       const section = `mcp_servers.${name}`;
       const existing = readTomlSection(content, section);
       const owned = ctx.ownedMcpServers?.has(name) === true;
-      if (name === "context7" && existing !== null) {
-        // Una definición compatible previa es suficiente para Context7. Solo
-        // se libera ownership si el usuario modificó la entrada creada por el
-        // Stack; nunca se reemplazan sus headers ni campos adicionales.
-        if (owned && !isCanonicalContext7Server(server, existing, content)) {
-          mcpOwnership.push({ server: name, owned: false });
-        }
-        continue;
-      }
       if (!isCanonicalMcpServerEnabled(name, server, ctx.enabledMcpServers)) {
         if (owned) {
           if (isManagedOptionalStdioServer(server, existing)) content = removeTomlSection(content!, section);
@@ -401,9 +346,6 @@ export const codexAdapter: Adapter = {
         if (literalPairs.length > 0) body.push(`http_headers = { ${literalPairs.join(", ")} }`);
         if (refPairs.length > 0) body.push(`env_http_headers = { ${refPairs.join(", ")} }`);
         content = upsertTomlSection(content, section, body.join("\n"));
-        if (name === "context7" && existing === null && !owned) {
-          mcpOwnership.push({ server: name, owned: true });
-        }
       }
     }
 
@@ -437,18 +379,6 @@ export const codexAdapter: Adapter = {
       const mcpOwnership: McpOwnershipChange[] = [];
       for (const [name, server] of Object.entries(mcp.servers)) {
         const section = `mcp_servers.${name}`;
-        if (name === "context7") {
-          const current = readTomlSection(content, section);
-          const canonical = isCanonicalContext7Server(server, current, content);
-          const owned = ctx.ownedMcpServers?.has(name) === true;
-          if (owned) {
-            if (canonical) {
-              content = removeTomlSection(content, section);
-            }
-            mcpOwnership.push({ server: name, owned: false });
-          }
-          continue;
-        }
         // Oficial preservado: con plugin Engram activo el MCP es oficial
         // (`engram setup codex`), no legacy del Stack. Uninstall lo conserva
         // incluso con --remove-engram; ese flag solo retira legacy aún propio.

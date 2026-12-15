@@ -86,7 +86,7 @@ it("uses official unpinned Pi packages and native update, with no setup pi or pr
   expect(fs.existsSync(path.join(configDir, "install", "releases"))).toBe(true);
   const mcp = JSON.parse(fs.readFileSync(path.join(configDir, "mcp.json"), "utf8"));
   expect(mcp.mcpServers.engram).toBeUndefined();
-  expect(mcp.mcpServers.context7.url).toBe("https://mcp.context7.com/mcp");
+  expect(mcp.mcpServers.context7).toBeUndefined();
   expect(mcp.mcpServers.browse).toEqual({ command: "browse", args: ["mcp"] });
 });
 

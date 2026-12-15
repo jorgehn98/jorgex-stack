@@ -41,133 +41,7 @@ function configOwnership(actions: ReturnType<typeof opencodeAdapter.planMainConf
 }
 
 
-describe("opencodeAdapter Context7 registration safety", () => {
-  it("registra Context7 ausente y reclama ownership de la entrada creada", () => {
-    const configDir = tempConfigDir();
-    const configFile = path.join(configDir, "opencode.json");
-    const [action] = opencodeAdapter.planMainConfig(loadCanonicalMcp(stackRoot()), opencodeContext(configDir));
-
-    expect(action).toMatchObject({
-      kind: "write",
-      target: configFile,
-      mcpOwnership: [{ server: "context7", owned: true }],
-    });
-    if (action?.kind !== "write") throw new Error("Expected a Context7 config write");
-
-    const root = JSON.parse(action.content) as {
-      mcp?: { servers?: Record<string, { type?: string; url?: string }>; context7?: unknown };
-    };
-    expect(root.mcp?.servers?.context7).toMatchObject({
-      type: "remote",
-      url: "https://mcp.context7.com/mcp",
-    });
-    expect(root.mcp?.context7).toBeUndefined();
-  });
-
-  it("conserva completa una entrada Context7 nativa compatible sin reclamar ownership", () => {
-    const configDir = tempConfigDir();
-    const configFile = path.join(configDir, "opencode.json");
-    const previous = {
-      model: "user/model",
-      providers: { user: { setting: "preserve" } },
-      mcp: {
-        servers: {
-          context7: {
-            type: "remote",
-            url: "https://mcp.context7.com/mcp",
-            headers: { "X-User-Setting": "preserve" },
-            userSetting: "preserve",
-          },
-          foreign: { type: "remote", url: "https://example.invalid/foreign" },
-        },
-      },
-    };
-    fs.writeFileSync(configFile, JSON.stringify(previous, null, 2) + "\n");
-
-    const [action] = opencodeAdapter.planMainConfig(loadCanonicalMcp(stackRoot()), opencodeContext(configDir));
-    expect(action).toMatchObject({ kind: "write", target: configFile });
-    if (action?.kind !== "write") throw new Error("Expected a Context7 config write");
-
-    const result = JSON.parse(action.content) as typeof previous;
-    expect(result.mcp.servers.context7).toEqual(previous.mcp.servers.context7);
-    expect(result.mcp.servers.foreign).toEqual(previous.mcp.servers.foreign);
-    expect(result.providers.user).toEqual(previous.providers.user);
-    expect(action).not.toHaveProperty("mcpOwnership");
-  });
-
-  it("con una entrada legacy plana compatible no crea un duplicado nativo que la oculte", () => {
-    const configDir = tempConfigDir();
-    const configFile = path.join(configDir, "opencode.json");
-    const legacyContext7 = {
-      type: "remote",
-      url: "https://mcp.context7.com/mcp",
-      headers: { "X-User-Setting": "preserve" },
-      userSetting: "preserve",
-    };
-    fs.writeFileSync(
-      configFile,
-      JSON.stringify({ model: "user/model", mcp: { context7: legacyContext7, foreign: { type: "remote", url: "https://example.invalid/foreign" } } }, null, 2) + "\n",
-    );
-
-    const [action] = opencodeAdapter.planMainConfig(loadCanonicalMcp(stackRoot()), opencodeContext(configDir));
-    if (action?.kind !== "write") throw new Error("Expected a Context7 config write");
-    const result = JSON.parse(action.content) as {
-      mcp: { context7?: unknown; foreign?: unknown; servers?: unknown };
-    };
-
-    expect(result.mcp.context7).toEqual(legacyContext7);
-    expect(result.mcp.foreign).toEqual({ type: "remote", url: "https://example.invalid/foreign" });
-    expect(result.mcp.servers).toBeUndefined();
-    expect(action).not.toHaveProperty("mcpOwnership");
-  });
-
-  it.each([
-    {
-      label: "otro endpoint",
-      context7: {
-        type: "remote",
-        url: "https://example.invalid/user-context7",
-        userSetting: "preserve",
-      },
-    },
-    {
-      label: "deshabilitación nativa",
-      context7: {
-        type: "remote",
-        url: "https://mcp.context7.com/mcp",
-        enabled: false,
-      },
-    },
-    {
-      label: "deshabilitación nativa con tipo inválido",
-      context7: {
-        type: "remote",
-        url: "https://mcp.context7.com/mcp",
-        enabled: "false",
-      },
-    },
-    {
-      label: "otro tipo",
-      context7: {
-        type: "local",
-        command: ["foreign-context7"],
-      },
-    },
-  ])("bloquea la colisión Context7 por $label sin mutar la configuración", ({ context7 }) => {
-    const configDir = tempConfigDir();
-    const configFile = path.join(configDir, "opencode.json");
-    const previous = {
-      model: "user/model",
-      mcp: { context7, foreign: { type: "remote", url: "https://example.invalid/foreign" } },
-    };
-    const previousBytes = JSON.stringify(previous, null, 2) + "\n";
-    fs.writeFileSync(configFile, previousBytes);
-
-    expect(() => opencodeAdapter.planMainConfig(loadCanonicalMcp(stackRoot()), opencodeContext(configDir)))
-      .toThrow(/context7|endpoint|enabled|conflict|collision/i);
-    expect(fs.readFileSync(configFile, "utf8")).toBe(previousBytes);
-  });
-
+describe("opencodeAdapter: configuración MCP inválida", () => {
   it.each(["[]", '{"broken": UNTRUSTED_CONFIG_VALUE}'])("rechaza la raíz MCP inválida sin mostrar contenido: %s", (raw) => {
     const configDir = tempConfigDir();
     const configFile = path.join(configDir, "opencode.json");
@@ -182,9 +56,7 @@ describe("opencodeAdapter Context7 registration safety", () => {
   it.each([
     { label: "contenedor array", config: { mcp: [] as unknown[] } },
     { label: "contenedor null", config: { mcp: null } },
-    { label: "entrada array", config: { mcp: { context7: [] as unknown[] } } },
-    { label: "entrada null", config: { mcp: { context7: null } } },
-  ])("rechaza Context7 cuando el $label no es un objeto MCP verificable", ({ config }) => {
+  ])("rechaza el $label porque no es un objeto MCP verificable", ({ config }) => {
     const configDir = tempConfigDir();
     const configFile = path.join(configDir, "opencode.json");
     const previous = { model: "user/model", ...config };
@@ -192,14 +64,14 @@ describe("opencodeAdapter Context7 registration safety", () => {
     fs.writeFileSync(configFile, previousBytes);
 
     expect(() => opencodeAdapter.planMainConfig(loadCanonicalMcp(stackRoot()), opencodeContext(configDir)))
-      .toThrow(/context7|mcp|object|array|conflict/i);
+      .toThrow(/mcp|object|array/i);
     expect(fs.readFileSync(configFile, "utf8")).toBe(previousBytes);
   });
 });
 
 
 describe("opencodeAdapter v2: configuración fresca nativa", () => {
-  it("emite providers/permissions/mcp.servers sin claves v1 y es byte-idempotente", () => {
+  it("emite permissions sin claves v1 y es byte-idempotente", () => {
     const configDir = tempConfigDir();
     const configFile = path.join(configDir, "opencode.json");
     const mcp = loadCanonicalMcp(stackRoot());
@@ -208,22 +80,15 @@ describe("opencodeAdapter v2: configuración fresca nativa", () => {
     const content = writeActionContent(opencodeAdapter.planMainConfig(mcp, ctx), configFile);
     const root = JSON.parse(content) as Record<string, any>;
 
-    // Formato nativo v2 (PRD §Implementation Decisions): providers en plural,
-    // permissions como lista ordenada y MCP anidado en mcp.servers.
-    expect(root).toMatchObject({
-      permissions: expect.any(Array),
-      mcp: { servers: expect.any(Object) },
-    });
+    // Formato nativo v2 (PRD §Implementation Decisions): permissions como
+    // lista ordenada. Sin servidores canónicos no se crea bloque MCP.
+    expect(root).toMatchObject({ permissions: expect.any(Array) });
+    expect(root.mcp).toBeUndefined();
     expect((root.permissions as unknown[]).length).toBeGreaterThan(0);
-    expect(root.mcp.servers.context7).toMatchObject({
-      type: "remote",
-      url: "https://mcp.context7.com/mcp",
-    });
 
     // Sin emisión legacy v1: provider/permission planos y mcp.<servidor> fuera.
     expect(root.provider).toBeUndefined();
     expect(root.permission).toBeUndefined();
-    expect(root.mcp.context7).toBeUndefined();
 
     expect(root.model).toBeUndefined();
     expect(root.providers).toBeUndefined();

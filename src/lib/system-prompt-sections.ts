@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const SYSTEM_PROMPT_SECTIONS = [
-  "system-prompt", "context7", "playwright", "chrome-devtools", "browser", "writing-style",
+  "system-prompt", "playwright", "chrome-devtools", "browser", "writing-style",
 ] as const;
 
 export type SystemPromptSections = Partial<Record<typeof SYSTEM_PROMPT_SECTIONS[number], string>>;

@@ -524,9 +524,3 @@ export function readTomlSection(existing: string | null, section: string): strin
   return lines.slice(found.start + 1, found.end).join("\n");
 }
 
-export function hasTomlChildSection(existing: string | null, section: string): boolean {
-  if (existing === null) return false;
-  const lines = existing.split(/\r?\n/);
-  const mask = multilineStringMask(lines);
-  return lines.some((line, index) => !mask[index] && headerName(line)?.startsWith(`${section}.`) === true);
-}
