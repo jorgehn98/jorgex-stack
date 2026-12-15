@@ -45,9 +45,9 @@ One `reviewer` covers correctness, tests, types, errors, comments and security i
 When the candidate is large or high risk, launch the same reviewer on two models from different providers instead of one. Large or high risk means it touches authentication, permissions, secrets, money, data integrity, a migration or a trust boundary, or it adds a large amount of source code; the user can also ask for it.
 
 - Same brief, same diff, same effort, one subagent per model, in parallel. Models of one provider are not cross-model: the value is errors that do not coincide.
-- Choose the models in this order: the ones the user named; the ones the user's global instructions list for cross-model review; otherwise, if the runtime can list its connected models, the strongest of each of two providers. Never guess a model ID or test access to one.
+- Choose the models in this order: the ones the user named; the ones the user's global instructions list for cross-model review; otherwise, if the runtime can list its connected models, the strongest of each of two providers. Use only IDs the user or the runtime gave you; a guessed ID or a probe for access wastes the round.
 - Without two usable providers, or when the runtime cannot start a child on another provider, run the single review and say so once.
-- One round, no scores. Consolidate as in step 4: a finding raised by several models is more likely real, and one raised by a single model is still checked against the code, not dropped.
+- One round that returns findings, not scores. Consolidate as in step 4: a finding raised by several models is more likely real, and one raised by a single model is still checked against the code, not dropped.
 
 ## 4. Consolidate
 
