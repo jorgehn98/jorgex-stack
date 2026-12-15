@@ -1,6 +1,6 @@
 # Delegación por niveles
 
-Los cinco roles de trabajo (`implementer`, `analyst`, `reviewer`, `security-auditor`, `simplifier`) son skills, no agentes. El principal de cada runtime carga `orchestrator` y, cuando delega, lanza el subagente general del runtime y le dice qué skill de rol cargar.
+Los cuatro roles de trabajo (`implementer`, `analyst`, `reviewer`, `simplifier`) son skills, no agentes. El principal de cada runtime carga `orchestrator` y, cuando delega, lanza el subagente general del runtime y le dice qué skill de rol cargar.
 
 El orchestrator declara un nivel por rol y, cuando hace falta, un esfuerzo. El nivel no codifica un modelo: esta página solo fija cómo se resuelve y dónde vive la escalera.
 
@@ -21,9 +21,22 @@ En OpenCode el modelo y la variante van en un solo campo (`provider/model#varian
 - Si la escalera no está definida, el hijo hereda el modelo del principal y el orchestrator lo dice una vez. No inventa IDs ni prueba acceso.
 - Stack no descubre catálogos, no guarda modelos por agente y no impone un modelo al principal.
 
+## Revisión cruzada
+
+Opcional. `xreview` revisa un candidato grande o de riesgo alto con el mismo `reviewer` en dos modelos de proveedores distintos. Como la escalera, la elección vive en tus instrucciones globales y no en Stack, que no guarda modelos ni los descubre al instalar. Una línea basta; el formato es libre:
+
+```text
+## Revisión cruzada
+Modelos = anthropic/opus, openai/gpt-6.3-astra, mismo esfuerzo en los dos
+Excluir = opencode-go, salvo deepseek
+```
+
+- Hacen falta dos proveedores distintos. Sin la línea, `xreview` solo elige modelos si el runtime sabe listar los conectados; si no, hace una revisión con un modelo y lo dice.
+- Que el runtime pueda lanzar un hijo en otro proveedor depende de él: en OpenCode el modelo se elige por subagente; en los demás hay que comprobarlo, y si no se puede, la revisión es de un solo modelo.
+
 ## Límites
 
-- La solo lectura de `analyst`, `reviewer`, `security-auditor` y `simplifier` es una instrucción de la skill. Después de un lector, el orchestrator comprueba `git status`.
+- La solo lectura de `analyst`, `reviewer` y `simplifier` es una instrucción de la skill. Después de un lector, el orchestrator comprueba `git status`.
 - Los hijos no subdelegan, y el runtime tampoco suele permitirlo: en Claude Code un subagente no puede lanzar otros, y en OpenCode `agent()` falla con «agent() cannot start agents this deep (limit 1)» salvo que se suba `experimental.subagent_depth`. Por eso lo que necesite subagentes, como los revisores de `xreview`, lo lanza el padre.
 - La skill se carga por su ID exacto. En OpenCode el hijo ve el catálogo; en Pi depende del override de abajo.
 

@@ -9,7 +9,7 @@ Las skills de Stack viven en origen agrupadas por categoría (`stack/skills/<cat
 - **marketing:** dirección visual, páginas de conversión y crecimiento orgánico. Una sola categoría para marketing y creativo porque se usan encadenadas. `visual-director` es el límite: también sirve a interfaces de producto.
 - **agent-tooling:** crear skills y servidores MCP.
 
-No hay una categoría `core`: con veintiséis skills sería una abstracción de más, y `productivity` cumple ese papel.
+No hay una categoría `core`: con veinticinco skills sería una abstracción de más, y `productivity` cumple ese papel.
 
 ## Decisiones
 

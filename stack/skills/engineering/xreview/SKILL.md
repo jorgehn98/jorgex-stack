@@ -1,11 +1,11 @@
 ---
 name: xreview
-description: Review a PR, branch or local change with only the reviewers its risks need. Use on explicit request, before marking a PR Ready, or when orchestrator needs independent review of a coherent candidate before delivery.
+description: Review a PR, branch or local change with an independent reviewer, on several models when the change is large or high risk. Use on explicit request, before marking a PR Ready, or when orchestrator needs independent review of a coherent candidate before delivery.
 ---
 
 # Xreview
 
-Review a coherent candidate with the reviewers its risks need. Not a fixed panel and not a repository audit.
+Review a coherent candidate with an independent reviewer. Not a fixed panel and not a repository audit.
 
 ## 1. Target
 
@@ -30,19 +30,24 @@ Resolve the base in this order; never default to `main`:
 
 ## 3. Reviewers
 
-| Reviewer | Launch when the change |
-|---|---|
-| reviewer | touches non-trivial source, tests or code that should be tested, error handling or fallbacks, meaningful invariants, or comments |
-| security-auditor | touches authentication, authorization, permissions, secrets, sensitive data, input validation, webhooks or other trust boundaries |
-| simplifier | introduces or touches material complexity |
+One `reviewer` covers correctness, tests, types, errors, comments and security in a single pass. It does not replace deterministic verification (tests, checks), which still runs.
 
-- Zero to three reviewers. Zero does not waive deterministic verification.
-- Launch one general subagent per reviewer and tell it to load that skill by name. Never load a reviewer skill in the agent holding the conversation: that is not an independent review.
+- Launch one general subagent and tell it to load `reviewer` by name. Never load the reviewer skill in the agent holding the conversation: that is not an independent review.
 - If you cannot launch subagents (you are one yourself), do not review it yourself either: return to the parent one brief per reviewer (role skill, scope, `base...head` with its SHAs, worktree, diff path) and stop.
-- Give each one its primary scope (paths or hunks and the risk it owns) and the support context it needs, not the whole parent conversation.
+- Give it the scope (paths or hunks and the main risk) and the support context it needs, not the whole parent conversation.
 - Tell the reviewers not to run Git or shell. Write the diff to a temporary file outside the repository and pass its path and the SHAs; they read it in ranges with their read tool.
 - Reviewers must not modify files. The existing `implementer` applies approved fixes and simplifications. No comment writer, tester or specialist chain.
 - A writer finishing, a commit, a test run or marking Ready does not trigger a review.
+- `simplifier` is not part of the review. Launch it, the same way, only when the user asks or complexity is the question; its proposals never block.
+
+### Cross-model review
+
+When the candidate is large or high risk, launch the same reviewer on two models from different providers instead of one. Large or high risk means it touches authentication, permissions, secrets, money, data integrity, a migration or a trust boundary, or it adds a large amount of source code; the user can also ask for it.
+
+- Same brief, same diff, same effort, one subagent per model, in parallel. Models of one provider are not cross-model: the value is errors that do not coincide.
+- Choose the models in this order: the ones the user named; the ones the user's global instructions list for cross-model review; otherwise, if the runtime can list its connected models, the strongest of each of two providers. Never guess a model ID or test access to one.
+- Without two usable providers, or when the runtime cannot start a child on another provider, run the single review and say so once.
+- One round, no scores. Consolidate as in step 4: a finding raised by several models is more likely real, and one raised by a single model is still checked against the code, not dropped.
 
 ## 4. Consolidate
 
@@ -55,7 +60,7 @@ Resolve the base in this order; never default to `main`:
 ## 5. After fixes
 
 - **Fix-check**: verify the finding, its correction and the nearby regression risk, preferably with deterministic evidence.
-- **Delta review**: review changed hunks and affected contracts when a fix invalidates coverage or adds risk; reopen only the relevant reviewer.
+- **Delta review**: review changed hunks and affected contracts when a fix invalidates coverage or adds risk; reopen the reviewer.
 - **Full review**: only when the effective diff or integration context changed too broadly to keep the earlier coverage.
 - After a retarget or a rewritten parent in stacked PRs, recompute diff and merge-base even if the head is unchanged.
 - The base branch advancing does not invalidate coverage or call for a new review. An independent PR integrates the base once, when its merge turn starts; only one PR per repository is in that turn at a time.
@@ -67,7 +72,7 @@ Resolve the base in this order; never default to `main`:
 Write the report in the user's language.
 
 - Scope reviewed: base, head and how the base was chosen.
-- Reviewers run and skipped, with the reason.
+- Reviewer and models run; if the change was large or high risk and the review was not cross-model, why.
 - Blocking findings, then non-blocking suggestions.
 - Verification run and remaining limits.
 
