@@ -21,7 +21,7 @@ En OpenCode el modelo y la variante van en un solo campo (`provider/model#varian
 - Si la escalera no está definida, el hijo hereda el modelo del principal y el orchestrator lo dice una vez. No inventa IDs ni prueba acceso.
 - Stack no descubre catálogos, no guarda modelos por agente y no impone un modelo al principal.
 
-## Panel de un nivel y revisión cruzada
+## Varios modelos por nivel y revisión cruzada
 
 Un nivel puede nombrar varios modelos unidos con `+`, cada uno con su esfuerzo. Una delegación normal usa el primero; el resto solo entra cuando `xreview` hace una revisión cruzada. Esa revisión usa el nivel N4 para un candidato grande o de riesgo alto, y lanza el mismo `reviewer` una vez por modelo de esa línea, en proveedores distintos:
 
@@ -30,7 +30,7 @@ N3 = <proveedor>/<modelo> / effort medium
 N4 = <proveedor>/<modelo> / effort medium + <otro proveedor>/<modelo> / effort medium
 ```
 
-- Hacen falta dos proveedores distintos en N4. Con un solo modelo en N4, o sin escalera, la revisión es de un modelo: con el del N4, o heredando el tuyo si no hay escalera. Sin escalera, `xreview` solo elige modelos si el runtime sabe listar los conectados.
+- Hacen falta dos proveedores distintos en N4. Si N4 nombra un solo modelo, o dos del mismo proveedor, la revisión es de un modelo: el primero de N4. Si N4 no está definido (o no hay escalera), hereda el tuyo; solo entonces `xreview` elige modelos con la lista del runtime, si sabe listarlos.
 - Qué proveedores usas lo decide lo que escribas ahí: para excluir uno basta no nombrarlo. Stack no guarda modelos ni los descubre al instalar.
 - Que el runtime pueda lanzar un hijo en otro proveedor depende de él: en OpenCode el modelo se elige por subagente; en los demás hay que comprobarlo, y si no se puede, la revisión es de un solo modelo.
 

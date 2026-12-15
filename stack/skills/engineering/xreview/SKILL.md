@@ -44,9 +44,9 @@ One `reviewer` covers correctness, tests, types, errors, comments and security i
 
 A large or high-risk candidate gets the same reviewer at level N4 (N3 otherwise). When the N4 line of the user's ladder names models from two providers, launch the reviewer once per model instead of once. Large or high risk means it touches authentication, permissions, secrets, money, data integrity, a migration or a trust boundary, or it changes roughly 500 lines of source or more; the user can also ask for it.
 
-- Same brief, same diff, one subagent per model, in parallel, each at the effort its ladder entry gives. Models of one provider are not cross-model: the value is errors that do not coincide.
-- Choose the models in this order: the ones the user named for this review; the models joined with `+` on the ladder's N4 line (see `orchestrator`, Levels); otherwise, if the runtime has a way to list its connected models, the most capable model of each of two providers. Use only IDs the user or the runtime gave you; a guessed ID or a probe for access wastes the round.
-- Without two usable providers, or when the runtime cannot start a child on another provider, run the single review at N4 and say so once.
+- Same brief, same diff, one subagent per model, in parallel, each at the effort its ladder entry gives (no effort when the model came from the user or the runtime without one). Models of one provider are not cross-model: the value is errors that do not coincide.
+- Choose the models in this order: the ones the user named for this review; the models joined with `+` on the ladder's N4 line (see `orchestrator`, Levels); only when no N4 line is defined, and if the runtime has a way to list its connected models, the most capable model of each of two providers. Use only IDs the user or the runtime gave you; a guessed ID or a probe for access wastes the round.
+- Without two usable providers, or when the runtime cannot start a child on another provider, run the single review and say so once: with the first model of the N4 line, or with your own model when N4 is not defined.
 - One round that returns findings, not scores. Consolidate as in step 4: a finding raised by several models is more likely real, and one raised by a single model is still checked against the code, not dropped.
 
 ## 4. Consolidate
