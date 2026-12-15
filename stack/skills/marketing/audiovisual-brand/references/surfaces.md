@@ -24,6 +24,7 @@ Every sheet has the same sections in the same order, so any agent reads them the
 ```markdown
 ---
 state: testing | closed | legacy
+validated: yes | no
 updated: YYYY-MM-DD
 supersedes: <path in legacy/, if any>
 ---
@@ -66,4 +67,4 @@ Besides the common sections:
 
 ## Personal brand
 
-When the person is the protagonist, every video sheet also decides: shot and framing, background and light, wardrobe, how it is recorded (phone or camera, microphone), how fluffs are handled, and which parts may use an AI-generated voice or image of the person, with the permission recorded.
+When the person is the protagonist, every video sheet also decides its shot and framing within the recording guidance in [foundations](foundations.md), and which parts may use an AI-generated voice or image of the person, with the permission recorded.

@@ -20,12 +20,12 @@ A brief for a piece names the surface and links its sheet, and brings what the s
 For "edit this video for YouTube and make its cover":
 
 1. Identify the surfaces: horizontal video and YouTube thumbnail.
-2. Open `audiovisual/README.md` and check their state. If either is not `closed`, say so before producing and do not invent the style: offer to close it with this skill.
+2. Open `audiovisual/README.md` and check their state. If either is not `closed`, say so before producing and do not invent the style: offer to close it with this skill. If a sheet is `validated: no`, this piece validates it: report what the sheet lacked.
 3. Load `foundations.md`, both sheets, and their approved and rejected references.
 4. Check the inputs each sheet requires and ask only for what is missing.
 5. Use the template for each surface; AI only where the sheet allows it, from the canonical references.
 6. Read the rotation log, choose what varies, and write the log afterwards.
-7. Run each sheet's checklist and the export checks.
+7. Run each sheet's checklist and the export checks as a separate pass, by another reviewer when one is available: crop, platform specs, legibility, and that what is reported matches what was made.
 8. Check sound and motion with whatever the model can perceive, and ask the user to listen or watch on a phone for what it cannot.
 9. Deliver at the sheet's path and name, and report what is done, what is unverified and what waits on the user.
 

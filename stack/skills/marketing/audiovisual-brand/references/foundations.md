@@ -30,7 +30,7 @@ Present voices as the same line in every candidate, and music as one recommended
 ## Video grammar
 
 - **Layers.** Which layers exist (footage, brand graphics, captions, motion) and what each may and may not do; how recorded footage and the brand layer coexist (a zoom affects the footage, not the brand frame).
-- **Editing recorded footage.** Silence cuts, rhythm, jump cuts, B-roll, zooms, colour, how fluffs are handled, target duration per format. For a personal brand this is the central decision: it applies the style even to plain footage.
+- **Editing recorded footage.** Silence cuts, rhythm, jump cuts, B-roll, zooms, colour, target duration per format. For a personal brand this is the central decision: it applies the style even to plain footage.
 - **Motion graphics.** How much background movement and effects, transitions, text entrances, and the moments that earn emphasis.
 - **Captions.** Always or not, style, minimum size measured on a phone, reading speed; whether a speech bubble or on-screen text replaces them; every voiced line readable without sound.
 - **Openings and closings.** The hook in the first seconds, brand intro and outro if they exist, end screens.
@@ -38,7 +38,7 @@ Present voices as the same line in every candidate, and music as one recommended
 
 ## Recording (short)
 
-Only what the style needs from the camera: light quantity and colour, framing, background, wardrobe, microphone, phone or camera. Keep it to one short section: editing and motion carry the style even without a recording guide.
+Only what the style needs from the camera: light quantity and colour, framing, background, wardrobe, microphone, phone or camera, and how fluffs are handled. Keep it to one short section.
 
 ## Variation rule
 

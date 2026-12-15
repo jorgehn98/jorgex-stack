@@ -1,6 +1,6 @@
 ---
 name: audiovisual-brand
-description: "Define, test and document a brand's audiovisual style surface by surface (post images, image and video carousels, stories, vertical reels/TikTok/Shorts, horizontal and YouTube video, YouTube/blog/reel covers, video editing, motion graphics, captions, music and voice, including AI voice) through test rounds the user chooses from, and keep it current with a legacy folder. Use when the user wants to set up, redo or tidy their audiovisual brand or video and image style, settle how a type of piece should look or sound, or close or change a surface's style; also when a production skill meets a surface whose style is not closed. It does not produce pieces (production skills) or direct a one-off piece (visual-director)."
+description: "Define a brand's audiovisual style surface by surface: images, carousels, stories, reels and shorts, YouTube video, covers, editing, motion graphics, captions, music and voice. Use when the user wants to set up, redo or tidy their audiovisual brand or video and image style, settle or change how a type of piece looks or sounds, or stop pieces coming out all the same; also when a production skill meets a surface whose style is not closed. It does not produce pieces (production skills) or direct a one-off piece (visual-director)."
 compatibility: "For agents with access to the brand's files. Image, video or voice generation, a video studio and grilling are optional: use what is available and ask before installing anything, spending credits, uploading or publishing."
 metadata:
   version: "1.0.0-draft"
@@ -23,8 +23,8 @@ Work case by case with real samples and write the rule after the user chooses, n
 
 - **Surface**: one type of piece with its own format and job (reel, YouTube cover, image carousel…). The brand's **surface map** lists every surface it uses or may use, with its state.
 - **Sheet**: the written style of one surface, with exact values (px, hex, dB, font names, voice and reference ids), what is **fixed** and what **varies**, and links to approved and rejected examples.
-- **States**: `not started`, `testing`, `closed`, `legacy`. Only a `closed` sheet is a rule for production.
-- **Variation rule**: a closed style is not a template that yields identical pieces. Every sheet says which dimensions rotate between pieces (scene, background, layout, opening, music track, edit rhythm…) and how often they may repeat, and a log records what each piece used. Clone pieces with the same structure and the same audio are a failure of the system, not of production.
+- **States**: `not started`, `testing`, `closed`, `legacy`. Only a `closed` sheet is a rule for production. A sheet also says `validated: yes` once a real piece has been produced from it; until then production follows it and reports what it lacked.
+- **Variation rule**: a closed style is not a template that yields identical pieces. Every sheet says what is fixed and what rotates between pieces; the shared rule and its log are in [foundations](references/foundations.md). Clone pieces with the same structure and the same audio are a failure of the system, not of production.
 - **Close on the spot**: when the user confirms a choice, the old version moves to `legacy/` and the new one is written in that same turn (see "Closing a decision"). Decisions left in chat get lost.
 - **Sample vs piece**: a style sample answers a style question and does not trigger scripts, recordings or other teams' work. Say which one you are making whenever it could be read either way.
 - **Perception**: check what your model and tools can actually perceive. If you can listen to audio or watch video, do it. If you cannot, inspect frames, contact sheets and measurements, and ask the user explicitly to listen or watch on the target device. An unchecked modality is pending, never passed.
@@ -48,22 +48,23 @@ audiovisual/
 ```
 
 - Use the user's language for folder and file names if the brand's records use it; the names above are roles. If the brand already has an equivalent convention (`archive/` instead of `legacy/`, for example), ask once and follow it.
-- **Test rounds** go in the brand's work or scratch area, one folder per surface and round (`<work>/audiovisual/<surface>/round-N/` with originals, a contact sheet and notes), never all in one folder. When the surface closes, approved and useful rejected examples move to `references/<surface>/` and the rest of its rounds is deleted: tests are not brand material.
+- **Test rounds** go in the brand's work or scratch area, one folder per surface and round (`<work>/audiovisual/<surface>/round-N/`, or `foundations/round-N/` for phases 2 to 4, with originals, a contact sheet and notes), never all in one folder. When the surface closes, approved and useful rejected examples move to `references/<surface>/` and the rest of its rounds is deleted: tests are not brand material.
 - **Production assets and templates** (logos, fonts, music files, sprites, composition templates) live where production works, for example a video studio, and link to the sheet. A sheet copied into the studio drifts from the original; keep one home per datum.
 - Approved style never lives only in `work/`, a task card, memory or the chat.
 
 ## Workflow
 
-Phases have gates: do not start the next phase until the user has approved what the current one delivers. Inside a phase, recommend and move on; the user says "go ahead" or stops what they dislike. Waiting for a choice at every step was the main complaint about pace.
+Phases have gates: do not start the next phase until the user has approved what the current one delivers. Inside a phase, recommend and move on; the user says "go ahead" or stops what they dislike. Waiting for a choice at every step makes the process slow.
 
 ### 0. Framing
 
-Load the brand's existing rules (instructions, tone, who appears on camera) before proposing anything: style work drifted into formats the brand never uses because nobody checked. Then settle, using `grilling` if it is available and the answers would change scope or risk:
+Load the brand's existing rules (instructions, tone, who appears on camera) before proposing anything, and check each request against them, so the work does not drift into formats the brand never uses. Then settle, using `grilling` if it is available and the answers would change scope or risk:
 
 - which brands are covered and who appears (the person, a spokesperson, a mascot, nobody);
 - scope: the whole surface map, including channels not used yet, or only some surfaces;
 - decision mode and pace: recommend-and-advance with gates (default) or a choice at every round; working now in session or over days;
 - budget and spend cap per batch, and who else uses the same accounts;
+- paid dependencies allowed (software, licences, fonts);
 - what happens to published and scheduled pieces made in the old style.
 
 **Done when** the answers are written in the README's framing section and the user has seen them.
@@ -77,7 +78,7 @@ Inventory what exists before generating anything:
 - the product or subject, when pieces show it: real interface texts and data, never invented;
 - external references the user admires.
 
-Measure canonical assets (logo size, colours, grid) and fix them before any generation; working from an AI redraw of the logo instead of the real file cost a full redo. Build the surface map from [surfaces](references/surfaces.md), marking each surface used, planned or not needed.
+Measure canonical assets (logo size, colours, grid) and fix them before any generation: an AI redraw drifts from the real logo and everything built on it has to be redone. Build the surface map from [surfaces](references/surfaces.md), marking each surface used, planned or not needed.
 
 **Done when** the user confirms the map is complete and the order of work. Save the map, the liked references and what is being replaced (it will move to `legacy/` as each part closes).
 
@@ -89,41 +90,41 @@ Ask style questions with images, not in the abstract. Generative tools are good 
 
 **Done when** the user approves the foundations on images and they are written with exact values.
 
-### 3. Sound foundations
+### 3. Video grammar
 
-Open when the first video surface has an approved visual sample without audio, so sound and image are judged separately. Decide whether each type of piece is spoken before writing for it, the voice (the user's own recording, a cloned voice with permission, or a catalogue AI voice) and its direction, the character of the music (emotion, not only tempo), mix levels, sound effects, music rotation and sources. Detail in [foundations](references/foundations.md).
+On short silent samples (around 12 s) of the first video surface, decide editing of recorded footage, motion graphics, captions, openings and closings, technical export per platform, and the short recording guidance. Detail in [foundations](references/foundations.md). Skip this phase and the next if the brand publishes no video.
 
-**Done when** the user has listened to and approved voices, musical character and mix on a real sample.
+**Done when** the user approves a silent sample watched on a phone.
 
-### 4. Video grammar
+### 4. Sound foundations
 
-On short samples (around 12 s), decide editing of recorded footage, motion graphics, captions, openings and closings, and technical export per platform. For a personal brand, editing and motion carry the style even when the footage is plain; recording guidance (light, light colour, framing, background) is a short complement. Detail in [foundations](references/foundations.md).
+Add sound to the approved silent sample, so sound and image are judged separately. Decide whether each type of piece is spoken before writing for it, the voice (the user's own recording, a cloned voice with permission, or a catalogue AI voice) and its direction, the character of the music (emotion, not only tempo), mix levels, sound effects, music rotation and sources. Detail in [foundations](references/foundations.md).
 
-**Done when** the user approves a sample watched on a phone.
+**Done when** the user has listened to and approved voices, musical character and mix on that sample.
 
 ### 5. Surface rounds
 
-Close each surface on the map in the agreed order, usually starting with the most frequent one (it fixes what is shared) and then its sibling surfaces. For each: start from references the user likes, run rounds (next section), check objective criteria before showing, and show several examples of the same system so the user sees the variation. What each sheet must decide is in [surfaces](references/surfaces.md).
+Close each surface on the map in the agreed order (user ideas that appear on the way go into the map without derailing the current surface), usually starting with the most frequent one (it fixes what is shared) and then its sibling surfaces. For each: start from references the user likes, run rounds (next section), check objective criteria before showing, and show several examples of the same system so the user sees the variation. What each sheet must decide is in [surfaces](references/surfaces.md).
 
 **Done when** the user chooses explicitly and the decision is closed (see "Closing a decision").
 
 ### 6. Validation with a real piece
 
-Before calling the system ready, run one real piece per family through production using only the sheets, with a list of open corrections checked at every version. Whatever the piece needed that the sheet did not say goes back into the sheet; until then the sheet is provisional.
+Before calling the system ready, run one real piece per family through production using only the sheets, with a list of open corrections checked at every version. Whatever the piece needed that the sheet did not say goes back into the sheet, which then gets `validated: yes`.
 
 **Done when** the piece is approved and the sheet and template reflect it.
 
 ### 7. Closing the system
 
-Every surface is `closed` or has a written reason why not; production skills and automations point to the sheets; scheduled pieces in the old style were replaced (create and verify the new before cancelling the old); `legacy/` is complete; no document cites a path that no longer exists. Report what is closed, what is provisional and what still waits on the user.
+Every surface is `closed` or has a written reason why not; production skills and automations point to the sheets; scheduled pieces in the old style were replaced (create and verify the new before cancelling the old); `legacy/` is complete; no document cites a path that no longer exists. Report what is closed, what is not yet validated and what still waits on the user.
 
 ## Test rounds
 
 - **Options**: two per subject when exploring a style; three named directions for a surface (four when ordering a scale, from loudest to quietest); one variable at three or four levels when adjusting; A/B or A/B/C for technical choices. Change one variable per round.
 - **Presentation**: a labelled contact sheet (1A, 1B…) plus the individual files, all with absolute paths; at phone size and at real size; next to what exists today; real approved content, with anything illustrative marked as such.
-- **With each option**: objective checks (safe area, crop, contrast, legibility at thumbnail size, accents), a short pro and con, the cost (credits, hours, licences) and a cheaper alternative when there is one. End with one recommendation and one closed question.
+- **With each option**: objective checks (safe area, crop, contrast, legibility at thumbnail size, accents), a short pro and con, the cost (credits, hours, licences) and a cheaper alternative when there is one. End with one recommendation and one closed question. The question does not block: carry on with the recommendation unless the user stops it; an explicit choice is needed only to close a surface or pass a gate.
 - **Ask well**: group questions, separate the blocking ones from those with a default and say until when a default can change. When a comment does not name the option, confirm which one before acting. Translate the user's adjectives ("expressive", "natural") into parameters and test them on one or two lines before a batch.
-- **Cost**: check the real price before launching, warn before passing the cap and log spend per batch.
+- **Cost and dependencies**: check the real price before launching, warn before passing the cap and log spend per batch. Look at the actual file and licence before recommending a font, track or tool.
 
 ## Closing a decision
 
