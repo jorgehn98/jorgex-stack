@@ -36,32 +36,6 @@ function readMcpConfig(file: string): string | null {
   return content;
 }
 
-function isCompatibleContext7Server(server: CanonicalMcp["servers"][string], value: unknown): boolean {
-  if (server.transport !== "http" || typeof server.url !== "string" || !isRecord(value)) return false;
-  return value.type === "http" && value.url === server.url;
-}
-
-function canonicalContext7Server(server: CanonicalMcp["servers"][string]): Record<string, unknown> {
-  const headers: Record<string, string> = {};
-  for (const [key, raw] of Object.entries(server.headers ?? {})) {
-    headers[key] = /^\$\{(\w+)\}$/.test(raw) ? "" : raw;
-  }
-  return {
-    type: "http",
-    url: server.url,
-    ...(Object.keys(headers).length > 0 ? { headers } : {}),
-  };
-}
-
-function isCanonicalContext7Server(server: CanonicalMcp["servers"][string], value: unknown): boolean {
-  return isCompatibleContext7Server(server, value) && isDeepStrictEqual(value, canonicalContext7Server(server));
-}
-
-function assertCompatibleContext7(server: CanonicalMcp["servers"][string], value: unknown): void {
-  if (value !== undefined && !isCompatibleContext7Server(server, value)) {
-    throw new Error("Claude Code: MCP 'context7' entra en conflicto con una definición existente (endpoint o tipo incompatible). Conserva la configuración y corrige el conflicto antes de reintentar.");
-  }
-}
 
 
 /** Engram integrado por el plugin oficial de marketplace; sus hooks y skill de memoria no sustituyen al MCP user separado que registra el setup oficial y que Stack no posee ni muta. */
@@ -159,10 +133,6 @@ export const claudeCodeAdapter: Adapter = {
       if (rawServers !== undefined && !isRecord(rawServers)) {
         throw new Error("Claude Code: la clave 'mcpServers' debe ser un objeto; corrígela antes de reintentar install.");
       }
-      const existingServers = rawServers as Record<string, unknown> | undefined;
-      const context7 = canonical.servers.context7;
-      if (context7 !== undefined) assertCompatibleContext7(context7, existingServers?.["context7"]);
-
       const servers = (root["mcpServers"] ??= {}) as Record<string, Record<string, unknown>>;
       for (const [name, server] of Object.entries(canonical.servers)) {
         // Plugin oficial activo: sus hooks y skill no incluyen este MCP; el
@@ -180,15 +150,6 @@ export const claudeCodeAdapter: Adapter = {
         }
         const existing = servers[name];
         const owned = ctx.ownedMcpServers?.has(name) === true;
-        if (name === "context7" && existing !== undefined) {
-          // Context7 es requerido, pero una entrada previa compatible puede
-          // pertenecer al usuario. Si el Stack la creó y el usuario la cambió,
-          // se conserva y se libera ownership para no tocarla en uninstall.
-          if (owned && !isCanonicalContext7Server(server, existing)) {
-            mcpOwnership.push({ server: name, owned: false });
-          }
-          continue;
-        }
         if (!isCanonicalMcpServerEnabled(name, server, ctx.enabledMcpServers)) {
           if (owned) {
             if (isManagedOptionalStdioServer(server, existing)) delete servers[name];
@@ -230,9 +191,6 @@ export const claudeCodeAdapter: Adapter = {
             url: server.url,
             ...(Object.keys(headers).length > 0 ? { headers } : {}),
           };
-          if (name === "context7" && existing === undefined && !owned) {
-            mcpOwnership.push({ server: name, owned: true });
-          }
         }
       }
     });
@@ -265,15 +223,6 @@ export const claudeCodeAdapter: Adapter = {
         }
         const servers = rawServers;
         for (const [name, server] of Object.entries(mcp.servers)) {
-          if (name === "context7") {
-            const canonical = isCanonicalContext7Server(server, servers[name]);
-            const owned = ctx.ownedMcpServers?.has(name) === true;
-            if (owned) {
-              if (canonical) delete servers[name];
-              mcpOwnership.push({ server: name, owned: false });
-            }
-            continue;
-          }
           // Oficial preservado: con plugin Engram presente el MCP es oficial
           // (setup `engram setup claude-code`), no legacy del Stack. Uninstall
           // lo conserva incluso con --remove-engram; ese flag solo retira

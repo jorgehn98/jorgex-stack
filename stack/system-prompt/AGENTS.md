@@ -38,7 +38,7 @@
 ## Code and Comments
 
 - Prefer deletion or reuse before adding code; do not sacrifice clarity or correctness for fewer lines.
-- Keep modules focused and reuse real library APIs; consult current documentation when needed.
+- Keep modules focused and reuse real library APIs; when needed, consult the official documentation for the version the project actually uses.
 - Explain non-obvious reasons, invariants and hazards in comments, not what the code already says.
 - Preserve legal notices, critical safety context and runtime metadata.
 - Leave clear code uncommented rather than adding filler.

@@ -406,36 +406,6 @@ function objectValue(value: unknown): Record<string, unknown> | null {
     : null;
 }
 
-function isCompatibleContext7Server(server: CanonicalMcp["servers"][string], value: unknown): boolean {
-  const current = objectValue(value);
-  if (server.transport !== "http" || typeof server.url !== "string" || current === null) return false;
-  return current.type === "remote" && current.url === server.url
-    && (current.enabled === undefined || current.enabled === true);
-}
-
-function canonicalContext7Server(server: CanonicalMcp["servers"][string]): Record<string, unknown> {
-  const headers: Record<string, string> = {};
-  for (const [key, raw] of Object.entries(server.headers ?? {})) {
-    const envRef = /^\$\{(\w+)\}$/.exec(raw);
-    headers[key] = envRef ? `{env:${envRef[1]!}}` : raw;
-  }
-  return {
-    type: "remote",
-    url: server.url,
-    ...(Object.keys(headers).length > 0 ? { headers } : {}),
-  };
-}
-
-function isCanonicalContext7Server(server: CanonicalMcp["servers"][string], value: unknown): boolean {
-  return isCompatibleContext7Server(server, value) && isDeepStrictEqual(value, canonicalContext7Server(server));
-}
-
-function assertCompatibleContext7(server: CanonicalMcp["servers"][string], value: unknown): void {
-  if (value !== undefined && !isCompatibleContext7Server(server, value)) {
-    throw new Error("OpenCode: MCP 'context7' entra en conflicto con una definición existente (endpoint, tipo o estado nativo incompatible). Conserva la configuración y corrige el conflicto antes de reintentar.");
-  }
-}
-
 function ensureObject(parent: Record<string, unknown>, key: string, fieldPath: string): Record<string, unknown> {
   if (parent[key] === undefined) parent[key] = {};
   const value = objectValue(parent[key]);
@@ -560,9 +530,6 @@ export const opencodeAdapter: Adapter = {
         servers ??= ensureObject(mcp, "servers", "mcp.servers");
         return servers;
       };
-      const context7 = canonical.servers.context7;
-      if (context7 !== undefined) assertCompatibleContext7(context7, inContext("context7"));
-
       root["$schema"] ??= "https://opencode.ai/config.json";
 
       // Permisos v2: lista ordenada que se siembra en config fresca o vacía.
@@ -645,15 +612,6 @@ export const opencodeAdapter: Adapter = {
           );
           continue;
         }
-        if (name === "context7" && existing !== undefined) {
-          // Context7 es requerido, pero una entrada previa compatible puede
-          // pertenecer al usuario. Si el Stack la creó y el usuario la cambió,
-          // se conserva y se libera ownership para no tocarla en uninstall.
-          if (owned && !isCanonicalContext7Server(server, existing)) {
-            mcpOwnership.push({ server: name, owned: false });
-          }
-          continue;
-        }
         if (!isCanonicalMcpServerEnabled(name, server, ctx.enabledMcpServers)) {
           if (owned) {
             if (isManagedOptionalStdioServer(server, existing)) {
@@ -694,9 +652,6 @@ export const opencodeAdapter: Adapter = {
             url: server.url,
             ...(Object.keys(headers).length > 0 ? { headers } : {}),
           };
-          if (name === "context7" && existing === undefined && !owned) {
-            mcpOwnership.push({ server: name, owned: true });
-          }
         }
       }
 
@@ -904,15 +859,6 @@ export const opencodeAdapter: Adapter = {
                   ? "OpenCode: MCP 'engram' oficial (plugin) se conserva; usa el desinstalador oficial de Engram para retirarlo."
                   : "OpenCode: plugin engram.ts ilegible — MCP 'engram' y su estado se conservan sin verificar.",
               );
-              continue;
-            }
-            if (name === "context7") {
-              const canonical = isCanonicalContext7Server(server, currentServer(name));
-              const owned = ctx.ownedMcpServers?.has(name) === true;
-              if (owned) {
-                if (canonical) removeServer(name);
-                mcpOwnership.push({ server: name, owned: false });
-              }
               continue;
             }
             if (!server.optional) {

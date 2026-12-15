@@ -103,7 +103,7 @@ export const piAdapter: Adapter = {
   adaptSystemPromptSections(sections, ctx) {
     return ctx.browseInvocation ? { ...sections, browser: [sections.browser, BROWSE_GUIDANCE].filter(Boolean).join("\n\n") } : sections;
   },
-  planUnmerge(canonical, ctx) {
+  planUnmerge(_canonical, ctx) {
     const prompt = path.join(ctx.configDir, "AGENTS.md");
     const actions: FileAction[] = [{ kind: "write", target: prompt, content: removeSystemPromptSections(readTextIfExists(prompt) ?? "") }];
     const target = path.join(ctx.configDir, "mcp.json");
@@ -113,10 +113,9 @@ export const piAdapter: Adapter = {
       for (const name of ctx.ownedMcpServers ?? []) {
         const current = root.mcpServers[name];
         if (!isRecord(current)) continue;
-        const canonicalContext = { url: canonical.servers.context7?.url, headers: { CONTEXT7_API_KEY: "" } };
         const canonicalBrowse = { command: "browse", args: ["mcp"] };
         const canonicalLegacy = { command: LEGACY_BROWSER_CONTROL_INVOCATION.command, args: [...LEGACY_BROWSER_CONTROL_INVOCATION.args] };
-        const expected = name === "context7" ? canonicalContext : name === "browse" ? canonicalBrowse : name === LEGACY_BROWSER_CONTROL_SERVER ? canonicalLegacy : null;
+        const expected = name === "browse" ? canonicalBrowse : name === LEGACY_BROWSER_CONTROL_SERVER ? canonicalLegacy : null;
         if (expected && JSON.stringify(current) === JSON.stringify(expected)) delete root.mcpServers[name];
       }
     }) });
@@ -171,22 +170,13 @@ export const piAdapter: Adapter = {
     return planOwnedProjection({ kind: "copy", source, target: path.join(ctx.configDir, "extensions", "jorgex-header.ts") }, ctx);
   },
 
-  planMainConfig(canonical, ctx) {
+  planMainConfig(_canonical, ctx) {
     const target = path.join(ctx.configDir, "mcp.json");
-    let created = false;
     const content = upsertJson(readTextIfExists(target), (root) => {
       root.mcpServers ??= {};
       if (!isRecord(root.mcpServers)) throw new Error(`Pi: mcpServers inválido en ${target}`);
-      if (root.mcpServers.context7 !== undefined) {
-        if (!isRecord(root.mcpServers.context7) || root.mcpServers.context7.url !== canonical.servers.context7?.url) throw new Error(`Pi: Context7 incompatible en ${target}`);
-        return;
-      }
-      const server = canonical.servers.context7;
-      if (!server || server.transport !== "http" || !server.url) throw new Error("Pi: falta Context7 HTTP canónico");
-      root.mcpServers.context7 = { url: server.url, headers: { CONTEXT7_API_KEY: "" } };
-      created = true;
     });
-    const ownership = created ? [{ server: "context7", owned: true }] : [];
+    const ownership: { server: string; owned: boolean }[] = [];
     const legacy = JSON.stringify({ command: LEGACY_BROWSER_CONTROL_INVOCATION.command, args: [...LEGACY_BROWSER_CONTROL_INVOCATION.args] });
     const nativeContent = upsertJson(content, (root) => {
       const servers = root.mcpServers as Record<string, unknown>;
