@@ -21,17 +21,17 @@ En OpenCode el modelo y la variante van en un solo campo (`provider/model#varian
 - Si la escalera no está definida, el hijo hereda el modelo del principal y el orchestrator lo dice una vez. No inventa IDs ni prueba acceso.
 - Stack no descubre catálogos, no guarda modelos por agente y no impone un modelo al principal.
 
-## Revisión cruzada
+## Panel de un nivel y revisión cruzada
 
-La línea es opcional. `xreview` revisa un candidato grande o de riesgo alto con el mismo `reviewer` en dos modelos de proveedores distintos. Como la escalera, la elección vive en tus instrucciones globales y no en Stack, que no guarda modelos ni los descubre al instalar. Una línea basta; el formato es libre:
+Un nivel puede nombrar varios modelos unidos con `+`, cada uno con su esfuerzo. Una delegación normal usa el primero; el resto solo entra cuando `xreview` hace una revisión cruzada. Esa revisión usa el nivel N4 para un candidato grande o de riesgo alto, y lanza el mismo `reviewer` una vez por modelo de esa línea, en proveedores distintos:
 
 ```text
-## Revisión cruzada
-Modelos = <proveedor>/<modelo>, <otro proveedor>/<modelo>, mismo esfuerzo en los dos
-Excluir = <proveedor que no quieras usar>
+N3 = <proveedor>/<modelo> / effort medium
+N4 = <proveedor>/<modelo> / effort medium + <otro proveedor>/<modelo> / effort medium
 ```
 
-- Hacen falta dos proveedores distintos. Sin la línea, `xreview` solo elige modelos si el runtime sabe listar los conectados; si no, hace una revisión con un modelo y lo dice.
+- Hacen falta dos proveedores distintos en N4. Con un solo modelo en N4, o sin escalera, la revisión es de un modelo: con el del N4, o heredando el tuyo si no hay escalera. Sin escalera, `xreview` solo elige modelos si el runtime sabe listar los conectados.
+- Qué proveedores usas lo decide lo que escribas ahí: para excluir uno basta no nombrarlo. Stack no guarda modelos ni los descubre al instalar.
 - Que el runtime pueda lanzar un hijo en otro proveedor depende de él: en OpenCode el modelo se elige por subagente; en los demás hay que comprobarlo, y si no se puede, la revisión es de un solo modelo.
 
 ## Límites

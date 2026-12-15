@@ -32,10 +32,10 @@ Roles are skills, not agents. Load one yourself when you are going to do the wor
 |---|---|---|---|
 | `implementer` | A bounded change with its tests and local docs | N3 | medium |
 | `analyst` | One concrete question about the codebase before deciding | N2 | medium |
-| `reviewer` | Correctness, coverage, types, errors, comments and security of a candidate | N3 (N4 when it touches authentication, permissions, secrets or trust boundaries) | high |
+| `reviewer` | Correctness, coverage, types, errors, comments and security of a candidate | N3; N4 when the candidate is large or high risk (`xreview` defines it) | high |
 | `simplifier` | Material complexity in a change, using `lean-code` | N2 | medium |
 
-- **Levels**: N1 mechanical, N2 standard, N3 high, N4 maximum. N1 is also the level for delegated work that needs no role skill at all. Resolve the level with the ladder defined in the user's global instructions for this runtime (for example `N3 = ...`). Pass `model` and `effort` to the child only when that ladder defines them; never guess a model ID or an effort name. Without a ladder, the child inherits your model, and you say so once. The same instructions may name the models for cross-model review, which `xreview` resolves.
+- **Levels**: N1 mechanical, N2 standard, N3 high, N4 maximum. N1 is also the level for delegated work that needs no role skill at all. Resolve the level with the ladder defined in the user's global instructions for this runtime (for example `N3 = ...`). Pass `model` and `effort` to the child only when that ladder defines them; never guess a model ID or an effort name. Without a ladder, the child inherits your model, and you say so once. A level may name several models joined with `+`, each with its own effort: a delegation uses the first, and the others are used only when `xreview` runs a cross-model review at that level.
 - The roles of analysis (`analyst`, `reviewer`, `simplifier`) must not modify files or run shell commands. That is an instruction, not an enforced boundary: after a reader returns, check `git status` yourself.
 
 ## Delegate
