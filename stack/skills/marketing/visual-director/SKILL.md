@@ -3,7 +3,7 @@ name: visual-director
 description: "Manual visual direction for premium websites and interfaces, audiovisual pieces, and fixed graphics. Use only when the user explicitly invokes visual-director or Visual Director; do not load automatically for ordinary styling, buttons, forms, or bug fixes. Turns a brief into visual directions, a coherent visual system, a minimum sufficient production method, and a defining prototype."
 compatibility: "For coding agents with project/file access. No external tool, framework, design service, browser tool, or rendering engine is mandatory: check what is already available and request authorized setup only when a real need requires it. Verify current official documentation and runtime support before committing to a technology."
 metadata:
-  version: "2.1.2-draft"
+  version: "2.1.3-draft"
   opencode/autoinvoke: false
 ---
 
@@ -127,7 +127,7 @@ Actual capability depends on the model, interface and tool: not every environmen
 
 Report what was actually built, how it was previewed, what was verified and what remains unverified, plus known compromises. Do not call an unseen result premium or imply a review that did not happen. Treat user feedback as a delta: adjust only the affected scope, and reopen a specific decision if feedback contradicts it rather than restarting the whole brief.
 
-When the user accepts a final piece and asks for it to serve future work, record the accepted style in the project's existing style memory as an **approved example** with its scope: values, roles, composition, image/motion/audio where applicable, assets and rights, and a link to the real example version. A campaign example is not automatically an identity norm; promote it to a general rule only with explicit authorization. Keep one home per datum (history in Git/project records, not a duplicate ledger).
+When the user accepts a final piece and asks for it to serve future work, record the accepted style in the project's existing style memory as an **approved example** with its scope: values, roles, composition, image/motion/audio where applicable, assets and rights, and a link to the real example version. A campaign example is not automatically an identity norm; promote it to a general rule only with explicit authorization. Keep one home per datum (history in Git/project records, not a duplicate ledger). When the brand keeps a surface-by-surface audiovisual system (sheets per surface, as `audiovisual-brand` writes them), that system owns the rule: an example becomes a rule, or a closed surface changes, through that skill, not from a piece.
 
 ## Stop conditions
 
