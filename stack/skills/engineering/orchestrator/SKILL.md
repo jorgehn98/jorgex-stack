@@ -32,12 +32,11 @@ Roles are skills, not agents. Load one yourself when you are going to do the wor
 |---|---|---|---|
 | `implementer` | A bounded change with its tests and local docs | N3 | medium |
 | `analyst` | One concrete question about the codebase before deciding | N2 | medium |
-| `reviewer` | Correctness, coverage, types, errors and comments of a candidate | N3 | high |
-| `security-auditor` | Authorization, permissions, sensitive data and trust boundaries | N4 | medium |
+| `reviewer` | Correctness, coverage, types, errors, comments and security of a candidate | N3; N4 when the candidate is large or high risk (`xreview` defines it) | high |
 | `simplifier` | Material complexity in a change, using `lean-code` | N2 | medium |
 
-- **Levels**: N1 mechanical, N2 standard, N3 high, N4 maximum. N1 is also the level for delegated work that needs no role skill at all. Resolve the level with the ladder defined in the user's global instructions for this runtime (for example `N3 = ...`). Pass `model` and `effort` to the child only when that ladder defines them; never guess a model ID or an effort name. Without a ladder, the child inherits your model, and you say so once.
-- The roles of analysis (`analyst`, `reviewer`, `security-auditor`, `simplifier`) must not modify files or run shell commands. That is an instruction, not an enforced boundary: after a reader returns, check `git status` yourself.
+- **Levels**: N1 mechanical, N2 standard, N3 high, N4 maximum. N1 is also the level for delegated work that needs no role skill at all. Resolve the level with the ladder defined in the user's global instructions for this runtime (for example `N3 = ...`). Pass `model` and `effort` to the child only when that ladder defines them; never guess a model ID or an effort name. Without a ladder, the child inherits your model, and you say so once. A level may name several models joined with `+`, each with its own effort: a delegation uses the first, and the others are used only when `xreview` runs a cross-model review at that level.
+- The roles of analysis (`analyst`, `reviewer`, `simplifier`) must not modify files or run shell commands. That is an instruction, not an enforced boundary: after a reader returns, check `git status` yourself.
 
 ## Delegate
 
@@ -68,7 +67,7 @@ Roles are skills, not agents. Load one yourself when you are going to do the wor
 ## Review and deliver
 
 - Consolidate documentation once behavior is stable, and only for a concrete reader or need.
-- Use `xreview` on a coherent candidate while the PR is still draft; how the review runs and how findings are consolidated lives only there. Early review is the exception: one specialist, for a concrete risk checks do not cover.
+- Use `xreview` on a coherent candidate while the PR is still draft; how the review runs and how findings are consolidated lives only there. Early review is the exception: one reviewer, for a concrete risk checks do not cover.
 - Never ask a writing subagent to run `xreview`: a subagent cannot launch independent reviewers. Run it yourself on the SHA the writer delivers.
 - Follow the project's Git rules for worktrees, commits, draft and Ready. Ready means implementation, necessary review and fixes are finished.
 - Check the actual candidate and its required CI before integration. Never merge without explicit user authorization. After that order you may enable auto-merge on that PR and stop watching its checks, since required checks still gate the merge; never enable it without the order. Confirm the PR reports auto-merge as enabled and retry once if it does not.

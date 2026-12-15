@@ -1,6 +1,6 @@
 # JorgeX Stack
 
-Shared configuration for **Claude Code, Codex CLI, OpenCode v2 and official Pi**: twenty-seven local skills, no agents of its own and native integrations, applied through each runtime's own mechanisms. Stack does not install a second Pi runtime and keeps no private provider contracts or receipts.
+Shared configuration for **Claude Code, Codex CLI, OpenCode v2 and official Pi**: twenty-six local skills, no agents of its own and native integrations, applied through each runtime's own mechanisms. Stack does not install a second Pi runtime and keeps no private provider contracts or receipts.
 
 ## Quick start
 
@@ -59,9 +59,9 @@ npx skills add jorgehn98/jorgex-stack -g --skill implementer
 
 ## Shared canon
 
-**Skills:** twenty-seven local skills, grouped by category in `stack/skills/<category>/` and copied flat to `~/.agents/skills`: **engineering** (orchestrator, software-factory, core-build, implementer, analyst, reviewer, security-auditor, simplifier, xreview, triage, open, diagnose, web-performance, lean-code, project-architect), **productivity** (grilling, second-opinion, close, retro, what, to-spec), **marketing** (visual-director, audiovisual-brand, landing-launch, organic-growth) and **agent-tooling** (skill-creator, mcp-builder). They are copied whole, with no updater for external repositories and no skill pins. Pi, Codex and OpenCode discover them natively; Claude uses one link per skill from its native path, not another copy. `engineering` requires `productivity`, because the orchestrator uses `to-spec`, `grilling` and `second-opinion`.
+**Skills:** twenty-six local skills, grouped by category in `stack/skills/<category>/` and copied flat to `~/.agents/skills`: **engineering** (orchestrator, software-factory, core-build, implementer, analyst, reviewer, simplifier, xreview, triage, open, diagnose, web-performance, lean-code, project-architect), **productivity** (grilling, second-opinion, close, retro, what, to-spec), **marketing** (visual-director, audiovisual-brand, landing-launch, organic-growth) and **agent-tooling** (skill-creator, mcp-builder). They are copied whole, with no updater for external repositories and no skill pins. Pi, Codex and OpenCode discover them natively; Claude uses one link per skill from its native path, not another copy. `engineering` requires `productivity`, because the orchestrator uses `to-spec`, `grilling` and `second-opinion`.
 
-**Roles:** the five work roles are skills, not agents. The primary agent belongs to the runtime and loads `orchestrator`; when it delegates, it uses the runtime's general subagent and tells it which role skill to load. Stack projects no agent file and does not save models per agent. The orchestrator declares a level and effort per role, and the level-to-model ladder lives in your global instructions for each runtime: see [delegation](docs/references/delegation.md).
+**Roles:** the four work roles are skills, not agents. The primary agent belongs to the runtime and loads `orchestrator`; when it delegates, it uses the runtime's general subagent and tells it which role skill to load. Stack projects no agent file and does not save models per agent. The orchestrator declares a level and effort per role, and the level-to-model ladder lives in your global instructions for each runtime: see [delegation](docs/references/delegation.md).
 
 A single profile serves both human and programmatic use. Native APIs (SDK/CLI, Codex app-server, OpenCode v2 server, Pi RPC) allow structured operations according to each host, not a universal takeover of an open TTY. Herdr is neither installed nor configured: an existing personal integration is kept.
 

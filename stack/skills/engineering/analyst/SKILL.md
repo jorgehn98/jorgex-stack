@@ -32,7 +32,7 @@ description: Investigate one concrete codebase question and return evidence and 
 ## Limits
 
 - Never modify files or run shell commands, even when the runtime offers them. Do not apply migrations, deploy or change data.
-- Report security risks as evidence; a full audit belongs to security-auditor.
+- Report security risks as evidence; a security review of a change belongs to `reviewer`.
 - An analysis result is not permission to implement.
 
 ## Result
