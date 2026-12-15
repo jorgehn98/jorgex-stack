@@ -133,7 +133,7 @@ Every surface is `closed` or has a written reason why not; production skills and
 When the user confirms ("this is how I want carousels"), do all of this in the same turn, before anything else; decisions left in chat get lost:
 
 1. Write or update the sheet (or the foundations section) with exact values, fixed versus varying, and its approved and rejected examples.
-2. Move what it replaces to `legacy/`, mirroring the original path; add a row to `legacy/README.md` (item, date, reason, **replaced by**) and point the new sheet to it with `supersedes`. Before moving, find every reference to the old path (skills, automations, templates, documents) and update it.
+2. Move what it replaces to `legacy/` (a small change follows "Changes later" instead), mirroring the original path; add a row to `legacy/README.md` (item, date, reason, **replaced by**) and point the new sheet to it with `supersedes`. Before moving, find every reference to the old path (skills, automations, templates, documents) and update it.
 3. Move the approved examples from the round folder to `references/<surface>/`.
 4. Update the surface's state in the README and add the entry to `decisions.md` with the user's words; if you interpreted a non-literal answer, say the interpretation in the chat.
 5. Update the production skill and template that cover the surface, or propose creating them ([handoff](references/handoff.md)).
@@ -143,7 +143,7 @@ The decision is closed only when all six are done. Legacy material is kept, not 
 
 ## Changes later
 
-A small change (one value, one margin, one track) goes into the sheet, the template and `decisions.md` at once, with the old and new value in the log, which is its legacy record. A change of style on one surface reopens a short round, retires the old sheet to `legacy/`, leaves the new one `validated: no` and checks sibling surfaces derived from it. A change to foundations (palette, type, character, voice) first lists every affected sheet, sets them `validated: no`, then validates one real piece per family. A correction the user repeats once becomes a rule in the sheet.
+A small change (a few values or sentences: a margin, a track, a phrase) edits only those lines in the sheet and template and is logged in `decisions.md` with the old and new value; nothing moves to `legacy/`. A change of style on one surface reopens a short round, retires the old sheet to `legacy/`, leaves the new one `validated: no` and checks sibling surfaces derived from it. A change to foundations (palette, type, character, voice) first lists every affected sheet, sets them `validated: no`, then validates one real piece per family. A correction the user repeats once becomes a rule in the sheet.
 
 ## Reporting
 
