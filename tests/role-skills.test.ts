@@ -25,6 +25,13 @@ it("keeps the four roles as portable skills: only name and description, no model
   }
 });
 
+it("keeps model IDs out of the skills that resolve models at run time", () => {
+  for (const skill of ["engineering/xreview", "productivity/second-opinion"]) {
+    const source = fs.readFileSync(path.resolve("stack/skills", skill, "SKILL.md"), "utf8");
+    expect(source, skill).not.toMatch(/\b(opus|sonnet|haiku|fable|gpt-|deepseek|astra)\b/i);
+  }
+});
+
 it("installs the roles as shared skills and projects no agent file in any runtime", async () => {
   for (const runtime of ["claude-code", "codex", "opencode", "pi"] as const) {
     expect(await runInstall({ runtimes: [runtime], targetDir: root, dryRun: false, yes: true, opencodeTargetMajor: 2 }), runtime).toBe(0);

@@ -33,7 +33,7 @@ Resolve the base in this order; never default to `main`:
 One `reviewer` covers correctness, tests, types, errors, comments and security in a single pass. It does not replace deterministic verification (tests, checks), which still runs.
 
 - Launch one general subagent and tell it to load `reviewer` by name. Never load the reviewer skill in the agent holding the conversation: that is not an independent review.
-- If you cannot launch subagents (you are one yourself), do not review it yourself either: return to the parent one brief per reviewer (role skill, scope, `base...head` with its SHAs, worktree, diff path) and stop.
+- If you cannot launch subagents (you are one yourself), do not review it yourself either: return to the parent one brief per reviewer and model (role skill, models, scope, `base...head` with its SHAs, worktree, diff path) and stop.
 - Give it the scope (paths or hunks and the main risk) and the support context it needs, not the whole parent conversation.
 - Tell the reviewers not to run Git or shell. Write the diff to a temporary file outside the repository and pass its path and the SHAs; they read it in ranges with their read tool.
 - Reviewers must not modify files. The existing `implementer` applies approved fixes and simplifications. No comment writer, tester or specialist chain.
@@ -42,10 +42,10 @@ One `reviewer` covers correctness, tests, types, errors, comments and security i
 
 ### Cross-model review
 
-When the candidate is large or high risk, launch the same reviewer on two models from different providers instead of one. Large or high risk means it touches authentication, permissions, secrets, money, data integrity, a migration or a trust boundary, or it adds a large amount of source code; the user can also ask for it.
+When the candidate is large or high risk and two models can be resolved, launch the same reviewer on two models from different providers instead of one. Large or high risk means it touches authentication, permissions, secrets, money, data integrity, a migration or a trust boundary, or it changes roughly 500 lines of source or more; the user can also ask for it.
 
 - Same brief, same diff, same effort, one subagent per model, in parallel. Models of one provider are not cross-model: the value is errors that do not coincide.
-- Choose the models in this order: the ones the user named; the ones the user's global instructions list for cross-model review; otherwise, if the runtime can list its connected models, the strongest of each of two providers. Use only IDs the user or the runtime gave you; a guessed ID or a probe for access wastes the round.
+- Choose the models in this order: the ones the user named; the ones listed under "Cross review" in the user's global instructions; otherwise, if the runtime has a way to list its connected models, the most capable model of each of two providers. Pass each model the way the runtime takes one per subagent, as for a level's model. Use only IDs the user or the runtime gave you; a guessed ID or a probe for access wastes the round.
 - Without two usable providers, or when the runtime cannot start a child on another provider, run the single review and say so once.
 - One round that returns findings, not scores. Consolidate as in step 4: a finding raised by several models is more likely real, and one raised by a single model is still checked against the code, not dropped.
 

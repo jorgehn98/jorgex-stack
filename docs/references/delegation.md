@@ -23,12 +23,12 @@ En OpenCode el modelo y la variante van en un solo campo (`provider/model#varian
 
 ## Revisión cruzada
 
-Opcional. `xreview` revisa un candidato grande o de riesgo alto con el mismo `reviewer` en dos modelos de proveedores distintos. Como la escalera, la elección vive en tus instrucciones globales y no en Stack, que no guarda modelos ni los descubre al instalar. Una línea basta; el formato es libre:
+La línea es opcional. `xreview` revisa un candidato grande o de riesgo alto con el mismo `reviewer` en dos modelos de proveedores distintos. Como la escalera, la elección vive en tus instrucciones globales y no en Stack, que no guarda modelos ni los descubre al instalar. Una línea basta; el formato es libre:
 
 ```text
 ## Revisión cruzada
-Modelos = anthropic/opus, openai/gpt-6.3-astra, mismo esfuerzo en los dos
-Excluir = opencode-go, salvo deepseek
+Modelos = <proveedor>/<modelo>, <otro proveedor>/<modelo>, mismo esfuerzo en los dos
+Excluir = <proveedor que no quieras usar>
 ```
 
 - Hacen falta dos proveedores distintos. Sin la línea, `xreview` solo elige modelos si el runtime sabe listar los conectados; si no, hace una revisión con un modelo y lo dice.
