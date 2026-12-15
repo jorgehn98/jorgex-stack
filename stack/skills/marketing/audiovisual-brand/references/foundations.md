@@ -14,19 +14,6 @@ What every surface inherits. Write it in `foundations.md` with exact values, one
 - **Limits of tone.** What the brand never does visually (urgency, bait numbers, a genre's clichés).
 - **Narrative.** Whether every piece carries a story, including tutorials.
 
-## Sound
-
-- **Spoken or not**, per type of piece, decided before writing: a script written for silent text blocks sounds robotic once voiced.
-- **Voice casting** per role: the user's own recorded voice, a clone of it (explicit permission, recorded in the sheet), or a catalogue AI voice. Record provider, voice id and parameters.
-- **Voice direction.** The user's adjectives translated into parameters (stability, emotion tags, emphasis) and confirmed on one or two lines before a batch.
-- **Musical character.** The emotion the music carries, not only tempo or genre: music chosen by BPM without listening came out sad. Sources and licences allowed.
-- **Mix.** Fixed levels (music under voice, ducking while speaking), cuts on the beat, loudness per platform.
-- **Sound effects.** Which ones belong to the brand and which are banned.
-- **Rotation.** How often a track may repeat, whether unused tracks can be reused, and the music log.
-- **Cost** of generated voice and music per piece, and its cap.
-
-Present voices as the same line in every candidate, and music as one recommended track plus one alternative with measurements (tempo, key, brightness). The user listens before anything is edited on top.
-
 ## Video grammar
 
 - **Layers.** Which layers exist (footage, brand graphics, captions, motion) and what each may and may not do; how recorded footage and the brand layer coexist (a zoom affects the footage, not the brand frame).
@@ -40,9 +27,22 @@ Present voices as the same line in every candidate, and music as one recommended
 
 Only what the style needs from the camera: light quantity and colour, framing, background, wardrobe, microphone, phone or camera, and how fluffs are handled. Keep it to one short section.
 
+## Sound
+
+- **Spoken or not** per type of piece, as settled in the framing: a script written for silent text blocks sounds robotic once voiced.
+- **Voice casting** per role: the user's own recorded voice, a clone of it (explicit permission, recorded in the sheet), or a catalogue AI voice. Record provider, voice id and parameters.
+- **Voice direction.** Parameters (stability, emotion tags, emphasis), recorded in the sheet.
+- **Musical character.** The emotion the music carries, not only tempo or genre: tempo alone does not tell the emotion, so listen before choosing. Sources and licences allowed.
+- **Mix.** Fixed levels (music under voice, ducking while speaking), cuts on the beat, loudness per platform.
+- **Sound effects.** Which ones belong to the brand and which are banned.
+- **Rotation.** How often a track may repeat, whether unused tracks can be reused, and the music log.
+- **Cost** of generated voice and music per piece, and its cap.
+
+Present voices as the same line in every candidate, and music as one recommended track plus one alternative with measurements (tempo, key, brightness). The user listens before anything is edited on top.
+
 ## Variation rule
 
 - The dimensions that rotate between pieces (scene, background, layout, opening, character pose, music track, edit rhythm, colour accent within the palette).
 - The minimum change between consecutive pieces of a surface (for example, at least three dimensions) and the repeat window per element (no background or track repeated within the last N pieces).
 - The rotation log in `logs/` that production reads before a piece and writes after it.
-- Each sheet then lists its own fixed and varying elements; this block holds only the shared rule.
+- This block holds only the shared rule; each sheet lists its own fixed and varying elements.

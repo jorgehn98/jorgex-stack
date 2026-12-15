@@ -35,7 +35,9 @@ supersedes: <path in legacy/, if any>
 ## Safe area        measured in px per platform, plus profile-grid and preview crops
 ## Composition      allowed layouts, in order of preference
 ## Type and colour  roles used here, minimum sizes, colours allowed and banned
-## People and characters  who appears, how, from which canonical reference
+## People and characters  who appears, how, from which canonical reference; for a person,
+                         shot and framing and which parts may use AI voice or image of them
+                         (permission recorded)
 ## Text             formula, length, tone, call to action per channel
 ## Sound            spoken or not, voice, music character, mix (video surfaces)
 ## Editing and motion  rhythm, cuts, effects, captions (video surfaces)
@@ -64,7 +66,3 @@ Besides the common sections:
 | YouTube thumbnail | Share of the frame for the person or character; number of words (two to four is a common hook); contrast; the corner left free for the duration badge; relation to the blog cover. Loudness comes from size, contrast and expression, not from banned colours or urgency. |
 | Blog cover | Formats and sizes (including web formats); background bank; layouts and their rotation; what AI generates and what code composes (headlines and accents outside the AI). |
 | Reel cover | Framing inside the profile-grid crop; title legible at thumbnail size; relation to the video frames (the first frame rarely works). |
-
-## Personal brand
-
-When the person is the protagonist, every video sheet also decides its shot and framing within the recording guidance in [foundations](foundations.md), and which parts may use an AI-generated voice or image of the person, with the permission recorded.
