@@ -157,12 +157,17 @@ describe("upsertTomlSection", () => {
       .toBe('model = "gpt-5.6-sol"\r\n[foreign]\r\nvalue = true\r\n');
   });
 
-  it("preserva CRLF al retirar claves propias desde el adapter", () => {
+  it("preserva CRLF al retirar una sección MCP desde el adapter", () => {
     const configDir = tempConfigDir();
     const configFile = path.join(configDir, "config.toml");
+    // El canon no trae servidores; un MCP requerido de ejemplo ejercita el desmontaje.
+    const mcp = { servers: { ejemplo: { transport: "stdio" as const, command: "managed" } } };
     const content = [
       'model = "gpt-5.6-sol"',
       "model_context_window = 872000",
+      "",
+      "[mcp_servers.ejemplo]",
+      'command = "managed"',
       "",
       "[foreign]",
       'value = "kept"',
@@ -170,11 +175,12 @@ describe("upsertTomlSection", () => {
     ].join("\r\n");
     fs.writeFileSync(configFile, content);
 
-    const unmerged = writeActionContent(codexAdapter.planUnmerge(loadCanonicalMcp(stackRoot()), {
+    const unmerged = writeActionContent(codexAdapter.planUnmerge(mcp, {
       ...codexContext(configDir),
       ownedConfigFields: new Set(["model", "model_context_window"]),
     }), configFile);
 
+    expect(unmerged).not.toContain("[mcp_servers.ejemplo]");
     expect(unmerged).toContain('[foreign]\r\nvalue = "kept"\r\n');
     expect(unmerged).not.toMatch(/(?<!\r)\n/);
   });
