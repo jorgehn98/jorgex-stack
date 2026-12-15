@@ -17,11 +17,11 @@ A brief for a piece names the surface and links its sheet, and brings what the s
 
 ## What a production procedure covers
 
-For "edit this video for YouTube and make its cover":
+For example, for "edit this video for YouTube and make its cover":
 
 1. Identify the surfaces: horizontal video and YouTube thumbnail.
 2. Open `audiovisual/README.md` and check their state. If either is not `closed`, say so before producing and do not invent the style: offer to close it with this skill. If a sheet is `validated: no`, follow it and report what it lacked; once the piece is approved, the gaps are recorded and `validated: yes` is set with this skill, not by production.
-3. Load `foundations.md`, both sheets, and their approved and rejected references.
+3. Load `foundations.md`, both sheets, and their approved and rejected references (`campaign-*` examples are context, not rules).
 4. Check the inputs each sheet requires and ask only for what is missing.
 5. Use the template for each surface; AI only where the sheet allows it, from the canonical references.
 6. Read the rotation log, choose what varies, and write the log afterwards.

@@ -39,7 +39,8 @@ audiovisual/
                    variation rule
   surfaces/        one sheet per surface
   references/      foundations/ and one folder per surface: approved-* and rejected-*
-                   examples, each with a line on why
+                   examples, each with a line on why (campaign-* for one-off examples
+                   that are not a rule)
   decisions.md     log of choices: date, surface, option, the user's words, what changed
   logs/            rotation, music used, spend per batch
   legacy/          everything retired, mirroring its original path, with a README table
@@ -99,7 +100,9 @@ On short samples (around 12 s) of the first video surface, without added music, 
 
 Add sound to the approved sample, so sound and image are judged separately: the Sound block of [foundations](references/foundations.md).
 
-**Done when** the user has listened to and approved voices, musical character and mix on that sample. Then write the Variation rule block, now that all its dimensions exist (at the end of phase 2 if the brand has no video).
+Re-check caption timing against the voice. Then propose the Variation rule block, now that all its dimensions exist (at the end of phase 2 if the brand has no video).
+
+**Done when** the user has listened to and approved voices, musical character and mix on that sample, and has approved the Variation rule block.
 
 ### 5. Surface rounds
 
@@ -111,7 +114,7 @@ Close each surface on the map in the agreed order (user ideas that appear on the
 
 Before calling the system ready, run one real piece per family through production using only the sheets, with a list of open corrections checked at every version. Whatever the piece needed that the sheet did not say goes back into the sheet. If the user chose not to have a production skill, sheets stay `validated: no` and phase 7 says so.
 
-**Done when** the piece is approved, the sheet and template reflect it and the sheet says `validated: yes`.
+**Done when** the piece is approved, the sheets and templates it used reflect it and say `validated: yes`. Sibling sheets the piece did not use stay `no` until a piece uses them.
 
 ### 7. Closing the system
 
@@ -140,7 +143,7 @@ The decision is closed only when all six are done. Legacy material is kept, not 
 
 ## Changes later
 
-A small change (one value, one margin, one track) goes into the sheet, the template and `decisions.md` at once. A change of style on one surface reopens a short round, retires the old sheet to `legacy/`, leaves the new one `validated: no` and checks sibling surfaces derived from it. A change to foundations (palette, type, character, voice) first lists every affected sheet, then validates one real piece per family. A correction the user repeats once becomes a rule in the sheet.
+A small change (one value, one margin, one track) goes into the sheet, the template and `decisions.md` at once, with the old and new value in the log, which is its legacy record. A change of style on one surface reopens a short round, retires the old sheet to `legacy/`, leaves the new one `validated: no` and checks sibling surfaces derived from it. A change to foundations (palette, type, character, voice) first lists every affected sheet, sets them `validated: no`, then validates one real piece per family. A correction the user repeats once becomes a rule in the sheet.
 
 ## Reporting
 

@@ -61,7 +61,7 @@ Besides the common sections:
 | Image carousel | Number of slides; slide types and order (cover, content, card, closing); role of the mascot or person; text over photo (overlay opacity, minimum contrast). |
 | Video or mixed carousel | Which slides are video; duration per slide; the shared audio track (some platforms use one track for the whole carousel); a static cover; consistency with the image carousel. |
 | Story | Its own safe area (top and bottom bars); stickers and links; duration; whether it derives from a reel or a carousel. |
-| Vertical short video | Narrative structure and hook; spoken or not; voices; music and mix; captions or bubbles; motion; opening and closing; duration; differences between platforms and whether one file serves all. |
+| Vertical short video | Narrative structure and hook; spoken or not (as settled in the framing, refined here); voices; music and mix; captions or bubbles; motion; opening and closing; duration; differences between platforms and whether one file serves all. |
 | Horizontal video and YouTube | Types of video; editing of recorded footage (cuts, zooms, B-roll, colour); brand frame or lower thirds; chapters; end screen; captions; music; intro and outro. |
 | YouTube thumbnail | Share of the frame for the person or character; number of words (two to four is a common hook); contrast; the corner left free for the duration badge; relation to the blog cover. Loudness comes from size, contrast and expression, not from banned colours or urgency. |
 | Blog cover | Formats and sizes (including web formats); background bank; layouts and their rotation; what AI generates and what code composes (headlines and accents outside the AI). |
