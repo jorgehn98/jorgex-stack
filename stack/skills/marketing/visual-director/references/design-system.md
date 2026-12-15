@@ -63,4 +63,4 @@ Define how the system adapts across breakpoints, aspect ratios and output format
 
 ## Brand precedence
 
-If a supplied brand system conflicts with these defaults, the brand system wins unless the user explicitly asks for a reinterpretation. A working direction is provisional; it does not overwrite an existing kit. Exact values have one owner (code, tokens or the master file); this reference explains intent, it does not duplicate values. See [design record](design-record.md).
+If a supplied brand system conflicts with these defaults, the brand system wins unless the user explicitly asks for a reinterpretation. For an audiovisual piece, a closed sheet for its surface (from `audiovisual-brand`) is that brand system: read it and keep to it rather than redefining the surface from one piece. A working direction is provisional; it does not overwrite an existing kit. Exact values have one owner (code, tokens or the master file); this reference explains intent, it does not duplicate values. See [design record](design-record.md).
