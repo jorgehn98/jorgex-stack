@@ -1,16 +1,4 @@
 {
-  "$comment": "Context7 compartido, sin secretos. Engram lo configura íntegramente su proveedor oficial; Browse utiliza MCP nativo en OpenCode/Pi.",
-  "servers": {
-    "context7": {
-      "transport": "http",
-      "url": "https://mcp.context7.com/mcp",
-      "headers": {
-        "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
-      },
-      "optionalSecrets": [
-        "CONTEXT7_API_KEY"
-      ],
-      "note": "Se instala vacío: cada usuario conecta su propia cuenta. Sin key, el instalador deja el header sin valor y context7 queda listo para configurar después."
-    }
-  }
+  "$comment": "Sin servidores compartidos. Engram lo configura íntegramente su proveedor oficial; Browse utiliza MCP nativo en OpenCode/Pi.",
+  "servers": {}
 }

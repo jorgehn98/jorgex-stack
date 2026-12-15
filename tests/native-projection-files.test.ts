@@ -128,23 +128,16 @@ describe("native projection filesystem boundaries", () => {
     expect(diffPlan(planSystemPrompt(adapter, ctx)).every((change) => change.status === "unchanged")).toBe(true);
   });
 
-  it("Pi Context7 preserves user entries and claims only a newly created entry", () => {
+  it("Pi MCP projection preserves user entries and rejects invalid JSON", () => {
     ctx.stackDir = path.resolve("stack");
     ctx.configDir = path.join(root, "pi-agent");
     fs.mkdirSync(ctx.configDir);
     const target = path.join(ctx.configDir, "mcp.json");
     fs.writeFileSync(target, JSON.stringify({ mcpServers: { foreign: { url: "https://example.invalid" } }, user: true }));
-    const plan = piAdapter.planMainConfig(loadCanonicalMcp(ctx.stackDir), ctx);
-    expect(plan[0]).toMatchObject({ mcpOwnership: [{ server: "context7", owned: true }] });
-    apply(plan);
+    apply(piAdapter.planMainConfig(loadCanonicalMcp(ctx.stackDir), ctx));
     const after = JSON.parse(fs.readFileSync(target, "utf8"));
     expect(after.user).toBe(true);
     expect(after.mcpServers.foreign).toEqual({ url: "https://example.invalid" });
-    after.mcpServers.context7.headers.CONTEXT7_API_KEY = "user-selected-placeholder";
-    fs.writeFileSync(target, JSON.stringify(after, null, 2) + "\n");
-    const next = piAdapter.planMainConfig(loadCanonicalMcp(ctx.stackDir), ctx);
-    expect(next[0]).toMatchObject({ mcpOwnership: [] });
-    expect(diffPlan(next)[0]!.status).toBe("unchanged");
     fs.writeFileSync(target, "invalid-json");
     expect(() => piAdapter.planMainConfig(loadCanonicalMcp(ctx.stackDir), ctx)).toThrow();
   });

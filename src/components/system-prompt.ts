@@ -22,7 +22,6 @@ export function planSystemPrompt(adapter: SharedProjectionAdapter, ctx: InstallC
   );
   const modules: SystemPromptSections = {
     "system-prompt": readModule("AGENTS.md"),
-    context7: readModule("context7.md"),
     browser: readModule("browser-use.md"),
     "writing-style": ctx.writingStyle?.content ?? undefined,
   };
