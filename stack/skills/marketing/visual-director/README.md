@@ -1,6 +1,6 @@
 ---
 name: visual-director
-version: 2.1.2-draft
+version: 2.1.3-draft
 status: borrador — no publicado
 ---
 
@@ -10,7 +10,7 @@ Skill de dirección visual manual. La fuente editable vive en `stack/skills/mark
 
 ## Estado y alcance
 
-- **Versión:** `2.1.2-draft` (anteriormente `2.1.1-draft`, `2.1.0-draft`, `2.0.2-draft`, `2.0.1-draft` y `2.0.0-draft`; tanto `SKILL.md` como este `README.md` declaran `2.1.2-draft`). Sin etiqueta de release.
+- **Versión:** `2.1.3-draft` (anteriormente `2.1.2-draft`, `2.1.1-draft`, `2.1.0-draft`, `2.0.2-draft`, `2.0.1-draft` y `2.0.0-draft`; tanto `SKILL.md` como este `README.md` declaran `2.1.3-draft`). Sin etiqueta de release.
 - **Carga:** manual. Solo se activa cuando el usuario la pide por nombre (`visual-director` o "Visual Director"); no se activa automáticamente para estilado, maquetado o arreglos rutinarios.
 - **Idioma del manifiesto:** los archivos del paquete están en inglés; el `README.md` está en español. El agente responde en el idioma del usuario sin perder el método.
 - **Familia:** una raíz única, no un árbol por herramienta. Brief, sistema visual, método, prototipo y memoria de estilo se comparten entre web, audiovisual y gráfico fijo.
@@ -20,6 +20,7 @@ Skill de dirección visual manual. La fuente editable vive en `stack/skills/mark
 - **Cambios 2.0.2 → 2.1.0-draft (buen diseño y anti-slop):** cinco referencias nuevas, adaptadas de taste-skill sin instalarla ni depender de ella (ver [`NOTICE.md`](NOTICE.md)). `good-design.md` es la única casa de los tells genéricos; `composition-families.md`, `imagery.md`, `web-craft.md` y `product-ui.md` cubren ideación, imagen, oficio de página y pantallas de producto. La crítica sobre el render y los defectos objetivos pasan a `quality-bar.md`. Se retiró lo repetido de `visual-direction.md`, `quality-bar.md`, `motion-graphics.md`, `design-system.md` y `frontend-routing.md`. Se descartaron a propósito las prohibiciones de gusto, las cuotas y la autopuntuación: un tell se justifica, no suspende, y la marca manda. Los casos de [`evals/good-design.json`](evals/good-design.json) cubren estos contratos.
 - **Cambios 2.1.0 → 2.1.1-draft (creatividad y anti-slop):** extracto de **Impeccable** v4.8.0 (Apache 2.0; ver [`NOTICE.md`](NOTICE.md)), reescrito en nuestras palabras y sin instalar la skill, su motor, su detector ni su hook. `visual-direction.md` añade la derivación de candidatas (la pieza que la categoría siempre entrega y su opuesto predecible, seis a ocho mundos del público con control de familia material, y la trampa de los instrumentos del oficio), el primer fotograma o pantalla como tesis con test de memoria, y la regla de comprometerse sin diluir. `good-design.md` añade el test de adivinación del aspecto y un bloque de tells de superficie y tipografía (franja de color en el borde, sombra de bloque duro, gris sobre color, texturas de rejilla, ilustración montada con formas, máscara geométrica), con la lista fechada de caras por defecto marcada como sospecha y no como prohibición. `quality-bar.md` añade la pasada con ojos frescos: opcional, con un revisor disponible o en escrito, sin cadena de subagentes. `SKILL.md` solo incorpora la regla de compromiso y su puntero. Un caso nuevo en [`evals/good-design.json`](evals/good-design.json) (`reel-sin-la-herramienta`) congela el contrato: la rut y su opuesto descartados, la derivación desde el mundo del público y no desde la herramienta, la tesis en los dos primeros segundos y una sola dirección sin rebajar. Sin archivos nuevos, sin scripts, sin cuotas y sin cambiar el método por medio.
 - **Cambios 2.1.1 → 2.1.2-draft (contrato observable):** la primera evaluación del caso `reel-sin-la-herramienta` mostró que, en propuesta, la rut y el coste de la dirección se quedaban implícitos. `visual-direction.md` pide ahora, en una línea de la propuesta, la pieza que la categoría siempre entrega y su opuesto predecible, descartados, y que la recomendación nombre lo que cede frente a la opción más cercana. No cambia el método ni las referencias: hace visible lo que ya exigía. El resultado de los pases está en la ronda 5.
+- **Cambios 2.1.2 → 2.1.3-draft (frontera con `audiovisual-brand`):** la memoria de estilo de `SKILL.md`, «Provisional vs canonical» de `design-record.md` y «Brand precedence» de `design-system.md` remiten a `audiovisual-brand` cuando la marca tiene un sistema audiovisual por superficies: Visual Director lee la ficha cerrada de la superficie y la respeta, y convertir un ejemplo en regla o cambiar una superficie cerrada se hace con esa skill. El resto del método no cambia.
 
 ## Cómo se carga (entrada para un agente con acceso a archivos)
 
