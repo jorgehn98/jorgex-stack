@@ -15,6 +15,10 @@ A production studio may be shared by several brands and stay brand-agnostic: gen
 
 A brief for a piece names the surface and links its sheet, and brings what the sheet requires as input (footage, script or topic, title, voice or not), the delivery path and who checks it. Record who tells the studio when a rule changes, so the studio does not keep producing from a stale sheet.
 
+## Shared libraries
+
+Once a style closes and real pieces repeat its elements, the studio can keep them in a library. Agree with the user when to build it. It holds drawings and tools (lettering, materials, objects, transitions, sounds), never layouts, shot order or stories, which would bring back identical pieces. Each object offers variants of shape and material, not only of size and position. Check parity with the approved originals by running its control script, and trust it only after a real piece.
+
 ## What a production procedure covers
 
 For example, for "edit this video for YouTube and make its cover":

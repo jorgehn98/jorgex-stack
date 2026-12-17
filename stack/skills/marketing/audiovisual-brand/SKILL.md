@@ -3,7 +3,7 @@ name: audiovisual-brand
 description: "Define a brand's audiovisual style surface by surface: images, carousels, stories, reels and shorts, YouTube video, covers, editing, motion graphics, captions, music and voice. Use when the user wants to set up, redo or tidy their audiovisual brand or video and image style, settle or change how a type of piece looks or sounds, or stop pieces coming out all the same; also when a production skill meets a surface whose style is not closed. It does not produce pieces (production skills) or direct a one-off piece (visual-director)."
 compatibility: "For agents with access to the brand's files. Image, video or voice generation, a video studio and grilling are optional: use what is available and ask before installing anything, spending credits, uploading or publishing."
 metadata:
-  version: "1.0.0-draft"
+  version: "1.1.0-draft"
 ---
 
 # Audiovisual Brand
@@ -17,14 +17,15 @@ Work case by case with real samples and write the rule after the user chooses, n
 - **This skill defines and tests; it does not produce.** It makes samples to choose from, not pieces to publish: a sample does not trigger scripts, recordings or other teams' work, and you say which one you are making whenever it could be read either way. Producing pieces belongs to production skills, which read the sheets this skill writes. When a surface closes, update the production skill that covers it, or propose creating one if none exists: see [handoff](references/handoff.md).
 - **Visual Director** is invoked only by the user. When a round needs genuinely distinct creative directions, suggest that the user invoke it; do not load it yourself. Its craft guidance (mixing, caption sync, motion, recomposing per format) stays there.
 - **The general identity** (logo, palette, typefaces, verbal tone) already has an owner, such as `DESIGN.md` or a brand kit. Link to it and keep values there; if the audiovisual work changes it, update that owner, not a copy.
+- **Brand taste stays with the brand.** This skill serves any brand. What one brand prefers or measured (a lettering style, who may appear, model names, prices, pixel values, drawing recipes) goes into its sheets or its production skill. Only what would help a different brand belongs here.
 - **Permissions**: spending credits, installing tools, uploading, publishing, and cloning a voice or a likeness each need explicit permission. A connected account is not permission.
 
 ## Key ideas
 
 - **Surface**: one type of piece with its own format and job (reel, YouTube cover, image carousel…). The brand's **surface map** lists every surface it uses or may use, with its state.
 - **Sheet**: the written style of one surface, with exact values (px, hex, dB, font names, voice and reference ids), what is **fixed** and what **varies**, and links to approved and rejected examples.
-- **States**: `not started`, `testing`, `closed`, `legacy`. Only a `closed` sheet is a rule for production. A sheet also carries `validated: no` until a real piece made from it is approved, and this skill sets `yes`; production follows a `no` sheet and reports what it lacked, without editing it.
-- **Variation rule**: a closed style is not a template that yields identical pieces. Every sheet says what is fixed and what rotates between pieces; the shared rule and its log are in [foundations](references/foundations.md). Clone pieces with the same structure and the same audio are a failure of the system, not of production.
+- **States**: `not started`, `testing`, `closed`, `legacy`. Only a `closed` sheet is a rule for production. A sheet also carries `validated: no` until a real piece made from it is approved, and this skill sets `yes`; production follows a `no` sheet and reports what it lacked, without editing it. A sample made to choose the style is not a real piece, however well it is approved; say which of the two you are making.
+- **Variation rule**: a closed style is not a template that yields identical pieces. Every sheet says what is fixed and what rotates between pieces; the shared rule and its log are in [foundations](references/foundations.md). Clone pieces with the same structure and the same audio are a failure of the system, not of production. Judge variety on structure as well as on images: different photos under the same title block are one composition.
 - **Perception**: check what your model and tools can actually perceive. If you can listen to audio or watch video, do it. If you cannot, inspect frames, contact sheets and measurements, and ask the user explicitly to listen or watch on the target device. An unchecked modality is pending, never passed.
 
 ## Where everything lives
@@ -47,19 +48,21 @@ audiovisual/
 ```
 
 - Use the user's language for folder and file names if the brand's records use it; the names above are roles. If the brand already has an equivalent convention (`archive/` instead of `legacy/`, for example), ask once and follow it.
-- **Test rounds** go in the brand's work or scratch area, one folder per surface and round (`<work>/audiovisual/<surface>/round-N/`, or `<work>/audiovisual/foundations/round-N/` for phases 2 to 4, with originals, a contact sheet and notes), never all in one folder. When the surface closes, approved and useful rejected examples move to `references/<surface>/` and the rest of its rounds is deleted: tests are not brand material.
+- **Test rounds** go in the brand's work or scratch area, one folder per surface and round (`<work>/audiovisual/<surface>/round-N/`, or `<work>/audiovisual/foundations/round-N/` for phases 2 to 4, with originals, a contact sheet and notes), never all in one folder. When the surface closes, approved and useful rejected examples move to `references/<surface>/` and the rest of its rounds is deleted: tests are not brand material. Until then keep every round as it was and correct in a new folder, so versions can be compared, and say which files changed and that the rest are identical. Before deleting, search for what still uses each file: an approved piece can depend on a layer from a failed round.
 - **Production assets and templates** (logos, fonts, music files, sprites, composition templates) live where production works, for example a video studio, and link to the sheet. A sheet copied into the studio drifts from the original; keep one home per datum.
 - Approved style never lives only in `work/`, a task card, memory or the chat.
 
 ## Workflow
 
-Phases have gates: do not start the next phase until the user has approved what the current one delivers. Inside a phase, recommend and move on; the user says "go ahead" or stops what they dislike. An explicit choice is needed only to close a surface or pass a gate: waiting for one at every step makes the process slow.
+Phases have gates: do not start the next phase until the user has approved what the current one delivers; another agent's approval does not open a gate. Inside a phase, recommend and move on; the user says "go ahead" or stops what they dislike. An explicit choice is needed only to close a surface or pass a gate: waiting for one at every step makes the process slow.
 
 ### 0. Framing
 
 Load the brand's existing rules (instructions, tone, who appears on camera) before proposing anything, and check each request against them, so the work does not drift into formats the brand never uses. Then settle, using `grilling` if it is available and the answers would change scope or risk:
 
 - which brands are covered and who appears (the person, a spokesperson, a mascot, nobody);
+- what each surface is for in this brand and whether it will really be used, so no round goes into pieces nobody will publish;
+- how the person is shown (expression, framing, real footage, photo or AI image), since every later image depends on it;
 - which types of piece are spoken, since scripts and samples are written differently for voice;
 - scope: the whole surface map, including channels not used yet, or only some surfaces;
 - decision mode and pace: recommend-and-advance with gates (default) or a choice at every round; working now in session or over days;
@@ -76,7 +79,9 @@ Inventory what exists before generating anything:
 - published content per channel and surface, and what the user likes or dislikes in each, piece by piece;
 - the brand on disk: identity records, logos at their real sizes, fonts, palettes, characters, music already used, voices, templates, previous style notes, production skills and automations that produce content;
 - the product or subject, when pieces show it: real interface texts and data, never invented;
-- external references the user admires.
+- original sources behind published pieces (voice without music, raw footage, layered files), asked of whoever produced them before extracting anything from a final file;
+- versions of the production tools and generation models, updated before the first round if the user agrees;
+- external references the user admires, including the level of finish they aspire to.
 
 Measure canonical assets (logo size, colours, grid) and fix them before any generation: an AI redraw drifts from the real logo and everything built on it has to be redone. Build the surface map from [surfaces](references/surfaces.md), marking each surface used, planned or not needed.
 
@@ -87,6 +92,8 @@ Measure canonical assets (logo size, colours, grid) and fix them before any gene
 Fix what every surface inherits before building any component, so a rule arriving late does not force a rebuild: the Visual block of [foundations](references/foundations.md).
 
 Ask style questions with images, not in the abstract. Generative tools are good for choosing a style; anything that needs exact measures, text or consistency is built deterministically (code, templates, a canonical reference), because generation does not respect sizes or identity across pieces.
+
+For a person, mascot or illustration that will become a reusable character, follow [characters](references/characters.md).
 
 **Done when** the user approves the foundations on images and they are written with exact values.
 
@@ -106,7 +113,11 @@ Re-check caption timing against the voice. Then propose the Variation rule block
 
 ### 5. Surface rounds
 
-Close each surface on the map in the agreed order (user ideas that appear on the way go into the map without derailing the current surface), usually starting with the most frequent one (it fixes what is shared) and then its sibling surfaces. For each: start from references the user likes, run rounds (next section), check objective criteria before showing, and show several examples of the same system so the user sees the variation. What each sheet must decide is in [surfaces](references/surfaces.md).
+Close each surface on the map in the agreed order (user ideas that appear on the way go into the map without derailing the current surface), usually starting with the most frequent one (it fixes what is shared) and then its sibling surfaces. For each: confirm its job and its destination formats, start from references the user likes, run rounds (next section), review each round before showing it ("Reviewing a round"), and show several examples of the same system so the user sees the variation. What each sheet must decide is in [surfaces](references/surfaces.md).
+
+If the user says a surface adds little or will not be produced, close it as a rule written from their words, without samples, and note in the sheet what its first real piece must settle.
+
+Once the first family closes, offer its validating piece (phase 6) instead of waiting for the whole map: many closed sheets that no real piece has tested are still guesses.
 
 **Done when** the user chooses explicitly and the decision is closed (see "Closing a decision").
 
@@ -122,20 +133,34 @@ Every surface is `closed` or has a written reason why not; production skills and
 
 ## Test rounds
 
-- **Options**: two per subject when exploring a style; three named directions for a surface (four when ordering a scale, from loudest to quietest); when adjusting, one variable per round at three or four levels; A/B or A/B/C for technical choices.
-- **Presentation**: a labelled contact sheet (1A, 1B…) plus the individual files, all with absolute paths; at phone size and at real size; next to what exists today; real approved content, with anything illustrative marked as such.
+- **Options**: two per subject when exploring a style; three named directions for a surface (four when ordering a scale, from loudest to quietest); when adjusting, one variable per round at three or four levels; A/B or A/B/C for technical choices. Hold everything else identical so only the variable is judged.
+- **Presentation**: a labelled contact sheet (1A, 1B…) plus the individual files, all with absolute paths; every image at its own aspect ratio, never stretched into equal cells; at phone size and at real size; next to what exists today; real approved content, with anything illustrative marked as such.
 - **With each option**: objective checks (safe area, crop, contrast, legibility at thumbnail size, accents), a short pro and con, the cost (credits, hours, licences) and a cheaper alternative when there is one. End with one recommendation and one closed question, which does not block (see Workflow).
-- **Ask well**: group questions, separate the blocking ones from those with a default and say until when a default can change. When a comment does not name the option, confirm which one before acting. Translate the user's adjectives ("expressive", "natural") into parameters and test them on one or two lines before a batch.
-- **Cost and dependencies**: check the real price before launching, warn before passing the cap and log spend per batch. Look at the actual file and licence before recommending a font, track or tool.
+- **Ask well**: group questions, separate the blocking ones from those with a default and say until when a default can change. When a comment does not name the option, confirm which one before acting. Translate the user's adjectives ("expressive", "natural") into parameters and test them on one or two lines before a batch; if the tool has no such setting, say which parameter you used and that it is unconfirmed. Do not ask for what the files, the references or an earlier answer already settle.
+- **Cost and dependencies**: check the real price before launching, warn before passing the cap and log spend per batch, checked against the account balance before and after. Do not regenerate a reference only to polish it once it has served its purpose. A permission covers the use it was given for. Count words and duration with a script from the final text before quoting a voice. Look at the actual file and licence before recommending a font, track or tool.
+
+## Reviewing a round before the user sees it
+
+A round reaches the user only when you would defend every option in it. Most wasted rounds come from showing a defect that was already visible, or from repeating a method that cannot work.
+
+- **Prove the method on one case first.** One object, one pose, one slide or one line of voice, approved by the user, before the batch. Choose the hardest case: it is the one that breaks the method.
+- **Look at what changed.** Open each file at full size, crop the zone that changed next to the approved reference at the same scale, then check phone size. A thumbnail proves legibility, not anatomy or finish. A metric (0 px changed, matching silhouette, loudness) proves only what it measures: check that it would have caught the visible defect.
+- **A defect you can name is not a minor detail.** If it touches what the round is about (the hands in a hands round, the headline on a cover), fix it first. Otherwise show the option as a draft, with the defect stated first.
+- **Judge it by its name and by its job.** An expression that does not read as its emotion, or a cover that does not say its topic, fails even when it is clean.
+- **Check the claim on the rendered file**, not in the producer's report: a correction, a camera move or a level exists only if it shows there. For video, compare first, middle and last frames, measure the export, and leave rhythm, sync and mix to whoever can watch and listen.
+- **Change the method after two failures.** When the same defect comes back twice, stop adjusting parameters: go back to the construction, look for a good reference to trace or edit, or ask. Repairing a wrong base never converges. If a correction changes nothing visible, check whether the defect is in the approved base.
+- **Own a bad verdict.** When the user rejects what you passed, say which check missed it and apply the new check to everything still open.
+
+When several agents work together, agree at the start who makes, who reviews, who spends and who speaks to the user. One of them presents each round and asks; the other reports to that one, so the user never gets the same question twice. No agent's go-ahead replaces the user's.
 
 ## Closing a decision
 
 When the user confirms ("this is how I want carousels"), do all of this in the same turn, before anything else; decisions left in chat get lost:
 
-1. Write or update the sheet (or the foundations section) with exact values, fixed versus varying, and its approved and rejected examples.
+1. Write or update the sheet (or the foundations section) with exact values (an approximate answer is recorded as a guide with its margin, and a value you propose is marked as yours), fixed versus varying, and its approved and rejected examples.
 2. Move what it replaces to `legacy/` (a small change follows "Changes later" instead), mirroring the original path; add a row to `legacy/README.md` (item, date, reason, **replaced by**) and point the new sheet to it with `supersedes`. Before moving, find every reference to the old path (skills, automations, templates, documents) and update it.
 3. Move the approved examples from the round folder to `references/<surface>/`.
-4. Update the surface's state in the README and add the entry to `decisions.md` with the user's words; if you interpreted a non-literal answer, say the interpretation in the chat.
+4. Update the surface's state in the README and add the entry to `decisions.md` with the real date and the user's words; if you interpreted a non-literal answer, say the interpretation in the chat.
 5. Update the production skill and template that cover the surface, or propose creating them ([handoff](references/handoff.md)).
 6. Tell the user what changed, with paths.
 
@@ -147,4 +172,4 @@ A small change (a few values or sentences: a margin, a track, a phrase) edits on
 
 ## Reporting
 
-Every update says what is closed, what is not yet validated, what is in progress and what is waiting for the user, so the user never takes a pending choice for stalled work. Warn as soon as something waits on them, including approvals that expire.
+Every update says what is closed, what is not yet validated, what is in progress and what is waiting for the user, so the user never takes a pending choice for stalled work. Warn as soon as something waits on them, including approvals that expire. Read states from the sheets and the log, not from memory, and drop a question once it is answered.
