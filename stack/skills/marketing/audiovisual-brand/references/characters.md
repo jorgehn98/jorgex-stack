@@ -24,6 +24,8 @@ Use when the brand wants a person, mascot or illustration turned into a reusable
 - **Edit one base, one change at a time.** Send the approved base as the only reference, ask for everything to stay identical except one named thing, and crop that same base for close-ups. Several different references make framing and posture drift.
 - **Trace a good reference instead of rebuilding it from memory.** If an approved reference already fixes pose, proportions and clothing, draw over it in another layer and then remove it. Agree with the user which one rules when reference and canonical face differ.
 - **Say what a generated image is for**, model to draw from or final asset, before paying for it. As a model it brings its own face, build and colours: take from it only what you asked for.
+- **Outline before finish.** Say what must not move, then get the unpainted outline approved on the whole figure, against the reference, before spending on colour and detail.
+- **A redo does not replace approved work in bulk.** Compare item by item and let the user decide; keep the manual corrections they already approved.
 - **Take what did not change from the approved base**, pixel for pixel, and check it. Generators move the figure slightly between runs, so compare position as well as shape.
 - **Combinations are assembled, not assumed.** A garment that works on one pose is proven on that pose only. List what exists and what is pending; approved is not the same as ready for production.
 - **One scale per shot size.** Measure the head in every pose of the same framing and match it, with eyes and floor aligned.

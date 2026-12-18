@@ -15,9 +15,9 @@ A production studio may be shared by several brands and stay brand-agnostic: gen
 
 A brief for a piece names the surface and links its sheet, and brings what the sheet requires as input (footage, script or topic, title, voice or not), the delivery path and who checks it. Record who tells the studio when a rule changes, so the studio does not keep producing from a stale sheet.
 
-## Shared libraries
+## Production kit
 
-Once a style closes and real pieces repeat its elements, the studio can keep them in a library. Agree with the user when to build it. It holds drawings and tools (lettering, materials, objects, transitions, sounds), never layouts, shot order or stories, which would bring back identical pieces. Each object offers variants of shape and material, not only of size and position. Check parity with the approved originals by running its control script, and trust it only after a real piece.
+The consolidation phase gathers the approved reusable material in one organised place. For most brands that is a folder with an index: templates, lettering, sounds, backgrounds and approved references, each by its role. When pieces are built in code and repeat elements, it becomes a library or a small engine. Build it last, when the user says, and keep earlier prototypes frozen until then: built before the surfaces close, it fixes choices that are still moving. It holds drawings and tools (lettering, materials, objects, transitions, sounds), never layouts, shot order or stories, which would bring back identical pieces. Fix a common canvas and scale before it grows. Each object offers variants of shape and material, not only of size and position, and the same input always gives the same frame. Check parity with the approved originals by running its control script, and trust it only after a real piece.
 
 ## What a production procedure covers
 

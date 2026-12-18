@@ -80,6 +80,7 @@ Defaults of craft for the rounds; the brand's sheet overrides them. Where a line
 - Every fact, figure, label and product step comes from a real source. Mark invented data as an example, at a readable size, and leave out filler labels and numbering. An approved style does not approve an invented claim.
 - Charts keep true proportions and a labelled scale readable on a phone.
 - A typo or a small defect is reported only after seeing it at full size.
+- Open every generated image at full size before using it: orientation, invented text or logos, hands, and room for the subject or the title.
 
 **Covers** (reel, thumbnail, carousel, blog)
 
