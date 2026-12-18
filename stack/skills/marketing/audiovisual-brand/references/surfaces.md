@@ -17,7 +17,7 @@ Start the map from this list, keep the surfaces the brand uses or may use (inclu
 
 Sibling surfaces derive from each other (thumbnail and blog cover, post image and carousel slide): close one, then adapt the other in a short round instead of starting from zero.
 
-A system that several surfaces share (a character, a caption style, a sound identity) gets its own line in the map, with state, references and tests, and is closed before the surfaces that use it.
+A system that several surfaces share (a character or an illustration system, for example) gets its own line in the map, with state, references and tests, and is closed before the surfaces that use it.
 
 ## Sheet template
 
@@ -51,7 +51,7 @@ supersedes: <path in legacy/, if any>
 ## References       approved and rejected examples, one line of why each
 ```
 
-Write exact values, not adjectives; where the user gave an approximate answer, write the value with its margin. State what is not done as clearly as what is. A sheet is sufficient when another agent could produce the first piece from it without asking.
+Write exact values, not adjectives. State what is not done as clearly as what is. A sheet is sufficient when another agent could produce the first piece from it without asking.
 
 ## What each surface must decide
 
@@ -59,8 +59,8 @@ Besides the common sections:
 
 | Surface | Also decide |
 | --- | --- |
-| Post image | Whether the brand publishes single images at all, and whether they carry a headline or are just the photo; types of post (quote, photo, announcement, figure) and a layout for each; what text goes on the image and what goes in the caption. |
-| Image carousel | Range of slides; whether slides 1 and 2 both work as covers; slide types and order (cover, content, card, closing); role of the mascot or person; text over photo (overlay opacity, minimum contrast). |
+| Post image | Whether they carry a headline or are just the photo; types of post (quote, photo, announcement, figure) and a layout for each; what text goes on the image and what goes in the caption. |
+| Image carousel | Range of slides; slide types and order (cover, content, card, closing); role of the mascot or person; text over photo (overlay opacity, minimum contrast). |
 | Video or mixed carousel | Which slides are video; duration and amount of movement per slide; the shared audio track (some platforms use one track for the whole carousel); a static cover; consistency with the image carousel. |
 | Story | Natural or produced, and who posts it; its own safe area (top and bottom bars); stickers and links; duration; whether it derives from a reel or a carousel. |
 | Vertical short video | Narrative structure and hook; pace of shot changes; whether graphics overlay the footage or take the full screen; spoken or not (as settled in the framing, refined here); voices; music and mix; captions or bubbles; motion; opening and closing; duration; differences between platforms and whether one file serves all. |
@@ -77,15 +77,14 @@ Defaults of craft for the rounds; the brand's sheet overrides them. Where a line
 
 - Each proportion gets its own composition from the same elements; an automatic crop cuts titles and faces.
 - Use the platform's or the user's safe-area file as it is, reading its transparency, not the interface drawings it may contain. Only what matters (text, face, mouth) has to stay inside: background and secondary elements may cross it, and the composition stays centred.
-- Every fact, figure, label and product step comes from a real source. Mark invented data as an example, at a readable size, and leave out filler labels and numbering. An approved style does not approve an invented claim.
+- Mark invented data as an example, at a readable size, and leave out filler labels and numbering. An approved style does not approve an invented claim.
 - Charts keep true proportions and a labelled scale readable on a phone.
-- A typo or a small defect is reported only after seeing it at full size.
 - Open every generated image at full size before using it: orientation, invented text or logos, hands, and room for the subject or the title.
 
 **Covers** (reel, thumbnail, carousel, blog)
 
 - Read the cover alone: it says the topic and what the viewer gains. Whatever it promises happens inside; count it.
-- Check it at full size, in the grid crop and at about 150 px beside other covers. If the title does not fit, shorten it without emptying it, or change the layout; shrinking the type is not a fix.
+- Check it at full size, in the grid crop and at profile-thumbnail size beside other covers. If the title does not fit, shorten it without emptying it, or change the layout; shrinking the type is not a fix.
 - One protagonist, with supporting objects grouped into a single mass or left out. Prefer a hook or the opening question to a long descriptive title.
 - Keep the head whole or frame a deliberate close-up, never a face cut at the forehead or with the mouth half covered. The face shows the emotion the title claims, taken from the approved expressions without distorting them.
 - Close several composition families and alternate them; when the user likes several, keep them all and ask only for their order.
@@ -102,15 +101,14 @@ Defaults of craft for the rounds; the brand's sheet overrides them. Where a line
 **Recorded footage**
 
 - Look for existing raw takes before asking for a new recording.
-- *Ask* what counts as motion graphics for this brand (overlays, or developed full-screen scenes) and how fast the edit moves on each channel.
 - Cut pauses where nobody speaks, keep every word and keep the eye line level across cuts.
-- Effects sit clearly under the voice. Measure loudness and pauses on the export, and still ask the user to listen: numbers do not say whether a join or an effect annoys.
+- Effects sit clearly under the voice.
 
 **Motion graphics**
 
 - Each piece has its own setting and structure. The same title, centred object and subtitle on every shot is one template.
 - Captions transcribe the voice literally; a separate headline may carry the hook.
-- Show an effect inside an object of the scene; over the whole frame it can read as an encoding fault.
+- An effect over the whole frame can read as an encoding fault; inside an object of the scene it does not.
 
 **Image inside another template** (newsletter header, profile banner)
 

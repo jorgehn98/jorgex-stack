@@ -13,11 +13,26 @@ This skill writes the style; production skills make the pieces. Keep the two as 
 
 A production studio may be shared by several brands and stay brand-agnostic: generic skills and tools, brand assets in a per-brand folder, and style read from the brand's sheet through the path in the brief. Respect that: the studio keeps templates and per-brand assets, and briefs carry the sheet path instead of pasting rules.
 
-A brief for a piece names the surface and links its sheet, and brings what the sheet requires as input (footage, script or topic, title, voice or not), the delivery path and who checks it. Record who tells the studio when a rule changes, so the studio does not keep producing from a stale sheet.
+A brief for a piece names the surface and, when the brand has more than one style, the style, links its sheet, and brings what the sheet requires as input (footage, script or topic, title, voice or not), the delivery path and who checks it. Record who tells the studio when a rule changes, so the studio does not keep producing from a stale sheet.
 
 ## Production kit
 
-The consolidation phase gathers the approved reusable material in one organised place. For most brands that is a folder with an index: templates, lettering, sounds, backgrounds and approved references, each by its role. When pieces are built in code and repeat elements, it becomes a library or a small engine. Agree with the user whether it is built whole or in stages and what it must cover: every closed surface and format, and new pieces that are not copies of approved ones. Start from a baseline by regenerating approved pieces identically before changing anything. Build it last, when the user says, and keep earlier prototypes frozen until then: built before the surfaces close, it fixes choices that are still moving. It holds drawings and tools (lettering, materials, objects, transitions, sounds), never layouts, shot order or stories, which would bring back identical pieces. Fix a common canvas and scale before it grows. Each object offers variants of shape and material, not only of size and position, and the same input always gives the same frame. Check parity with the approved originals by running its control script, and trust it only after a real piece. Test its checks with wrong deliveries on purpose: a check that passes an empty file protects nothing. Write down what the kit is not for and the route those pieces take, for example generated video for complex action. Decisions taken while building it go back to the sheets, not only to working notes.
+The approved reusable material, gathered in one place by the consolidation phase. For most brands it is a folder with an index: templates, drawing or composition code, lettering, sounds, backgrounds and approved references, each by its role.
+
+For any kit:
+
+- Agree with the user what it must cover (every closed surface and format, and new pieces that are not copies of approved ones) and whether it is built whole or in stages.
+- Keep anything built earlier frozen until the consolidation phase: a kit built before the surfaces close fixes choices that are still moving.
+- Write down what it is not for and the route those pieces take, for example generated video for complex action.
+- Decisions taken while building it go back to the sheets, not only to working notes.
+- Trust it only after a real piece.
+
+When pieces are built in code and repeat elements, the kit becomes a library or a small engine:
+
+- Start from a baseline: reproduce the code-built approved pieces identically before changing anything.
+- It holds drawing tools and objects (lettering, materials, transitions, sounds), not finished layouts, shot orders or stories, which would bring back identical pieces.
+- Fix a common canvas and scale before it grows. Each object offers variants of shape and material, not only of size and position, and the same input always gives the same frame.
+- Check parity with the approved originals by running its control script, and test its checks with wrong deliveries on purpose: a check that passes an empty file protects nothing.
 
 ## What a production procedure covers
 

@@ -1,11 +1,11 @@
 # Characters
 
-Use when the brand wants a person, mascot or illustration turned into a reusable character for stills and video. It is a cross-cutting system: give it its own line in the surface map and its own sheet, and close it before the surfaces that use it. Drawing recipes, tools and measurements belong to the production skill that builds it.
+Use when the brand wants a person, mascot or illustration turned into a reusable character for stills and video. It is a shared system ([surfaces](surfaces.md)): its own line in the map and its own sheet in `surfaces/`, closed before the surfaces that use it.
 
 ## Decide first
 
-- **Who it is and where it may appear.** Person, character or nobody, per surface; whether the character may replace the real person inside a recorded piece; whether an AI voice or AI image of a real person is allowed. Ask; never infer it from the character existing.
-- **The canonical reference.** One file, confirmed by the user, measured at its real size. Everything derives from it, never from an earlier piece.
+- **Where it may appear.** Per surface, and whether the character may replace the real person inside a recorded piece. Ask; never infer it from the character existing.
+- **The canonical reference** of [foundations](foundations.md): one file, confirmed by the user, measured at its real size.
 - **Medium.** Drawn in code, illustrated, 3D or generated. If it has to move, speak or be combined, choose a medium that can do it before paying for images that cannot. Look first for a sprite or rig system the brand already owns.
 - **What stays and what varies.** Identity (face, hair, build, line, light, palette) is fixed. Outfits, poses, expressions and settings vary; list them now, because a first test with one outfit and one background tends to become the template.
 - **The setting's finish.** Whether backgrounds share the character's detail or stay simpler, realistic or strange. Show both kinds once and let the user choose.
@@ -24,7 +24,7 @@ Use when the brand wants a person, mascot or illustration turned into a reusable
 - **Edit one base, one change at a time.** Send the approved base as the only reference, ask for everything to stay identical except one named thing, and crop that same base for close-ups. Several different references make framing and posture drift.
 - **Trace a good reference instead of rebuilding it from memory.** If an approved reference already fixes pose, proportions and clothing, draw over it in another layer and then remove it. Agree with the user which one rules when reference and canonical face differ.
 - **Say what a generated image is for**, model to draw from or final asset, before paying for it. As a model it brings its own face, build and colours: take from it only what you asked for.
-- **Outline before finish.** Say what must not move, then get the unpainted outline approved on the whole figure, against the reference, before spending on colour and detail.
+- **Outline before finish**, for a drawn character. Say what must not move, then get the unpainted outline approved on the whole figure, against the reference, before spending on colour and detail.
 - **A redo does not replace approved work in bulk.** Compare item by item and let the user decide; keep the manual corrections they already approved.
 - **Take what did not change from the approved base**, pixel for pixel, and check it. Generators move the figure slightly between runs, so compare position as well as shape.
 - **Combinations are assembled, not assumed.** A garment that works on one pose is proven on that pose only. List what exists and what is pending; approved is not the same as ready for production.
@@ -33,7 +33,7 @@ Use when the brand wants a person, mascot or illustration turned into a reusable
 ## What to look at
 
 - **Expressions:** the whole face carries them, not only brows and mouth. They must differ at thumbnail size. Features that do not carry the gesture stay as in the resting state, across all expressions and mouth openings.
-- **Poses:** cover the new element (the hand, the prop). If what remains is still the resting figure, it is not a pose.
+- **Poses:** hide the new element (the hand, the prop). If what remains is still the resting figure, it is not a pose.
 - **Hands, arms and proportions** at full size against the base: limb length, fingers, same detail as the face.
 - **Turned heads:** structure first (eyes on one line, nose, jaw, neck), likeness second. Likeness to a real person is the user's verdict.
 - **Speech:** contained openings, a neck and head that do not stretch, and a rhythm judged in motion with sound.
