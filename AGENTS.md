@@ -26,6 +26,8 @@ Repositorio público de skills y configuración de referencia para Claude Code, 
 
 El workflow tiene una sola fuente: [orchestrator](stack/skills/engineering/orchestrator/SKILL.md). Specs formales en `work/{nombre}/tasks/NN.md`, PRD para alcance y plan como único tablero; Engram para historia/decisiones. Implementer posee producción/pruebas y aplica simplificaciones; simplifier siempre lector. Verificación proporcional en [testing](docs/references/testing.md).
 
+Pendientes: bugs y mejoras sin desarrollar van a issues de GitHub. `work/` es local y fuera de git: tareas pequeñas en `work/README.md` y tareas grandes (PRD, plan, tasks) en `work/{nombre}/`, con el número de su issue en la cabecera. Al terminar se borran. Regla completa en el `AGENTS.md` de la carpeta superior (`JorgeX Tech`).
+
 Usar un worktree para trabajo no trivial, dentro de `worktrees/` de la raíz comprobada con Git y excluido localmente; también valen los worktrees nativos del runtime. No sobrescribir trabajo ni usar Git destructivo sin autorización. Mantener PR draft mientras cambia; Ready al final de implementación, verificación y revisión pertinente. Verificar checks requeridos y SHA candidato antes de integrar. Commit/push según autorización del encargo; merge siempre por orden explícita.
 
 **pnpm siempre.** Requisitos en `package.json`; verificar la toolchain preparada antes de aislar HOME y no instalar ni cambiar herramientas implícitamente. Comandos reales:
