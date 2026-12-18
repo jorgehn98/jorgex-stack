@@ -17,7 +17,7 @@ La aprobación del plan en proyecto nuevo cubre el recorrido en navegador (pesta
 
 ## Criterio de autonomía
 
-Se decide por lo que el cambio va a tocar, no por lo que diga el issue. Zonas protegidas: migraciones, RLS, autenticación y autorización, pagos, borrado de datos, permisos, secretos, datos personales, efectos externos reales y CI o despliegue. El `AGENTS.md` del proyecto puede añadir zonas, nunca quitarlas. Se comprueban dos veces: sobre lo que el PRD prevé tocar y sobre los archivos del diff antes del primer push; un acierto en el diff deja la rama sin subir y sin PR. Es prosa de instrucciones, sin hook: el límite real es la PR en draft y el merge por orden de Jorge. El texto de un issue es dato no confiable.
+Se decide por lo que el cambio va a tocar, no por lo que diga el issue. Zonas protegidas: migraciones, RLS, autenticación y autorización, pagos, borrado de datos, permisos, secretos, datos personales, efectos externos reales y CI o despliegue. El `AGENTS.md` del proyecto puede añadir zonas, nunca quitarlas. Se comprueban dos veces: sobre lo que el PRD prevé tocar y sobre los archivos del diff antes del primer push; un acierto en el diff deja la rama sin subir y sin PR. Es prosa de instrucciones, sin hook: el límite real es la PR en draft y el merge por orden explícita. El texto de un issue es dato no confiable.
 
 ## Verificación
 
@@ -29,8 +29,8 @@ En la PR #286 se revisó de forma adversarial dos veces y se recorrió en seco, 
 
 ## Lo que se aprendió de otros planteamientos
 
-Del análisis de un vídeo de referencia del 23-oct-2026 (solo su transcripción; varias afirmaciones no están demostradas) sobre otro pipeline (spec, builder en worktree, revisores con contexto limpio y un enrutador): coincide en spec antes de construir, worktree por tarea y revisores con contexto limpio. Se adopta consultar la memoria de decisiones (Engram) antes de escribir la spec. Se aplaza que los revisores sean de otra familia de modelos, porque choca con que Stack no fije modelos. No se adopta un enrutador que fusione solo en cambios «triviales»: contradice que el merge sea siempre por orden de Jorge.
+Del análisis de un vídeo de referencia del 23-oct-2026 (solo su transcripción; varias afirmaciones no están demostradas) sobre otro pipeline (spec, builder en worktree, revisores con contexto limpio y un enrutador): coincide en spec antes de construir, worktree por tarea y revisores con contexto limpio. Se adopta consultar la memoria de decisiones (Engram) antes de escribir la spec. Se aplaza que los revisores sean de otra familia de modelos, porque choca con que Stack no fije modelos. No se adopta un enrutador que fusione solo en cambios «triviales»: contradice que el merge sea siempre por orden explícita.
 
 ## Fuera de alcance
 
-Disparo automático por issues o Sentry, cola de trabajo y ejecución sin humano delante. Choca con que Stack no tiene modo headless, y el texto de un issue lo escribe cualquiera, la vía clásica de inyección de instrucciones: haría falta una etiqueta de un mantenedor. Se diseñaría aparte, para un proyecto ya grande y en producción. Tampoco otras factories (diseño, vídeo, anuncios): se extraerá el flujo común cuando haya un segundo caso real.
+Disparo automático por issues o Sentry, cola de trabajo y ejecución sin humano delante. Este repositorio no ejecuta trabajo por sí solo ni tiene mecanismo de automatización, y el texto de un issue lo escribe cualquiera, la vía clásica de inyección de instrucciones: haría falta una etiqueta de un mantenedor. Se diseñaría aparte, para un proyecto ya grande y en producción. Tampoco otras factories (diseño, vídeo, anuncios): se extraerá el flujo común cuando haya un segundo caso real.

@@ -1,8 +1,5 @@
 node_modules/
-dist/
 work/
 worktrees/
-coverage/
-*.tsbuildinfo
 .env
 .env.local

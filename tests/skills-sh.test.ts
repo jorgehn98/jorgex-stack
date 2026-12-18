@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { stackRoot } from "../src/lib/paths.js";
 
 type Grouping = { title: string; description?: string; skills: string[] };
 type SkillsSh = { paths?: string[]; notGrouped?: string; groupings?: Grouping[] };
 
-const skillsDir = path.join(stackRoot(), "skills");
-const repoRoot = path.dirname(stackRoot());
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const skillsDir = path.join(repoRoot, "stack", "skills");
 const manifest: SkillsSh = JSON.parse(fs.readFileSync(path.join(repoRoot, "skills.sh.json"), "utf8"));
 
 /** El título del grupo es legible ("Agent tooling"); la carpeta es su slug. */

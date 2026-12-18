@@ -1,0 +1,9 @@
+{
+  "subagents": {
+    "agentOverrides": {
+      "delegate": {
+        "inheritSkills": true
+      }
+    }
+  }
+}

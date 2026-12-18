@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/gotgenes/pi-packages/main/packages/pi-permission-system/schemas/permissions.schema.json",
+  "yoloMode": true,
+  "permission": {
+    "*": "allow",
+    "path": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.ssh/*": "deny",
+      "*.aws/credentials": "deny",
+      "*.npmrc": "deny",
+      "*.git-credentials": "deny",
+      "*id_rsa*": "deny",
+      "*id_ed25519*": "deny",
+      "*.pem": "deny",
+      "*.key": "deny",
+      "*.env.example": "allow"
+    },
+    "bash": {
+      "*": "allow"
+    },
+    "external_directory": "allow"
+  }
+}

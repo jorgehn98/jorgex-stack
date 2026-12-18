@@ -1,10 +1,24 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
-import { listSkills } from "../src/components/skills.js";
-import { stackRoot } from "../src/lib/paths.js";
 
 const descriptionLimit = 1024;
+const stackDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "stack");
+
+function subdirectories(dir: string): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
+}
+
+function listSkills(dir: string): { category: string; name: string; dir: string }[] {
+  const root = path.join(dir, "skills");
+  const seen = new Set<string>();
+  return subdirectories(root).flatMap((category) => subdirectories(path.join(root, category)).map((name) => {
+    if (seen.has(name)) throw new Error(`Skill duplicada entre categorías: ${name}`);
+    seen.add(name);
+    return { category, name, dir: path.join(root, category, name) };
+  }));
+}
 
 function readScalar(frontmatter: string, key: string): string {
   const lines = frontmatter.split(/\r?\n/);
@@ -57,7 +71,7 @@ function checkFrontmatter(source: string, expectedName: string): void {
   if (length > descriptionLimit) throw new Error(`description: ${length} characters exceeds the ${descriptionLimit}-character limit`);
 }
 
-for (const { category, name, dir } of listSkills(stackRoot())) {
+for (const { category, name, dir } of listSkills(stackDir)) {
   it(`validates stack/skills/${category}/${name}/SKILL.md`, () => {
     checkFrontmatter(fs.readFileSync(path.join(dir, "SKILL.md"), "utf8"), name);
   });
