@@ -120,8 +120,14 @@
   "update": "auto",
   "compaction": {
     "auto": true,
+    "buffer": "20%",
     "keep": {
       "tokens": 20000
+    }
+  },
+  "agents": {
+    "plan": {
+      "disabled": true
     }
   },
   "formatter": true,

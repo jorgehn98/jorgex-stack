@@ -3,10 +3,14 @@
     "name": "system",
     "mode": "system"
   },
+  "tabs": {
+    "mode": "off"
+  },
   "session": {
     "verbosity": "low",
     "permissions": "autoaccept",
-    "tps": true
+    "tps": true,
+    "sidebar": "hide"
   },
   "debug": {
     "turn_tokens": true

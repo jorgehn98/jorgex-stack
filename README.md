@@ -63,7 +63,7 @@ The repository keeps what is needed to reproduce the environment without an inst
 | Claude Code | Skill links, `~/.agents/AGENTS.md` with an `@` bridge in `~/.claude/CLAUDE.md`, fresh permissions in `settings.json` and the official Engram setup. |
 | Codex CLI | Shared skills, global instructions, permissions profile in `config.toml` and the official Engram plugin, hooks and MCP. |
 | OpenCode v2 | Shared skills, global instructions, `opencode.json`, `cli.json`, sounds, `./tui/subagents`, official Engram plugin and Browse. |
-| Official Pi | Shared skills, global instructions, `settings.json`, `mcp.json`, permission policy, subagent timeout, official Pi packages, `gentle-engram` and Browse. |
+| Official Pi | Shared skills, global instructions, `settings.json`, `mcp.json`, permission policy, subagent timeout, official Pi packages, `gentle-engram`, the local `compact-tools` extension and Browse. |
 
 The step-by-step procedure for a clean machine and for applying a change to a live installation is in the [configuration guide](docs/guides/configuration.md), written in Spanish. The guide also lists the official commands for Engram, Browse and the Pi packages, the `<!-- jorgex:<section> -->` markers that delimit each managed instruction block, and how to merge configuration without overwriting existing values.
 
