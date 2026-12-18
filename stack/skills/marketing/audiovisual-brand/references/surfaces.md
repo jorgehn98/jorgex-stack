@@ -102,7 +102,7 @@ Defaults of craft for the rounds; the brand's sheet overrides them. Where a line
 
 - Look for existing raw takes before asking for a new recording.
 - Cut pauses where nobody speaks, keep every word and keep the eye line level across cuts.
-- Effects sit clearly under the voice.
+- Effects sit clearly under the voice; measure loudness and pauses on the export.
 
 **Motion graphics**
 

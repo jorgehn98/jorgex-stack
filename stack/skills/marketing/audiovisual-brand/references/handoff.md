@@ -22,7 +22,7 @@ The approved reusable material, gathered in one place by the consolidation phase
 For any kit:
 
 - Agree with the user what it must cover (every closed surface and format, and new pieces that are not copies of approved ones) and whether it is built whole or in stages.
-- Keep anything built earlier frozen until the consolidation phase: a kit built before the surfaces close fixes choices that are still moving.
+- Keep any kit or library built earlier frozen until the consolidation phase: a kit built before the surfaces close fixes choices that are still moving.
 - Write down what it is not for and the route those pieces take, for example generated video for complex action.
 - Decisions taken while building it go back to the sheets, not only to working notes.
 - Trust it only after a real piece.

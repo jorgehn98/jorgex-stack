@@ -50,7 +50,7 @@ audiovisual/
 ```
 
 - Use the user's language for folder and file names if the brand's records use it; the names above are roles. If the brand already has an equivalent convention (`archive/` instead of `legacy/`, for example), ask once and follow it.
-- **Test rounds** go in the brand's work or scratch area, one folder per surface and round (`<work>/audiovisual/<surface>/round-N/`, or `<work>/audiovisual/foundations/round-N/` for phases 2 to 4, with originals, a contact sheet and notes), never all in one folder. A studio that renders in its own workspace still lists each round's files there. Keep every round as it was and correct in a new folder, so versions can be compared, and say which files changed and that the rest are identical. When the surface closes, approved and useful rejected examples move to `references/<surface>/`. Tests are not brand material, but an approved piece can depend on a layer from a failed round: the rest goes in the cleanup of phase 6, or earlier under the same rules if the user asks.
+- **Test rounds** go in the brand's work or scratch area, one folder per surface and round (`<work>/audiovisual/<surface>/round-N/`, or `<work>/audiovisual/foundations/round-N/` for phases 2 to 4, with originals, a contact sheet and notes), never all in one folder. A studio that renders in its own workspace still lists each round's files there. Keep every round as it was and correct in a new folder, so versions can be compared, and say which files changed and that the rest are identical. When the surface closes, approved and useful rejected examples move to `references/<surface>/`. Tests are not brand material, but an approved piece can depend on a layer from a failed round: the rest goes in the cleanup of phase 6, or earlier under the same rules if the user asks, after listing what still uses those files.
 - **Production assets and templates** (logos, fonts, music files, sprites, composition templates) live where production works, for example a video studio, and link to the sheet. A sheet copied into the studio drifts from the original; keep one home per datum.
 - Approved style never lives only in `work/`, a task card, memory or the chat.
 
@@ -118,7 +118,7 @@ Close each surface on the map in the agreed order (user ideas that appear on the
 
 If the user says a surface adds little, close it as a rule written from their words, without samples, and note in the sheet what its first real piece must settle. One that will not be produced at all is marked not needed in the map.
 
-When the first family closes, ask whether to validate it now with a real piece or to finish the map and consolidate first. A family validated before the kit exists passes one real piece through the kit before phase 8.
+When the first family closes, ask whether to validate it now with a real piece or to finish the map and consolidate first.
 
 **Done when** the user chooses explicitly, no named defect stays open and the decision is closed (see "Closing a decision").
 
@@ -141,7 +141,7 @@ The rounds leave many tests behind, sheets written at different moments and reus
 
 ### 7. Validation with a real piece
 
-Before calling the system ready, run one real piece per family through production using only the sheets and the production kit when it exists, with a list of open corrections checked at every version. Aim for one version and one correction: agree the script before anything is built and try the riskiest shot first. Whatever the piece needed that the sheet did not say goes back into the sheet. If the user chose not to have a production skill, sheets stay `validated: no` and phase 8 says so.
+Before calling the system ready, run one real piece per family through production using only the sheets and the production kit when it exists, with a list of open corrections checked at every version. Aim for one version and one correction: agree the script before anything is built and try the riskiest shot first. Whatever the piece needed that the sheet did not say goes back into the sheet. A family validated before the kit existed runs one real piece through it here. If the user chose not to have a production skill, sheets stay `validated: no` and phase 8 says so.
 
 **Done when** the piece is approved, the sheets and templates it used reflect it and say `validated: yes`. Sibling sheets the piece did not use stay `no` until a piece uses them.
 
@@ -155,7 +155,7 @@ Every surface is `closed` or has a written reason why not; production skills and
 - **Presentation**: a labelled contact sheet (1A, 1B…) plus the individual files, all with absolute paths; every image at its own aspect ratio, never stretched into equal cells; at phone size and at real size; next to what exists today; real approved content, with anything illustrative marked as such.
 - **With each option**: objective checks (safe area, crop, contrast, legibility at thumbnail size, accents), a short pro and con, the cost (credits, hours, licences) and a cheaper alternative when there is one. End with one recommendation and one closed question, which does not block (see Workflow).
 - **Ask well**: group questions, separate the blocking ones from those with a default and say until when a default can change. When a comment does not name the option, confirm which one before acting. Translate the user's adjectives ("expressive", "natural") into parameters and test them on one or two lines before a batch; if the tool has no such setting, say which parameter you used and that it is unconfirmed. Do not ask for what the files, the references or an earlier answer already settle. When the user brings images or files, ask what they are for: to look at, to build from or to use as they are. Confirm a word that may be a dictation slip instead of interpreting it.
-- **Cost and dependencies**: check the real price before launching, warn before passing the cap and log spend per batch, checked against the account balance when it can be read. Do not regenerate a reference only to polish it once it has served its purpose. A permission covers the use it was given for. Count words and duration with a script from the final text before quoting a voice. Look at the actual file and licence before recommending a font, track or tool.
+- **Cost and dependencies**: check the real price before launching, warn before passing the cap and log spend per batch, checked against the account balance before and after when it can be read. Do not regenerate a reference only to polish it once it has served its purpose. A permission covers the use it was given for. Count words and duration with a script from the final text before quoting a voice. Look at the actual file and licence before recommending a font, track or tool.
 
 ## Reviewing a round before the user sees it
 

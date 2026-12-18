@@ -4,7 +4,7 @@ What every surface inherits. Write it in `foundations.md` with exact values, one
 
 ## Visual
 
-- **Main style and families.** The visual language and how the surfaces group into families (for example editorial, illustrated, product, brand video). Get an explicit yes on the grouping: an unconfirmed grouping resurfaces later as a dispute. Say where the main style does not apply (a sober corporate piece, for example) and what those pieces use instead; when a piece does not fit the default, ask. Two styles are not mixed in one piece unless the user asks.
+- **Main style and families.** The visual language and how the surfaces group into families (for example editorial, illustrated, product, brand video). Get an explicit yes on the grouping: an unconfirmed grouping resurfaces later as a dispute. Say where the main style does not apply (a sober corporate piece, for example) and what those pieces use instead; when a piece does not fit the default, ask. Say too that two styles are not mixed in one piece unless the user asks.
 - **Palette by role.** Which colours, what each means and where each is forbidden (a colour reserved for errors, an accent only as a detail). Link to the identity owner for the values.
 - **Typography by role.** Headline, text, interface, figures and captions. Test accented capitals, ñ and diacritics in every template: accents on capitals can collide with the line above and read as commas.
 - **Grid and scale.** A base unit and an integer scale per format (a base canvas per aspect ratio multiplied by an integer factor), so the style is identical in every format instead of being rescaled.
