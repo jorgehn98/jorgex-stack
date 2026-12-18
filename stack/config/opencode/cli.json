@@ -1,0 +1,30 @@
+{
+  "theme": {
+    "name": "system",
+    "mode": "system"
+  },
+  "session": {
+    "verbosity": "low",
+    "permissions": "autoaccept",
+    "tps": true
+  },
+  "debug": {
+    "turn_tokens": true
+  },
+  "attention": {
+    "notifications": true,
+    "sound": true,
+    "volume": 0.1,
+    "sounds": {
+      "done": "~/.config/opencode/sounds/done.wav",
+      "subagent_done": "~/.config/opencode/sounds/silent.wav",
+      "question": "~/.config/opencode/sounds/silent.wav",
+      "permission": "~/.config/opencode/sounds/silent.wav",
+      "error": "~/.config/opencode/sounds/silent.wav",
+      "default": "~/.config/opencode/sounds/silent.wav"
+    }
+  },
+  "plugins": [
+    "./tui/subagents"
+  ]
+}

@@ -1,39 +1,45 @@
 # JorgeX Stack
 
-Stack configura Claude Code, Codex, **OpenCode v2** y **Pi oficial** mediante sus mecanismos nativos. `stack/` es el canon instalable; `src/components/` describe recursos compartidos y `src/adapters/` sus formatos/rutas. No hay segundo instalador Pi, bootstrap privado, pins de proveedores ni snapshots/paridad entre repositorios.
+Repositorio público de skills y configuración de referencia para Claude Code, Codex CLI, OpenCode v2 y Pi oficial. No hay CLI, instalador ni producto TypeScript: `stack/` es el canon que una persona o un agente aplica a mano siguiendo la guía.
 
 ## Producto y límites
 
-- Entrada pública única: `jorgex-stack` (la CLI de skills.sh es un canal externo de solo skills, no la entrada de Stack; [compatibilidad](docs/references/skills-sh.md)), menú Clack con Instalar/configurar, Actualizar, Doctor y Desinstalar. Sin subcomandos, flags ni operación headless. Abrir/navegar no instala; Aplicar es una acción explícita.
-- Veintiséis skills locales en cuatro categorías de origen (`engineering`, `productivity`, `marketing`, `agent-tooling`); los cuatro roles de trabajo son skills que carga el subagente general del runtime, sin agentes propios. Principal nativo + skill orchestrator. Sin primary propio, tiers, modelos/esfuerzos predeterminados ni overlays humano/programático. Catálogo: [README](README.md) y [delegación](docs/references/delegation.md).
-- Skills compartidas en `~/.agents/skills`; Claude utiliza enlaces por skill y un puente global mínimo. Instalar elige categorías (`engineering` arrastra `productivity`), Actualizar toca solo las que Stack ya posee y el destino instalado sigue plano. Preservar skills/instrucciones ajenas y rechazar conflictos, archivos ilegibles o marcadores ambiguos.
-- Integraciones oficiales Engram completas; install/update deliberados resuelven último release estable con metadata viva, asset publicado, tamaño y SHA-256. Sin red o evidencia válida, fallar cerrado. Antes de sustituir binario existente, consentimiento explícito y backup del binario; Stack no exporta memorias. Nunca modificar DB, memorias o sesiones desde Stack. En Claude Code, `engram setup` recibe `--protocol=slim` solo si Engram no registra ya un modo para ese runtime (un modo existente se respeta) y siempre `--allow-memory-writes`, con Engram ≥ 3.7.0. Doctor es solo lectura.
-- Browse nativo solo OpenCode/Pi; no Playwright, DevTools ni supervisor de relay. No perfiles autenticados o datos sensibles sin autorización. [Límites browser](docs/references/browser-automation.md).
-- Pi posee host, paquetes y la aplicación de permisos; Stack proyecta MCP/configuración, cabecera local, la visibilidad de skills del subagente y una política de permisos solo cuando falta. compact-tools es extensión independiente, no instalador. Su publicación por el titular es prerrequisito externo: un paquete local no demuestra disponibilidad en el registro. No modificar el repo Pi por rutina.
-- Configuración idempotente, backup previo y ownership mínimo local. No reclamar valores preexistentes por igualdad ni borrar contenido ajeno. Un manifest inválido bloquea mutación; no es prueba criptográfica de propiedad. Sin migrador histórico universal ni rollback entre proveedores; errores parciales visibles.
-- No tocar `C:\Users\jorge\Desktop\jorgex-custom-tools`, datos de Engram, vaults, credenciales ni sesiones. Dossier Visual Director en `docs/research/visual-director/`: investigación histórica propia, no instrucciones activas. No añadir binarios, transcripciones ni rutas personales a los dossiers; no reescribir historia como contrato actual. No se instalan ni se mantienen skills ajenas: se puede adaptar información de proyectos de código abierto para crear skills propias, que mantiene Stack, conservando la licencia y la atribución de la fuente (p. ej. `NOTICE.md`).
+- **Skills:** veintiséis skills locales en `stack/skills/<categoría>/<skill>`, en cuatro categorías de origen (`engineering`, `productivity`, `marketing`, `agent-tooling`). skills.sh es el único canal de instalación; [`skills.sh.json`](skills.sh.json) describe la agrupación. Los cuatro roles de trabajo son skills que carga el subagente general del runtime, sin agentes propios ni modelos predeterminados. Catálogo: [README](README.md) y [delegación](docs/references/delegation.md).
+- **Configuración de referencia:** `stack/config/<runtime>/` guarda fragmentos nativos de Claude Code, Codex, OpenCode y Pi; `stack/system-prompt/` guarda los módulos de instrucciones globales (`AGENTS.md`, `browser-use.md`, `writing-style.md` y `browse.md`). Los valores reales se explican en la [guía de configuración](docs/guides/configuration.md).
+- **Guía para agentes:** [`docs/guides/configuration.md`](docs/guides/configuration.md) tiene dos recorridos: máquina limpia y aplicar un cambio en la máquina real. Al aplicar cambios: copia previa, fusión que preserve valores ajenos, bloques con marcadores `<!-- jorgex:<sección> -->`, puente `@` de Claude y enlaces de skills al repo. No se pisan valores existentes que difieran del canon; se reportan.
+- **Sin instalador:** no se añade CLI, script de instalación, menú, operación headless ni actualización de runtimes. Engram, Browse y los paquetes de Pi se instalan con sus comandos oficiales, que la guía lista en orden. Este repo no descarga binarios ni ejecuta setups.
+- **Repo público:** nada de rutas absolutas de usuario, modelos, proveedores, tokens, credenciales ni secciones locales de máquina. Las rutas se escriben con `~` y los ejemplos usan marcadores como `<ruta-del-repo>`. No copiar configuración personal ni secretos desde una máquina real.
+- **Límites que no se prometen:** ninguna configuración es un sandbox universal; los límites de permisos, Codex y Browse están en [`docs/references/runtime-limits.md`](docs/references/runtime-limits.md). No tocar memorias, datos de Engram, vaults ni credenciales. El dossier Visual Director en `docs/research/visual-director/` es investigación histórica propia, no instrucciones activas; no añadir binarios, transcripciones ni rutas personales a los dossiers ni reescribir historia como contrato actual.
+- **Skills ajenas:** no se instalan ni mantienen skills ajenas. Se puede adaptar información de proyectos de código abierto para crear skills propias, conservando la licencia y la atribución de la fuente (p. ej. `NOTICE.md`).
+
+## Estructura
+
+- `stack/skills/`: las skills, por categoría. No cambiar su contenido salvo lo que exija el test de frontmatter.
+- `stack/config/`: archivos de referencia nativos; los JSON no llevan comentarios y cada valor se explica en la guía.
+- `stack/system-prompt/`: módulos de instrucciones globales.
+- `docs/guides/configuration.md`: procedimiento para máquina limpia y para aplicar cambios en la máquina real.
+- `docs/references/`: porqué, compatibilidad y límites; solo se conserva lo que sigue aportando.
+- `docs/research/`: dossiers históricos, fuera del alcance de cambios de producto.
+- `tests/`: pruebas de las skills y de `skills.sh.json`, sin importar código de producto.
 
 ## Trabajo y verificación
 
-El workflow tiene una sola fuente: [orchestrator](stack/skills/engineering/orchestrator/SKILL.md). Specs formales en `work/{nombre}/tasks/NN.md`, PRD para alcance y plan como único tablero; Engram para historia/decisiones. Implementer posee producción/pruebas y aplica simplificaciones; simplifier siempre lector. No cadena fija de especialistas, panel obligatorio ni séptimo perfil. Verificación proporcional en [testing](docs/references/testing.md).
+El workflow tiene una sola fuente: [orchestrator](stack/skills/engineering/orchestrator/SKILL.md). Specs formales en `work/{nombre}/tasks/NN.md`, PRD para alcance y plan como único tablero; Engram para historia/decisiones. Implementer posee producción/pruebas y aplica simplificaciones; simplifier siempre lector. Verificación proporcional en [testing](docs/references/testing.md).
 
-Usar un worktree para trabajo no trivial, dentro de `worktrees/` de la raíz comprobada con Git y excluido localmente; también son válidos los worktrees nativos del runtime. No sobrescribir trabajo ni usar Git destructivo sin autorización. Mantener PR draft mientras cambia; Ready al final de implementación/verificación/review pertinente. Verificar checks requeridos y SHA candidato antes de integrar. Commit/push según autorización del encargo; merge siempre por orden explícita de Jorge. Un merge intermedio no cierra todo el objetivo.
+Usar un worktree para trabajo no trivial, dentro de `worktrees/` de la raíz comprobada con Git y excluido localmente; también valen los worktrees nativos del runtime. No sobrescribir trabajo ni usar Git destructivo sin autorización. Mantener PR draft mientras cambia; Ready al final de implementación, verificación y revisión pertinente. Verificar checks requeridos y SHA candidato antes de integrar. Commit/push según autorización del encargo; merge siempre por orden explícita.
 
-**pnpm siempre**, excepto `npm publish` por OIDC en el workflow de publicación. Requisitos en `package.json`; verificar toolchain preparado antes de aislar HOME. No instalar/cambiar herramientas implícitamente. Comandos reales:
+**pnpm siempre.** Requisitos en `package.json`; verificar la toolchain preparada antes de aislar HOME y no instalar ni cambiar herramientas implícitamente. Comandos reales:
 
 ```text
 pnpm install --frozen-lockfile
 pnpm exec vitest run tests/<archivo>.test.ts
-pnpm typecheck
-pnpm build
 pnpm test
-pnpm cli
 ```
 
-No hay lint ni qa:quality. Reutilizar tests de preservación, merge, backups e integridad oficial; retirar solo pruebas exclusivas de mecanismos eliminados. Antes de temporales/procesos: teardown automático, plazos acotados, almacenamiento adecuado fuera del repo para HOME/stage, detener solo procesos propios y verificar cleanup. No simular checks verdes ni cancelar publicaciones mutables.
+No hay build, typecheck ni lint: los tests leen `stack/skills/**/SKILL.md` y `skills.sh.json` directamente con Vitest. Mantener la validación de frontmatter (YAML válido y descripción de 1024 caracteres como máximo) y las comprobaciones de agrupación, invocación manual y roles portables. Antes de temporales o procesos: teardown automático, plazos acotados y almacenamiento adecuado fuera del repo para HOME/stage; detener solo procesos propios y verificar cleanup, también al fallar. No simular checks verdes.
 
-## Publicación y CI
+## CI y publicación
 
-[Publicación](README.md#publishing): versión preparada en el PR y major/minor explícito; publicación automática de una versión nueva al merge, sin auto-patch ni commits de versión en main. Un tarball validado, OIDC, SRI de registry y tag inmutable del mismo SHA; recuperación con SHA explícita de main y coincidencia de bytes. No prometer número futuro, editar pins/hash ajenos ni publicar manualmente sin autorización. Quality gate verifica build/typecheck/tests del producto, no contratos Pi retirados. Trusted Publisher, rulesets y credenciales son configuración del titular, nunca un cambio implícito de código.
+`Quality gate` verifica solo `pnpm install --frozen-lockfile` y `pnpm test`, con actions fijadas por SHA y checkout sin credenciales. El paquete `jorgex-stack` de npm está deprecado y no hay publicación nueva; la fuente de verdad es este repositorio. No editar pins ajenos ni publicar manualmente sin autorización.
 
-Código/identificadores y `README.md` en inglés; resto de documentación y comunicación en español. KISS, YAGNI y lean-code antes de código significativo. Verificar APIs/rutas contra fuentes reales, no inventar contratos ni enforcement de permisos. Permisos fresh sin prompts en el trabajo ordinario (Claude en modo automático) con deny solo de secretos; una configuración existente nunca se reescribe: [permisos](docs/references/permissions.md). Cero secretos en código, ejemplos, fixtures, logs y reportes. [Referencias operativas](README.md#references).
+Código/identificadores y `README.md` en inglés; resto de documentación y comunicación en español. KISS, YAGNI y lean-code antes de código significativo. Verificar APIs y rutas contra fuentes reales, no inventar contratos ni prometer enforcement de permisos. Cero secretos en código, ejemplos, documentación, logs y reportes. [Referencias](README.md#references).

@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "defaultMode": "auto",
+    "deny": [
+      "Read(//**/.env)",
+      "Read(//**/.env.local)",
+      "Read(//**/.env.*.local)",
+      "Read(//**/.env.dev)",
+      "Read(//**/.env.development)",
+      "Read(//**/.env.production)",
+      "Read(//**/.env.prod)",
+      "Read(//**/.env.staging)",
+      "Read(//**/.env.test)",
+      "Read(//**/.ssh/**)",
+      "Read(//**/.aws/credentials)",
+      "Read(//**/.npmrc)",
+      "Read(//**/.git-credentials)",
+      "Read(//**/id_rsa)",
+      "Read(//**/id_ed25519)",
+      "Read(//**/*.pem)",
+      "Read(//**/*.key)",
+      "Edit(//**/.env)",
+      "Edit(//**/.env.local)",
+      "Edit(//**/.env.*.local)",
+      "Edit(//**/.env.dev)",
+      "Edit(//**/.env.development)",
+      "Edit(//**/.env.production)",
+      "Edit(//**/.env.prod)",
+      "Edit(//**/.env.staging)",
+      "Edit(//**/.env.test)",
+      "Edit(//**/.ssh/**)",
+      "Edit(//**/.aws/credentials)",
+      "Edit(//**/.npmrc)",
+      "Edit(//**/.git-credentials)",
+      "Edit(//**/id_rsa)",
+      "Edit(//**/id_ed25519)",
+      "Edit(//**/*.pem)",
+      "Edit(//**/*.key)"
+    ]
+  },
+  "env": {
+    "ENGRAM_NUDGE_COOLDOWN_SECS": "3600"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  }
+}

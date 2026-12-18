@@ -1,4 +1,0 @@
-{
-  "$comment": "Sin servidores compartidos. Engram lo configura íntegramente su proveedor oficial; Browse utiliza MCP nativo en OpenCode/Pi.",
-  "servers": {}
-}
