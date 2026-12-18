@@ -33,4 +33,4 @@ Del análisis de un vídeo de referencia del 23-oct-2026 (solo su transcripción
 
 ## Fuera de alcance
 
-Disparo automático por issues o Sentry, cola de trabajo y ejecución sin humano delante. No hay automatización de despliegue en este repositorio, y el texto de un issue lo escribe cualquiera, la vía clásica de inyección de instrucciones: haría falta una etiqueta de un mantenedor. Se diseñaría aparte, para un proyecto ya grande y en producción. Tampoco otras factories (diseño, vídeo, anuncios): se extraerá el flujo común cuando haya un segundo caso real.
+Disparo automático por issues o Sentry, cola de trabajo y ejecución sin humano delante. Este repositorio no ejecuta trabajo por sí solo ni tiene mecanismo de automatización, y el texto de un issue lo escribe cualquiera, la vía clásica de inyección de instrucciones: haría falta una etiqueta de un mantenedor. Se diseñaría aparte, para un proyecto ya grande y en producción. Tampoco otras factories (diseño, vídeo, anuncios): se extraerá el flujo común cuando haya un segundo caso real.

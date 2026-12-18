@@ -15,7 +15,7 @@ Repositorio público de skills y configuración de referencia para Claude Code, 
 ## Estructura
 
 - `stack/skills/`: las skills, por categoría. No cambiar su contenido salvo lo que exija el test de frontmatter.
-- `stack/config/`: archivos de referencia nativos; los JSON no llevan comentarios y cada valor se explica en la guía.
+- `stack/config/`: archivos de referencia nativos; los JSON no llevan comentarios y la guía explica los valores no obvios.
 - `stack/system-prompt/`: módulos de instrucciones globales.
 - `docs/guides/configuration.md`: procedimiento para máquina limpia y para aplicar cambios en la máquina real.
 - `docs/references/`: porqué, compatibilidad y límites; solo se conserva lo que sigue aportando.
