@@ -28,12 +28,12 @@ Own the result, not a procession of agents.
 
 Roles are skills, not agents. Load one yourself when you are going to do the work; when you delegate, the child loads it.
 
-| Skill | Use it for | Level | Effort |
-|---|---|---|---|
-| `implementer` | A bounded change with its tests and local docs | N3 | medium |
-| `analyst` | One concrete question about the codebase before deciding | N2 | medium |
-| `reviewer` | Correctness, coverage, types, errors, comments and security of a candidate | N3; N4 when the candidate is large or high risk (`xreview` defines it) | high |
-| `simplifier` | Material complexity in a change, using `lean-code` | N2 | medium |
+| Skill | Use it for | Level |
+|---|---|---|
+| `implementer` | A bounded change with its tests and local docs | N3 |
+| `analyst` | One concrete question about the codebase before deciding | N2 |
+| `reviewer` | Correctness, coverage, types, errors, comments and security of a candidate | N3; N4 when the candidate is large or high risk (`xreview` defines it) |
+| `simplifier` | Material complexity in a change, using `lean-code` | N2 |
 
 - **Levels**: N1 mechanical, N2 standard, N3 high, N4 maximum. N1 is also the level for delegated work that needs no role skill at all. Resolve the level with the ladder defined in the user's global instructions for this runtime (for example `N3 = ...`). Pass `model` and `effort` to the child only when that ladder defines them; never guess a model ID or an effort name. Without a ladder, the child inherits your model, and you say so once. A level may name several models joined with `+`, each with its own effort: a delegation uses the first, and the others are used only when `xreview` runs a cross-model review at that level.
 - The roles of analysis (`analyst`, `reviewer`, `simplifier`) must not modify files or run shell commands. That is an instruction, not an enforced boundary: after a reader returns, check `git status` yourself.
@@ -84,7 +84,7 @@ Roles are skills, not agents. Load one yourself when you are going to do the wor
 - Record base and SHA, parent or prerequisite, and merge order in the plan.
 - A Ready parent is immutable. Only a retarget or a rewritten parent in stacked PRs invalidates evidence: return the affected PR to draft and recompute diff, coverage and checks, because the same head does not preserve it.
 - The base branch advancing does not return a PR to draft or invalidate its evidence. An independent PR integrates the base once, when its merge turn starts.
-- Work on PRs in parallel, but in each repository only one at a time enters the merge turn: integrate the base, mark Ready, pass checks, merge. After the user's explicit merge order, the PR joins the repository's merge queue and takes the turn when it arrives; the user does not dictate or watch the order. If the repository defines no queue, ask once. Wait for the turn with one background command that covers the whole condition and is bounded in hours, and stay silent until it ends. A finished PR stays draft until its turn. The queue is the one the repository defines: do not build locks or coordination between sessions of your own.
+- Work on PRs in parallel, but in each repository only one at a time enters the merge turn: integrate the base, mark Ready, pass checks, merge. After the user's explicit merge order, the PR joins the repository's merge queue and takes the turn when it arrives; the user does not dictate or watch the order. If the repository defines no queue, ask once. Wait for the turn with one background command that covers the whole condition and is bounded in hours, and report on the wait only when it ends. A finished PR stays draft until its turn. The queue is the one the repository defines: do not build locks or coordination between sessions of your own.
 - After a parent merges, check the child's real target before any merge.
 - Ready is not a pause: continue approved safe work. Do not invent work to stay busy.
 

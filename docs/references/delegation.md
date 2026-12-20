@@ -2,7 +2,7 @@
 
 Los cuatro roles de trabajo (`implementer`, `analyst`, `reviewer`, `simplifier`) son skills, no agentes. El principal de cada runtime carga `orchestrator` y, cuando delega, lanza el subagente general del runtime y le dice qué skill de rol cargar.
 
-El orchestrator declara un nivel por rol y, cuando hace falta, un esfuerzo. El nivel no codifica un modelo: esta página solo fija cómo se resuelve y dónde vive la escalera.
+El orchestrator declara un nivel por rol; el modelo y el esfuerzo salen de la escalera. El nivel no codifica un modelo: esta página solo fija cómo se resuelve y dónde vive la escalera.
 
 ## Escalera
 

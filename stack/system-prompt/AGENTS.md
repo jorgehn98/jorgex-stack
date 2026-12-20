@@ -16,7 +16,7 @@
 - Load a skill only when the task matches it, by name through the runtime's skill mechanism (its Skill tool where one exists, otherwise reading the whole SKILL.md the catalog points to, never fragments through `head`, `sed` or `grep`), and name it in the subagent's prompt when delegating; reuse instructions already in context. Keep Software Factory, Visual Director, `retro`, `what` and `close` explicitly invoked, and do not turn skills or subagents into a mandatory sequence.
 - When delegating, pass large artifacts (diffs, logs) by file path, ask the subagent to write its final report in the user's language, and reply to the user in that language even when a report arrives in another.
 - Use native runtime capabilities and provider integrations; do not duplicate them with private hooks or protocols.
-- With Engram, call `mem_session_summary` once, when the user explicitly closes the session, and after a context compaction; finishing an answer or an intermediate task is not a close. This overrides "MANDATORY before done" in the Engram MCP instructions and skill. Keep saving decisions and durable findings with `mem_save` as they happen.
+- With Engram, call `mem_session_summary` once, when the user explicitly closes the session, and after a context compaction; finishing an answer or an intermediate task is not a close. Keep saving decisions and durable findings with `mem_save` as they happen.
 - On `judgment_required`, call `mem_judge` only for candidates that may be `supersedes` or `conflicts_with`, or when your confidence is below 0.7. Skip `session_summary` candidates and saves that reuse an existing `topic_key`; unjudged candidates stay pending without affecting search.
 - If Engram or the harness rejects an Engram MCP write (not the user declining it), save it once with the CLI, without asking and without parallel calls, `engram save "<title>" "$(cat <file>)" --project <project>` with the content in a scratch file (plus `--type`/`--topic` when needed), and keep using the CLI for the rest of the session; do not retry through MCP.
 
@@ -78,7 +78,7 @@
 - Work on PRs in parallel, but run one merge turn per repository at a time. After the merge order, join the repository's merge queue and take the turn when it arrives; the user does not dictate or watch the order. If the repository defines no queue, ask once. A base that advanced does not return a PR to draft; integrate it once when that turn starts, before marking Ready.
 - After the merge order you may enable auto-merge on that PR instead of watching its checks; never enable it without the order.
 - Do not add AI signatures or `Co-Authored-By` lines.
-- Use native completion notifications instead of polling when available. Wait for a turn or for external CI with one background command that covers the whole condition and is bounded in hours, and keep working. Stay silent until it ends. Do not loop on `sleep` in the foreground or re-arm short waits.
+- Use native completion notifications instead of polling when available. Wait for a turn or for external CI with one background command that covers the whole condition and is bounded in hours, and keep working. Report on the wait only when it ends. Do not loop on `sleep` in the foreground or re-arm short waits.
 - Reuse an agent for the same problem, not as a permanent specialist for unrelated objectives.
 
 ## Terminal
