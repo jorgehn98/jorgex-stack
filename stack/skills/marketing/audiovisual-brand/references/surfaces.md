@@ -71,45 +71,32 @@ Besides the common sections:
 
 ## Checks by surface
 
-Defaults of craft for the rounds; the brand's sheet overrides them. Where a line says *ask*, the answer is taste and belongs in the sheet.
+Defaults of craft for the rounds; the brand's sheet overrides them.
 
 **Every surface**
 
 - Each proportion gets its own composition from the same elements; an automatic crop cuts titles and faces.
-- Use the platform's or the user's safe-area file as it is, reading its transparency, not the interface drawings it may contain. Only what matters (text, face, mouth) has to stay inside: background and secondary elements may cross it, and the composition stays centred.
-- Mark invented data as an example, at a readable size, and leave out filler labels and numbering. An approved style does not approve an invented claim.
-- Charts keep true proportions and a labelled scale readable on a phone.
-- Open every generated image at full size before using it: orientation, invented text or logos, hands, and room for the subject or the title.
+- Use the platform's safe-area file as it is. Only what matters (text, face, mouth) must stay inside it.
+- Mark invented data as an example. An approved style does not approve an invented claim.
+- Open every generated image at full size before using it: invented text or logos, hands, room for the title.
 
 **Covers** (reel, thumbnail, carousel, blog)
 
-- Read the cover alone: it says the topic and what the viewer gains. Whatever it promises happens inside; count it.
-- Check it at full size, in the grid crop and at profile-thumbnail size beside other covers. If the title does not fit, shorten it without emptying it, or change the layout; shrinking the type is not a fix.
-- One protagonist, with supporting objects grouped into a single mass or left out. Prefer a hook or the opening question to a long descriptive title.
-- Keep the head whole or frame a deliberate close-up, never a face cut at the forehead or with the mouth half covered. The face shows the emotion the title claims, taken from the approved expressions without distorting them.
-- Close several composition families and alternate them; when the user likes several, keep them all and ask only for their order.
-- *Ask* where the image comes from (posed photo, generated image, illustration, frame) and how often the person appears. A frame caught mid-word rarely works. A generation draft is not a final file: check its resolution and that the model is still current.
-- *Ask* how photo and drawing mix: separate layers, or a treatment of the photo. Anchor titles, arrows and bubbles to the scene's own geometry and light.
+- Read the cover alone: it says the topic and what the viewer gains, and the piece delivers it.
+- Check it at full size, in the grid crop and at thumbnail size beside other covers. If the title does not fit, shorten it or change the layout; shrinking the type is not a fix.
+- One protagonist. Keep the head whole or frame a deliberate close-up.
+- Close several composition families and alternate them.
 
 **Carousels**
 
-- Platforms may show slide 2 as a second cover, so slides 1 and 2 each stand alone.
-- Length follows the story inside an agreed range. Review neighbouring slides together for repeated layouts, and watch any element repeated on every slide (footer bar, numbering): the user approves it once, before the batch.
-- Test complete carousels, not covers with the same interior. If only the covers fail, redo only the covers.
-- A video slide is an animated slide: complete on its first frame, with visible movement. If only a blink changes, make it a still.
+- Slides 1 and 2 each stand alone, since platforms may show the second as a cover.
+- Review neighbouring slides together for repeated layouts, and test complete carousels, not covers with the same interior.
+- A video slide is complete on its first frame and visibly moves; otherwise make it a still.
 
-**Recorded footage**
+**Recorded footage and motion graphics**
 
-- Look for existing raw takes before asking for a new recording.
-- Cut pauses where nobody speaks, keep every word and keep the eye line level across cuts.
-- Effects sit clearly under the voice; measure loudness and pauses on the export.
-
-**Motion graphics**
-
-- Each piece has its own setting and structure. The same title, centred object and subtitle on every shot is one template.
+- Look for existing raw takes before asking for a new recording. Cut pauses, keep every word.
+- Each piece has its own setting and structure: the same title and centred object on every shot is one template.
 - Captions transcribe the voice literally; a separate headline may carry the hook.
-- An effect over the whole frame can read as an encoding fault; inside an object of the scene it does not.
 
-**Image inside another template** (newsletter header, profile banner)
-
-- Open the host template and its owner skill first. What it fixes is not replaced by an image.
+**Image inside another template** (newsletter header, profile banner): open the host template and its owner skill first.

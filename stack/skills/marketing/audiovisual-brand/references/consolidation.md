@@ -1,22 +1,27 @@
 # Consolidation in practice
 
-Detail for the audit, review package and cleanup steps of the consolidation phase.
+Detail for the audit, review package and cleanup steps of phase 6.
 
 ## Audit
 
-- **Verify what readers report.** With several readers, run every line they quote through a script against the files and drop what is not literal. A count that does not match the table it describes is a question to check, not an error.
-- **Check the decisions log against the stored conversation**, wherever the runtime keeps it, not against memory. Messages that carry no decision, such as questions, are not gaps.
-- **Hunt stale states.** A state that is no longer true ("no piece yet", "still needs the user's yes") is the commonest defect: for each phrase you correct, search all the brand's records and the production skills for other copies.
-- **Edit in one safe batch.** When the records are not under version control, copy every file you will edit to a timestamped scratch folder first, and write the edits only after every replacement has matched exactly once.
+- **Verify what readers report.** With several readers, give each one scope and check every quote they bring against the files before acting on it.
+- **Check the decisions log against the stored conversation**, wherever the runtime keeps it, not against memory. If no record is available, say so and mark what could not be checked.
+- **Hunt stale states.** A state that is no longer true ("no piece yet", "waiting for approval") is the commonest defect: for each one you correct, search all the brand's records and production skills for other copies.
+- **Edit in one safe batch.** When the records are not under version control, copy every file you will edit to a scratch folder first.
 
 ## Review package
 
-- One page (HTML works well) with reduced copies, each linked to its original, the real size measured from the file, a done/pending summary at the top and a closing table of what is pending and whose it is. Reduce pixel pieces to one pixel per cell so the real grid shows.
-- Show the version that will actually be published: read the publishing queue, not the folder, because the newest file in a folder is not always the scheduled one. Per piece, show only the chosen cover.
-- Draw character sheets from the character data with the generator's own compose logic, read-only, so every expression, outfit and pose appears with its label; a sheet made by hand can silently leave some out.
-- Before showing it, open the page in a real browser at desktop width with lazy loading off (`loading="eager"`; lazy images read as broken until scrolled) and check that every image loads. When capturing it with a headless browser, capture one section at a time, since a command-line screenshot does not scroll to a URL fragment. Give the user the path and a couple of captures.
+- One page with reduced copies, each linked to its original and its real size, a done/pending summary at the top and a table of what is pending and whose it is.
+- Show the version that will actually be published: read the publishing queue, not the folder.
+- Draw character sheets from the character's data, so no expression, outfit or pose is left out.
+- Open the page in a real browser and check that every image loads before giving the user the path.
 
-## Cleanup list
+## Cleanup
 
-- Ask the owner of the files to cross-check the list instead of trusting your own search: a folder can look uncited when you search its name while another document cites the files inside it by name or hash. Search by the names of the files inside, not only the folder's.
-- Per item: who executes it, its real size, whether setting it aside frees space (a move within the same disk does not) and what is checked before deleting. Keep one unit throughout; MiB and MB differ.
+- **Ask the owner of the files to cross-check the list.** A folder can look uncited by name while another document cites the files inside it.
+- **Per item**: who executes it, its real size, whether setting it aside frees space and what is checked before deleting. Do not quote a size for a cache until its owner says whether it rebuilds.
+- **Read a general yes item by item**, as each was written (set aside, delete after a check, wait), say that reading in the chat, and keep what was listed to stay.
+- **Set aside, check, then delete.** Only an exact duplicate whose surviving copy matches by hash can go at once. Before deleting by a type rule ("every image in this folder"), cross the list with the manifests and paths the remaining files cite, and make the deletion reversible first.
+- **After each deletion, re-run the scripts that read neighbouring folders**, and check the owner's report on disk: what had to go is gone and what stays still matches its hashes. Say which checks you saw yourself.
+- **Archiving an old document**: move what lives only there to its new owner, retarget every link to it, then move it to the archive under the same name, and search for the old name afterwards.
+- End with a record of what moved or was deleted and the space freed.
