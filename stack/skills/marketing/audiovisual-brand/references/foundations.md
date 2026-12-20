@@ -45,5 +45,5 @@ Present voices as the same line in every candidate, and music as one recommended
 - The dimensions that rotate between pieces, and between the parts of one piece (scene, background, outfit, layout, opening, character pose, music track, edit rhythm, colour accent within the palette).
 - The minimum change between consecutive pieces of a surface (for example, at least three dimensions) and the repeat window per element (no background or track repeated within the last N pieces).
 - The rotation log in `logs/` that production reads before a piece and writes after it.
-- The check that enforces it: before showing a batch, compare neighbours dimension by dimension. A written rule nobody checks is repeated by the user instead.
+- **The check that enforces it**: before showing a batch, compare neighbours dimension by dimension. When the rotation log has regular fields, add a small script that reads it and fails on a repeated value; it catches a repeated scene or track, not a change that is too small, so a person still reads each new piece. A written rule nobody checks is repeated by the user instead.
 - This block holds only the shared rule; each sheet lists its own fixed and varying elements.

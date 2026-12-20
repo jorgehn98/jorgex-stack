@@ -34,6 +34,22 @@ When pieces are built in code and repeat elements, the kit becomes a library or 
 - Fix a common canvas and scale before it grows. Each object offers variants of shape and material, not only of size and position, and the same input always gives the same frame.
 - Check parity with the approved originals by running its control script, and test its checks with wrong deliveries on purpose: a check that passes an empty file protects nothing.
 
+### Auditing a kit that already exists
+
+- **Follow links, not names.** A shared engine can live in a folder named like a test (`*-test`, `*-v1`) and reach the surfaces through relative symlinks (`assets/engine.js -> ../../<other-composition>/assets/engine.js`). Resolve every symlink under the production folders (`readlink -f`, `Path.resolve()`) and map which surface points into which composition before proposing a rename, move or cleanup: renaming the "test" folder silently breaks every linked surface. Rename once, in consolidation, together with every consumer and its regression.
+- **Control baselines count as kit inputs even under output trees.** A parity script reads its reference files from the delivery or renders tree (`renders/.../tests/<date>-<series>/`). Before moving or deleting anything under such a folder, grep the regression scripts, skills and scheduled jobs for the exact path; copy those baselines into the kit's control originals, repoint the scripts and prove byte parity before the originals move. A scratch folder with a test-like name can also be read by a scheduler.
+- **Re-read a regression claim against disk, read-only.** A log saying "N identical" is verified by hashing the surviving files against the published originals (sha256 for byte identity, or the pixel digest recorded in a CSV when the log stores only that) and checking that the baseline folders it names still exist. Counting log lines is not verification; when only a pixel digest matches, call it pixel-identical, not byte-identical. A hash over a file manifest depends on how its lines were sorted, and sorting depends on the locale: record the exact command and `LC_ALL` next to every reference hash, and when one does not reproduce, rerun it under that locale before suspecting the files.
+- **Make sure the corpus exercises the changed branch.** Before a pass means the change is covered, grep the regression specs for an input that triggers the changed code path (for example the punctuation or accent the new layout code treats). If no historical spec contains it, the pass proves no regression but not that the new path works: name the gap and add a boundary case to the kit's controls.
+
+### Splitting a studio sheet that became the style authority
+
+A studio that has long produced for a brand often keeps one build sheet (sprites, palette, interface texts, fonts, measurements, history) acting as the only style record. Split it; never move it whole into the brand or leave it as the authority.
+
+- The brand sheet (per surface or in foundations) takes the decisions, the fixed and varying values, the approved and rejected references, and who may appear. The studio keeps the build notes: APIs, coordinates, generation recipes, commands, measurements, comparisons and history, linked from the sheet.
+- A user's instruction or choice is a decision even when it sits inside a technical file (voices and cast chosen, one delivery style always, banned colours): migrate it. Measurements, loudness targets, BPM, match ratios and character judged from a test are references or a proposal, not a preference, until the user chooses them.
+- The general identity (palette, logo, typefaces) stays linked to its owner (`DESIGN.md`, brand kit); do not restate it in foundations. If two files claim style authority (the studio rules README and the build sheet), split both or one keeps overriding the other.
+- Freeze the build sheet and the kit until consolidation, and split surface by surface as each brand sheet is written; until then the old text is the only record.
+
 ## What a production procedure covers
 
 For example, for "edit this video for YouTube and make its cover":
