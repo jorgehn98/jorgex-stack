@@ -1,11 +1,11 @@
 ---
-name: visual-director
+name: creative-director
 description: "Direct ambitious visual and design work: premium websites, landing pages and interfaces, dashboards and product UI, audiovisual pieces (video, motion graphics, reels) and fixed graphics (posters, banners, thumbnails, slides, carousels). Use whenever design work needs direction rather than a patch: choosing a look, a visual system, composition, imagery, motion or a production method; building or redesigning a page, screen or piece; proving it with a defining prototype and reviewing the real render; and whenever a design reads generic or templated. Not for routine styling, a button, a form or a bug fix."
 metadata:
   version: "2.2.0-draft"
 ---
 
-# Visual Director
+# Creative Director
 
 Direct ambitious visual work: a premium website or interface, an audiovisual piece or a fixed graphic. Make it specific to its subject, coherent, executable and memorable. A technically valid file is not an effective piece: judge it against purpose, audience, message and call to action. Subject before style, concept before stack. Answer in the user's language.
 
@@ -69,7 +69,7 @@ Outline the experience before producing. Prototype the riskiest, most characteri
 
 ## 6. Produce and review
 
-Produce within the approved scope, then inspect the real output in every modality you can: frames and full playback with audio, pages at representative sizes (see [quality bar](references/quality-bar.md)). Judge the creative axis against the brief and the technical axis separately. Fix the cause, then re-check what changed and what depends on it, bounding cost, time and retries by the project's rules or the user's choice. If you could not preview or hear it, record the check as pending, never as passed, and claim only the modality you actually inspected.
+Produce within the approved scope, then inspect the real output in every modality you can: frames and full playback with audio, pages at representative sizes (see [quality bar](references/quality-bar.md)). Judge the creative axis against the brief and the technical axis separately. Fix the cause, then re-check as the quality bar describes. If you could not preview or hear it, record the check as pending, never as passed, and claim only the modality you actually inspected.
 
 ## 7. Deliver and remember
 

@@ -16,7 +16,7 @@ Index: Input · Decide · Do (models, structure, CRO rules, CTA data) · Deliver
 - Whether the page has full or minimal navigation (on ad pages, none).
 - Where the form goes: above the fold with warm traffic, after the proof with cold paid traffic.
 - What social proof really exists and where it goes; if none exists, how the gap is declared.
-- If the structure requires a section the design lacks, go back to Visual Director and say so; do not improvise it.
+- If the structure requires a section the design lacks, go back to Creative Director and say so; do not improvise it.
 
 ## Do
 
@@ -85,7 +85,7 @@ Base sequence (SaaS and lead capture): hero (what it is, for whom, why it matter
 1. **Clarity of the value proposition** (highest impact): can someone tell what it is and why it matters in 5 seconds? The main benefit is specific and differentiated, and it is in the customer's words, not the team's. Common failures: feature-centered, too vague or too clever, saying everything instead of the most important thing.
 2. **Headline**: communicates the core value, is specific (numbers, timeframes) and matches the traffic source. Patterns: "get [result] without [pain]", specificity and social proof ("10,000+ teams", only if true).
 3. **CTA**: one primary action, visible without scrolling at 375 px width, with value copy ("Get my report" beats "Submit" or "Learn more"), repeated in hero, middle and end, with a clear hierarchy between primary and secondary.
-4. **Visual hierarchy and scanning**: the message must come across at a glance and images support rather than distract. Visual Director sets the design; here you only verify it.
+4. **Visual hierarchy and scanning**: the message must come across at a glance and images support rather than distract. Creative Director sets the design; here you only verify it.
 5. **Proof and trust**: logos, attributed testimonials with photo, cases with real figures, reviews and security seals where relevant; next to the CTAs and after benefit claims.
 6. **Objections**: price and value, "will it work for me?", implementation difficulty and "what if it doesn't work?", resolved with FAQ, guarantee, comparison or process transparency.
 7. **Friction**: too many fields, unclear steps, confusing navigation, unnecessary data, poor mobile experience, slow loading (measurement is in 10).
@@ -144,6 +144,6 @@ Recommend reverting the high-risk changes first. If several are reverted at once
 
 ## Gate
 
-Do not move on to 04 without an approved section map and a defined primary CTA. If the structure requires sections the design lacks, go back to Visual Director.
+Do not move on to 04 without an approved section map and a defined primary CTA. If the structure requires sections the design lacks, go back to Creative Director.
 
 Sources: Corey Haines, Marketing Skills (https://github.com/coreyhaines31/marketingskills, MIT: marketing-psychology, cro, signup, popups); Digital Applied, 2,000-page study (https://www.digitalapplied.com/blog/landing-page-conversion-study-2000-pages-tested-2026); Colorlib (https://colorlib.com/wp/landing-page-statistics/); 21st.dev (https://21st.dev/blog/landing-page-sections); involve.me (https://www.involve.me/blog/landing-page-structure); Unbounce analysis and VWO case, cited via third parties.

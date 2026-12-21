@@ -11,7 +11,7 @@ metadata:
 
 Run only on explicit request: `/software-factory`, or the user asking in their own words to take an idea, a project or an issue through to a draft PR. The agent never starts it on its own initiative.
 
-This skill is the entry point and the gates. The workflow, roles and verification stay in `orchestrator`; the spec in `to-spec`; the review in `xreview`. Do not restate their procedures. Skills from other categories (`visual-director`, `landing-launch`, `organic-growth`) are used if installed.
+This skill is the entry point and the gates. The workflow, roles and verification stay in `orchestrator`; the spec in `to-spec`; the review in `xreview`. Do not restate their procedures. Skills from other categories (`creative-director`, `landing-launch`, `organic-growth`) are used if installed.
 
 ## 1. Before anything else
 
@@ -22,7 +22,7 @@ This skill is the entry point and the gates. The workflow, roles and verificatio
 ## 2. New project
 
 1. **Product grilling.** Use `grilling` until the final objective, what it must and must not do, who it serves and what success means are settled. Write the **acceptance scenarios** ("the user does X and Y must happen") as behavior, never implementation. This is the product PRD: no technical specifications.
-2. **Decision grilling, one interview.** `project-architect` always; `visual-director` when there is an interface; `landing-launch` for a marketing page; `organic-growth` only for a public site with content from day one. Drive it with `grilling` and never ask the same question twice. Record the outcomes in a separate **Provisional decisions** section of the PRD.
+2. **Decision grilling, one interview.** `project-architect` always; `creative-director` when there is an interface; `landing-launch` for a marketing page; `organic-growth` only for a public site with content from day one. Drive it with `grilling` and never ask the same question twice. Record the outcomes in a separate **Provisional decisions** section of the PRD.
 3. **Second opinion.** Run it as `orchestrator` describes, giving the subagent the PRD without the provisional section. It contrasts only the technical: architecture, stack, database and hosting; style and message are the user's preferences and are not reopened. Skip it when the approach is settled.
 4. **Comparison.** Compare both proposals and show the user only where they differ; if they agree, there is nothing to decide. If the subagent proposes something materially different and the user prefers it, redo the affected part of step 2: that is cheaper than building on weak foundations.
 5. **Spec.** `to-spec` writes the plan and tasks from the PRD, with each acceptance scenario as a verifiable criterion, and names in the plan the external actions: create the private repository, the minimal initial commit, the MVP branch, the push of that branch and the draft PR.

@@ -1,6 +1,6 @@
 # 08 — Decision record and skeleton
 
-Deliverable of the skill, and it always applies, even in its smallest form: for a landing page, a brief, a record of stack and hosting, and the list of skipped phases. Phases 01-07 produce decisions; this phase writes them in one place so that Visual Director, `landing-launch` and any implementing agent can read them later. The minimal skeleton is optional and needs the user's approval.
+Deliverable of the skill, and it always applies, even in its smallest form: for a landing page, a brief, a record of stack and hosting, and the list of skipped phases. Phases 01-07 produce decisions; this phase writes them in one place so that Creative Director, `landing-launch` and any implementing agent can read them later. The minimal skeleton is optional and needs the user's approval.
 
 ## Input
 
@@ -89,12 +89,12 @@ Skipped phases appear in the triage section of the brief, or as type 2 entries w
 
 The record is what other skills read; they do not ask the user for anything already written in it. Without a record, they keep working with the existing stack.
 
-- **Visual Director** reads project type, platform, rendering model and framework (02, 03) to choose visual technology within the decided stack.
+- **Creative Director** reads project type, platform, rendering model and framework (02, 03) to choose visual technology within the decided stack.
 - **landing-launch** is meant to read the hosting and headers record (phase 6), the forms, analytics and services records (phase 5), and, in its legal phase, the data map (phase 4). This skill does no legal analysis. The receiving skills must be updated to read the record: until then they keep working with the existing stack.
 
 ### Optional minimal skeleton
 
-Only with the user's approval and after the stack is decided. No business code, no screens. It leaves a project that starts and deploys, so Visual Director and `landing-launch` begin on something that builds.
+Only with the user's approval and after the stack is decided. No business code, no screens. It leaves a project that starts and deploys, so Creative Director and `landing-launch` begin on something that builds.
 
 1. README: requirements, install, run, test, build, required variables.
 2. `.gitignore` for the chosen stack, from the official templates, committed before the first install. Covers `.env` and build output.
@@ -138,7 +138,7 @@ Verdict per item: Pass / Improvable / Missing / N/A. Without a record, rebuild i
 
 ## Gate
 
-The skill is finished when the record exists (with the brief and decisions, or with "skip" entries and their reasons), the index lists pending items, volatile decisions are dated, and the skeleton exists if the user asked for it. Recommended next steps: Visual Director for design, then `landing-launch` for the main pages.
+The skill is finished when the record exists (with the brief and decisions, or with "skip" entries and their reasons), the index lists pending items, volatile decisions are dated, and the skeleton exists if the user asked for it. Recommended next steps: Creative Director for design, then `landing-launch` for the main pages.
 
 ## Not verified / to confirm
 

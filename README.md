@@ -35,7 +35,7 @@ Focused thinking and session skills: spec, clarify, review and close:
 
 Landing pages, organic growth, visual direction and audiovisual brand:
 
-`visual-director`, `audiovisual-brand`, `landing-launch`, `organic-growth`.
+`creative-director`, `audiovisual-brand`, `landing-launch`, `organic-growth`.
 
 ### Agent tooling
 
@@ -49,7 +49,7 @@ The four work roles (`implementer`, `analyst`, `reviewer`, `simplifier`) are por
 
 The canonical workflow is [orchestrator](stack/skills/engineering/orchestrator/SKILL.md). `software-factory`, `retro`, `what` and `close` keep explicit manual invocation limits: `software-factory` only starts on request and stops at a draft PR, and `close` runs only when the user invokes it or asks to close the session.
 
-The [active Visual Director](stack/skills/marketing/visual-director/SKILL.md) is portable. The [historical Visual Director dossier](docs/research/visual-director/README.md) is research history, not a runtime dependency. The same applies to the [Landing Launch dossier](docs/research/landing-launch/README.md), built with material from Marketing Skills (MIT), whose notice ships in [stack/skills/marketing/landing-launch/NOTICE.md](stack/skills/marketing/landing-launch/NOTICE.md), and the [Project Architect dossier](docs/research/project-architect/README.md), whose decision record template derives from MADR (`MIT OR CC0-1.0`), noted in [stack/skills/engineering/project-architect/NOTICE.md](stack/skills/engineering/project-architect/NOTICE.md). Other reference files in Landing Launch and Organic Growth adapt Marketing Skills (MIT), enumerated in their notices ([Organic Growth notice](stack/skills/marketing/organic-growth/NOTICE.md)).
+The [active Creative Director](stack/skills/marketing/creative-director/SKILL.md) is portable. The [historical Visual Director dossier](docs/research/visual-director/README.md) is research history, not a runtime dependency. The same applies to the [Landing Launch dossier](docs/research/landing-launch/README.md), built with material from Marketing Skills (MIT), whose notice ships in [stack/skills/marketing/landing-launch/NOTICE.md](stack/skills/marketing/landing-launch/NOTICE.md), and the [Project Architect dossier](docs/research/project-architect/README.md), whose decision record template derives from MADR (`MIT OR CC0-1.0`), noted in [stack/skills/engineering/project-architect/NOTICE.md](stack/skills/engineering/project-architect/NOTICE.md). Other reference files in Landing Launch and Organic Growth adapt Marketing Skills (MIT), enumerated in their notices ([Organic Growth notice](stack/skills/marketing/organic-growth/NOTICE.md)).
 
 ## Configuration and integrations
 
