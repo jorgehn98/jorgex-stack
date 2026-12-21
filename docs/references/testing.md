@@ -15,7 +15,7 @@ Vitest ejecuta los tests directamente con el directorio `tests/`; no hay build n
 ## Qué protegen los tests
 
 - `tests/skills-sh.test.ts`: toda skill de `stack/skills/<categoría>/` aparece en su grupo de `skills.sh.json`, sin nombres inexistentes, y `paths` apunta a una carpeta real.
-- `tests/manual-skills.test.ts`: `visual-director` y `software-factory` conservan su invocación manual en el frontmatter.
+- `tests/manual-skills.test.ts`: `software-factory` conserva su invocación manual en el frontmatter.
 - `tests/role-skills.test.ts`: los cuatro roles son skills portables con solo `name` y `description`, y las skills que resuelven modelos en tiempo de ejecución no fijan IDs de modelo.
 - `tests/skill-frontmatter.test.ts`: el YAML de cada `SKILL.md` es válido y la descripción no supera los 1024 caracteres (issue #296), además de los casos de regresión de formato y límite.
 

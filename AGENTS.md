@@ -10,7 +10,7 @@ Repositorio público de skills y configuración de referencia para Claude Code, 
 - **Sin instalador:** no se añade CLI, script de instalación, menú, operación headless ni actualización de runtimes. Engram, Browse y los paquetes de Pi se instalan con sus comandos oficiales, que la guía lista en orden. Este repo no descarga binarios ni ejecuta setups.
 - **Repo público:** nada de rutas absolutas de usuario, modelos, proveedores, tokens, credenciales ni secciones locales de máquina. Las rutas se escriben con `~` y los ejemplos usan marcadores como `<ruta-del-repo>`. No copiar configuración personal ni secretos desde una máquina real.
 - **Límites que no se prometen:** ninguna configuración es un sandbox universal; los límites de permisos, Codex y Browse están en [`docs/references/runtime-limits.md`](docs/references/runtime-limits.md). No tocar memorias, datos de Engram, vaults ni credenciales. El dossier Visual Director en `docs/research/visual-director/` es investigación histórica propia, no instrucciones activas; no añadir binarios, transcripciones ni rutas personales a los dossiers ni reescribir historia como contrato actual.
-- **Skills ajenas:** no se instalan ni mantienen skills ajenas. Se puede adaptar información de proyectos de código abierto para crear skills propias, conservando la licencia y la atribución de la fuente (p. ej. `NOTICE.md`).
+- **Skills ajenas:** no se instalan ni mantienen skills ajenas. Se puede adaptar información de proyectos de código abierto para crear skills propias. Una skill que ya divergió por completo de su origen no lleva `NOTICE` ni referencias a él (decisión de Jorge, 21-dic-2026; hoy solo `visual-director`); las demás conservan el suyo hasta decidirlo.
 
 ## Estructura
 

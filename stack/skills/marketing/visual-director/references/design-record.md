@@ -1,50 +1,39 @@
 # Recording the visual system
 
-Use only when visual decisions need a durable, reusable record. `DESIGN.md` is a useful convention, not a mandatory artifact.
+Use only when visual decisions need a durable, reusable record. `DESIGN.md` is a convention, not a mandatory artifact. This file is the only owner of style memory.
 
-## Choose the existing owner first
+## Reuse the existing owner
 
-Inspect the project's design documentation, tokens, brand sources, master files and approved direction. If an existing document already owns the visual decisions, update or reference it instead of creating another. A one-off exploration can stay in the reply.
-
-Keep responsibilities distinct and do not duplicate them:
-
-- the **PRD** owns objectives, scope and business success criteria;
-- the **execution plan** owns tasks, status, dependencies and gates;
-- the **design record** owns visual intent, approved decisions and rationale;
-- the **checkpoint/handover** owns evidence of what was inspected.
-
-Do not keep both a visual plan and a design record as competing specifications, and do not turn the record into a task board. Read before extending; update only the changed visual contract with its rationale, and supersede outdated decisions clearly.
+Inspect the project's design docs, tokens, brand sources, master files and approved direction. If one already owns the visual decisions, update or reference it instead of creating another; a one-off exploration can stay in the reply. Read before extending; update only the changed visual contract with its rationale and supersede outdated decisions clearly. Do not keep a visual plan and a design record as competing specs, and do not turn the record into a task board.
 
 ## One home per datum
 
-Exact values have one authoritative source the project already chose: code, a token library, a master file such as Figma, or another project master. The design record explains intent; it does not become a second copy of the values. Do not assume code always wins over tokens or a design file; the canonical source is whichever owner the project established, and disagreements are surfaced, not silently resolved.
+Exact values live in the source the project already chose: code, token library, a master file such as Figma. The record explains intent and never becomes a second copy of the values. Code does not always win over tokens or a design file: the canonical source is the owner the project established, and disagreements are surfaced, not silently resolved. History lives in Git, not in a duplicate ledger; no per-pixel provenance or hashes for ordinary creative choices. Test results and implementation status stay in their existing owner.
 
-History lives in Git and the project's existing records, not in a duplicate JSON ledger. Do not maintain per-pixel provenance or require hashes for ordinary creative choices. Keep test results and implementation status in their existing owner.
+## States
 
-## Distinguish states
+Mark consequential details:
 
-For consequential details, mark:
-
-- **Observed**: read from an identified token, stylesheet, approved asset or inspected render; name the source. A screenshot shows appearance but does not prove an exact font, token or timing.
+- **Observed**: read from an identified token, stylesheet, approved asset or inspected render; name the source. A screenshot shows appearance, not an exact font, token or timing.
 - **Inferred**: an interpretation of hierarchy, mood or behavior; state the uncertainty that matters.
-- **Declared**: stated by the user; preserve it literally when it matters.
-- **Proposed**: a new visual choice to validate, not yet a fact.
+- **Declared**: stated by the user; preserve literally when it matters.
+- **Proposed**: a new choice to validate, not yet a fact.
 - **Approved**: the user approved it or delegated that decision explicitly.
 
-Keep **approved decision** separate from **pending technical verification**: a decision can be approved while its technical or audiovisual check is still pending, and the pending owner is recorded separately. A missing verification owner does not demote an approved decision to proposed.
+Keep artistic approval separate from pending technical verification: a decision can be approved while its technical or audiovisual check is pending, with the pending owner recorded separately. A missing verification owner does not demote an approved decision to proposed.
 
 ## Contents
 
-Include only what the deliverable needs: visual intention, audience and defining idea; redesign boundary (preserve/reinterpret/unresolved); colors by semantic role with exact values only when known or proposed; typographic roles and fallbacks; layout, spacing, density, surfaces and imagery treatment; motion/camera language with meaningful limits; responsive, reduced-motion and output-format adaptations; asset sources and reuse/licensing when material is reused; intentional exceptions and unresolved decisions. For video, include framing, legibility/hold-time intent and audio relationships.
+Include only what the deliverable needs: intention, audience and defining idea; redesign boundary (preserve/reinterpret/unresolved); colours by role with exact values only when known or proposed; type roles and fallbacks; layout, spacing, density, surfaces, imagery; motion/camera limits; responsive, reduced-motion and format adaptations; asset sources and licensing; intentional exceptions and unresolved decisions. For video add framing, legibility/hold time and audio relationships.
 
 ## Sufficiency test
 
-A record is sufficient when another agent could build the first artifact from it without asking: what surface it is, what is preserved, what must not be copied, which rules are binding, and what would fail review.
+Sufficient when another agent could build the first artifact without asking: what surface it is, what is preserved, what must not be copied, which rules are binding, what would fail review.
 
-## Provisional vs canonical
+## Style memory: provisional vs canonical
 
-Working directions and iteration tokens are provisional and do not enter the canonical kit. When the user accepts a final piece **and asks for it to serve future work**, record it as an **approved example** with its scope: values, roles, composition, image/motion/audio where applicable, assets and rights, and a link to the real example version. This is automatic with that acceptance, without ceremonial extra approval.
+Working directions and iteration tokens are provisional and stay out of the canonical kit. When the user accepts a final piece **and asks for it to serve future work**, record an **approved example** with its scope (values, roles, composition, image/motion/audio, assets and rights, link to the real version); this is automatic with that acceptance, no extra ceremony.
 
-A campaign example is not automatically an identity norm. Promoting it to a general identity rule requires explicit authorization or delegation (which can be the same acceptance if the user asked for a brand change). Otherwise the example stays recorded with its scope and the canonical rules remain unchanged. If the brand keeps an audiovisual system with one sheet per surface (the `audiovisual-brand` skill), promoting an audiovisual example or changing a closed surface goes through that system and its legacy record.
+A campaign example is not an identity norm. Promoting it to a general identity rule needs explicit authorization or delegation (the same acceptance can serve if the user asked for a brand change); otherwise it stays recorded with its scope and the canonical rules are unchanged. If the brand keeps an audiovisual system with one sheet per surface (`audiovisual-brand`), promoting an audiovisual example or changing a closed surface goes through that system and its legacy record.
 
-A newly authorized direction may break the canonical kit for one piece while the kit itself stays protected. Update the canonical only through explicit approval or delegation; keep the previous version and what changed available through the project's history.
+A newly authorized direction may break the canonical kit for one piece while the kit stays protected. Update the canonical only through explicit approval or delegation, keeping the previous version available through history.
