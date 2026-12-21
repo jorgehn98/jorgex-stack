@@ -1,6 +1,6 @@
 ---
 name: visual-director
-description: "Direct ambitious visual work: premium websites and interfaces, audiovisual pieces (video, motion, reels) and fixed graphics (posters, banners, thumbnails, slides). Use when a brief needs visual direction: distinct directions, a coherent visual system, a production method, a defining prototype and a reviewed render; also when a design reads generic or templated. Not for routine styling, buttons, forms or bug fixes, nor for conversion-page message, copy and CRO (landing-launch) or a brand's audiovisual style sheets (audiovisual-brand)."
+description: "Direct ambitious visual and design work: premium websites, landing pages and interfaces, dashboards and product UI, audiovisual pieces (video, motion graphics, reels) and fixed graphics (posters, banners, thumbnails, slides, carousels). Use whenever design work needs direction rather than a patch: choosing a look, a visual system, composition, imagery, motion or a production method; building or redesigning a page, screen or piece; proving it with a defining prototype and reviewing the real render; and whenever a design reads generic or templated. Not for routine styling, a button, a form or a bug fix."
 metadata:
   version: "2.2.0-draft"
 ---
@@ -13,7 +13,7 @@ One skill for every medium: brief, direction, visual system, method, prototype, 
 
 ## When it applies
 
-Use it for visual work that needs direction. For routine edits (styling, a button, a form, layout fixes) stay in the normal project workflow; do not manufacture a brief or a redesign. On a conversion page (home, pricing, landing) a redesign changes presentation, not content: keep the message, offer, FAQ and proof, and write no new promises; that content belongs to `landing-launch`. A brand's surface-by-surface audiovisual rules belong to `audiovisual-brand`.
+Use it for visual work that needs direction. For routine edits (styling, a button, a form, layout fixes) stay in the normal project workflow; do not manufacture a brief or a redesign. On a conversion page (home, pricing, landing) a redesign changes presentation, not content: keep the message, offer, FAQ and proof, and write no new promises; changing that content needs the user's approval.
 
 ## References
 
@@ -47,7 +47,7 @@ Deliverables (web or interface, audiovisual, fixed graphic) and methods (code, 3
 
 Inspect first: brief, approved direction, brand assets, design docs, components, technical constraints and `docs/decisions/` if it exists. Then fill only the gaps that change direction, method or rights: goal, audience, core message and action, deliverables, desired perception, assets and their rights, non-negotiables, success criteria (at least one creative and one technical), and budget, time and authorized actions. Establish whether the piece is marketing, demo, tutorial, story or editorial, and its call to action.
 
-Ask in one compact round, with a recommended default for each question; a second round only if the answers open a new critical uncertainty. If the user does not know, offer two or three concrete options with their implications. If they delegate, decide and state the assumption. A sufficient brief needs no interview. If an ambiguity that changes the result remains, `grilling` can resolve it; if the approved work is large, `to-spec` can plan it.
+Ask in one compact round, with a recommended default for each question; a second round only if the answers open a new critical uncertainty. If the user does not know, offer two or three concrete options with their implications. If they delegate, decide and state the assumption. A sufficient brief needs no interview. If an ambiguity that changes the result remains, settle it with the user before building; if the approved work is large, write a task plan first.
 
 ## 2. Direction
 
@@ -57,7 +57,7 @@ Ask in one compact round, with a recommended default for each question; a second
 
 ## 3. Visual system
 
-One system: palette by role, type hierarchy, layout rhythm, material, imagery treatment and a compact motion vocabulary. Reuse existing tokens and assets; the brand wins over these references. An authorized new direction can depart from a canonical kit for one piece while the kit stays protected, and a closed audiovisual sheet from `audiovisual-brand` is the brand system for its surface.
+One system: palette by role, type hierarchy, layout rhythm, material, imagery treatment and a compact motion vocabulary. Reuse existing tokens and assets; the brand wins over these references. An authorized new direction can depart from a canonical kit for one piece while the kit stays protected, and a closed audiovisual style sheet for a surface is the brand system for it.
 
 ## 4. Method
 

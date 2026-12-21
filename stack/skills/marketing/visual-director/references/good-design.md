@@ -34,7 +34,7 @@ Restraint without content reads as unfinished; in the blind tests behind this gu
 - Fill space with scale, full content, a picture made for this subject or a committed field of colour, never another ornament.
 - Deliver every section the brief asks for, completely and at a readable size.
 - Design at real density. Sample details (dish names, room rates) are fine where the brief leaves gaps, declared as samples and listed for confirmation before launch. Proof (customers, quotes, reviews, press, logos, performance or business claims) is never invented; leave a neutral marker such as "—".
-- Words: on a conversion page they belong to `landing-launch` (its copywriting reference owns the "sounds like AI" patterns). Elsewhere, swap test: could another company print this sentence unchanged?
+- Words: on a conversion page keep the existing copy and write no new claims. Elsewhere, swap test: could another company print this sentence unchanged?
 
 ## 4. Placed space or hole
 

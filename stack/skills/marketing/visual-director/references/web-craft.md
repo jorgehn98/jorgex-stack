@@ -33,7 +33,7 @@ Author the break where it matters, set `max-width` in `ch`, add `text-wrap: bala
 
 ## Sections
 
-- The order of the argument is the order of the page: each section is a claim with its proof; a section with no claim is filler. On a conversion page this belongs to `landing-launch`.
+- The order of the argument is the order of the page: each section is a claim with its proof; a section with no claim is filler. On a conversion page the existing copy and claims stay.
 - Neighbouring sections do not share a layout. A repeated module is only for archives: work, menu, agenda.
 - Keep the idea to the last pixel: if the page is a menu, its prices are menu lines. Break the system once, on purpose.
 - Sections with running text open with a heading that names them. The footer is a designed close, not a sitemap.
