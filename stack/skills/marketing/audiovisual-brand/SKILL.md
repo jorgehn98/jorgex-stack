@@ -17,7 +17,7 @@ Work from real samples and write the rule after the user chooses: a guide nobody
 - **This skill defines and tests; it does not produce.** Samples are for choosing, not for publishing; say which one you are making whenever it could be read either way. Production skills make the pieces from the sheets this skill writes: see [handoff](references/handoff.md).
 - **Visual Director** is invoked only by the user. When a round needs genuinely distinct creative directions, suggest that the user invoke it; do not load it yourself.
 - **The general identity** (logo, palette, typefaces, verbal tone) has its own owner, such as `DESIGN.md` or a brand kit. Link to it; if the audiovisual work changes it, update that owner, not a copy.
-- **Brand taste stays with the brand.** What one brand prefers or measured goes into its sheets or its production skill. Do not edit this skill while you work: write what the brand taught in the brand's own notes (for example `audiovisual/lessons.md`) and propose it at the close (phase 8). A skill edited mid-run turns one brand's details into every brand's rules.
+- **Brand taste stays with the brand.** What one brand prefers or measured goes into its sheets or its production skill. Do not edit this skill while you work: write what the work taught about the process in `audiovisual/lessons.md` and propose it at the close (phase 8). A skill edited mid-run turns one brand's details into every brand's rules.
 - **Permissions**: spending credits, installing tools, uploading, publishing, and cloning a voice or a likeness each need explicit permission. A connected account is not permission.
 
 ## Key ideas
@@ -40,15 +40,16 @@ audiovisual/
   foundations.md   what every surface inherits: visual, video grammar, recording, sound,
                    variation rule
   surfaces/        one sheet per surface
-  references/      one folder per surface: approved-* and rejected-* examples, each with
+  references/      foundations/ and one folder per surface: approved-* and rejected-* examples, each with
                    a line on why (campaign-* for one-off examples that are not a rule)
   decisions.md     log of choices: date, surface, option, the user's words, what changed
   logs/            rotation, music used, spend per batch
+  lessons.md       what the work taught about the process, proposed at the close
   legacy/          everything retired, mirroring its original path, with a README table
 ```
 
 - The names above are roles: use the user's language and any equivalent convention the brand already has (ask once).
-- **Test rounds** go in the brand's work area, one folder per surface and round (`<work>/audiovisual/<surface>/round-N/`, with originals, a contact sheet and notes). Keep each round as it was and correct in a new one, so versions can be compared. When a surface closes, approved and useful rejected examples move to `references/<surface>/`; the rest waits for the cleanup of phase 6.
+- **Test rounds** go in the brand's work area, one folder per surface and round, and one for foundations (`<work>/audiovisual/<surface>/round-N/`, with originals, a contact sheet and notes). Keep each round as it was and correct in a new one, so versions can be compared. When a surface closes, approved and useful rejected examples move to `references/<surface>/`; the rest waits for the cleanup of phase 6.
 - **Production assets and templates** live where production works and link to the sheet. Keep one home per datum: a sheet copied into the studio drifts from the original.
 - Approved style never lives only in work notes, a task card, memory or the chat.
 
@@ -81,7 +82,7 @@ Measure canonical assets (logo, colours, grid) before any generation: an AI redr
 
 ### 2. Visual foundations
 
-Fix what every surface inherits before building any component: the Visual block of [foundations](references/foundations.md). Ask style questions with images, not in the abstract. Generative tools are good for choosing a style; anything that needs exact measures, text or consistency is built deterministically (code, templates, a canonical reference). Decide here how recurring elements will be made: what has to animate, combine or repeat is cheaper built in its final medium. For a reusable character, follow [characters](references/characters.md).
+Fix what every surface inherits before building any component: the Visual block of [foundations](references/foundations.md). Ask style questions with images, not in the abstract. Generative tools are good for choosing a style; anything that needs exact measures, text or consistency is built deterministically (code, templates, a canonical reference). Decide here how recurring elements will be made: what has to animate, combine or repeat is cheaper built in its final medium. For a reusable character, follow [characters](references/characters.md): this phase closes its treatment and base; expressions, speech and poses continue as its own line in the map.
 
 **Done when** the user approves the foundations on images and they are written with exact values.
 
@@ -93,7 +94,7 @@ On short samples of the first video surface, without added music or effects, set
 
 ### 4. Sound foundations
 
-Add sound to the approved sample, so sound and image are judged separately: the Sound block of [foundations](references/foundations.md). Then propose the Variation rule block (at the end of phase 2 if the brand has no video).
+Add sound to the approved sample, so sound and image are judged separately: the Sound block of [foundations](references/foundations.md). Re-check caption timing against the voice. Then propose the Variation rule block (at the end of phase 2 if the brand has no video).
 
 **Done when** the user has listened to and approved voices, musical character and mix, and has approved the Variation rule.
 
@@ -111,24 +112,24 @@ The rounds leave tests behind, sheets written at different moments and reusable 
 2. **Review package.** One place, usually a single page, where the user sees every closed style with its approved examples at real proportions, finished and pending apart. Fix what the user corrects before cleaning.
 3. **Cleanup.** Agree a keep-list with whoever owns the files; paid or generated masters are sources, not tests. Set aside, check that approved material still opens and every script finds its inputs, then delete with the user's go-ahead. Record what moved or was deleted and the space freed.
 4. **Production kit.** Gather the approved reusable material in one place in the production tool, on final paths, and record its path in the README ([handoff](references/handoff.md)).
-5. **Brief for whoever produces or builds next**, when that is another agent or session: one self-contained file written from the files as they are that day ([handoff](references/handoff.md)).
+5. **Brief for whoever produces or builds next**, when that is another agent or session: one self-contained file written from the files as they are that day: the state of each surface, who builds and who only uses the kit, paths nobody touches, known failures and open defects, the decisions in the user's words, and where the full conversation can be read ([handoff](references/handoff.md)).
 
-How to run each step is in [consolidation](references/consolidation.md).
+How to run steps 1 to 3 is in [consolidation](references/consolidation.md).
 
 **Done when** the user has gone through the review package, the work area holds only what the keep-list names, and the kit or its brief exists at the path the README records.
 
 ### 7. Validation with a real piece
 
-Before calling the system ready, produce one real piece per family using only the sheets and the kit. Whatever the piece needed that the sheet did not say goes back into the sheet.
+Before calling the system ready, produce one real piece per family using only the sheets and the kit when it exists. Whatever the piece needed that the sheet did not say goes back into the sheet.
 
 - **Pieces made before the sheet existed do not validate it.** They are approved references and regression controls.
 - **The executor starts from a clean context**: the brief, the sheets, their approved references and the kit, without memory, history or instructions from earlier productions. A subagent or scheduled job of the producer usually inherits all three, and a runner that reads instruction files from parent folders picks up the studio's own; a fresh session or profile in a neutral folder is enough. Sandboxes and leak tests are optional, worth it only when a leak would be costly and hard to see.
-- **Ask for the gaps first.** Before building, the executor returns what the sheets lacked, contradicted or left open, with a source for each decision; it does not edit the sheets. Agree beforehand what blocks: a content gap (it would have to invent a fact or decide from memory, or two sources contradict) is the style owner's call; an environment gap (a tool or access blocks running) is the producer's; anything resolved by citing a source is noted for the edit after the piece. When a sheet and the kit disagree, the sheet wins and the kit changes.
-- **A rehearsal and the real piece run on the same version** of the sheets and the kit.
+- **Ask for the gaps first.** Before building, the executor returns what the sheets lacked, contradicted or left open, with a source for each decision; it does not edit the sheets. Agree beforehand what blocks: a content gap (it would have to invent a fact or decide from memory, or two sources contradict) is decided with the user through this skill; an environment gap (a tool or access blocks running) is the producer's; anything resolved by citing a source is noted for the edit after the piece. When a sheet and the kit disagree, the sheet wins and the kit changes.
+- **If you run a rehearsal first**, it and the real piece use the same version of the sheets and the kit.
 - **Steps that need a paid account or a person** (voice, photography, footage) are fed in as finished files; say which steps stay outside the test.
 - **Only the sheets the piece used** move to `validated: yes`, and only with the user's approval of the piece.
 
-**Done when** the piece is approved, the executor's decision table shows it worked from the sheets and the kit, and the sheets it used reflect what it needed and say `validated: yes`.
+**Done when** the piece is approved, the executor's decisions each cite a sheet, kit file or approved reference and you checked those citations, and the sheets it used reflect what it needed and say `validated: yes`.
 
 ### 8. Closing the system
 
@@ -162,7 +163,7 @@ When several agents work together, agree at the start who makes, who reviews, wh
 When the user confirms, do all of this in the same turn; decisions left in chat get lost:
 
 1. Write or update the sheet with exact values (a value you propose is marked as yours), fixed versus varying, and its approved and rejected examples.
-2. Move what it replaces to `legacy/`, mirroring the original path, with a row in `legacy/README.md` (item, date, reason, replaced by); first update every reference to the old path.
+2. Move what it replaces to `legacy/` (a small change follows "Changes later" instead), mirroring the original path, with a row in `legacy/README.md` (item, date, reason, replaced by); first update every reference to the old path.
 3. Move the approved examples from the round folder to `references/<surface>/`.
 4. Update the surface's state in the README and add the entry to `decisions.md` with the date and the user's words; say in the chat any interpretation of a non-literal answer.
 5. Update the production skill and template that cover the surface, or propose creating them ([handoff](references/handoff.md)).
@@ -170,10 +171,10 @@ When the user confirms, do all of this in the same turn; decisions left in chat 
 
 ## Changes later
 
-A small change (a margin, a track, a phrase) edits only those lines and is logged in `decisions.md` with the old and new value. A change of style on one surface reopens a short round, retires the old sheet to `legacy/` and leaves the new one `validated: no`. A change to foundations lists every affected sheet, sets them `validated: no` and validates one real piece per family. A correction the user repeats once becomes a rule in the sheet.
+A small change (a margin, a track, a phrase) edits only those lines and is logged in `decisions.md` with the old and new value; nothing moves to `legacy/`. A change of style on one surface reopens a short round, retires the old sheet to `legacy/` and leaves the new one `validated: no`. A change to foundations lists every affected sheet, sets them `validated: no` and validates one real piece per family. A correction the user repeats once becomes a rule in the sheet.
 
 ## Reporting
 
 Every update says what is closed, what is not yet validated, what is in progress and what waits on the user. Read states from the sheets and the log, not from memory. When the user asks what is left, answer with a short numbered list: first what blocks the next phase, each with a recommendation and a default, then the choices already waiting, then anything dated.
 
-Say what keeps running without you (a scheduled job, a task another agent is working) and what waits for the next message. An agent that only acts when written to never says it is "continuing" with something: it does the work in the turn or hands it to something that runs.
+Say what keeps running without you (a scheduled job, a task another agent is working) and what waits for the next message, including any piece set to publish before the user has checked it: when, which file and how to stop it. Silence does not approve what nobody has seen or heard. An agent that only acts when written to never says it is "continuing" with something: it does the work in the turn or hands it to something that runs.

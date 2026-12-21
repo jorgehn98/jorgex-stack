@@ -27,11 +27,11 @@ When pieces are built in code and repeat elements, the kit becomes a library or 
 - It holds tools and objects, not finished layouts or stories, which would bring back identical pieces. Fix a common canvas and scale; the same input always gives the same frame.
 - Test its checks with wrong deliveries on purpose (a check that passes an empty file protects nothing), and make sure the regression set contains an input that exercises the code that changed.
 
-**Auditing a kit that already exists**
+### Auditing a kit that already exists
 
 - Follow links, not names. A shared engine or a regression baseline can live in a folder named like a test and be reached through symlinks or paths inside scripts. Resolve them before any rename, move or cleanup.
 - Verify a regression claim on disk by hashing the files, not by counting log lines.
-- If a studio's build sheet has become the only style record, split it: decisions, fixed and varying values, references and who may appear go to the brand's sheets; APIs, recipes, commands and measurements stay with the studio, linked from the sheet. A user's choice inside a technical file is a decision; a measurement taken from a test is a reference until the user chooses it.
+- If a studio's build sheet has become the only style record, split it surface by surface as each brand sheet is written (until then it is the only record): decisions, fixed and varying values, references and who may appear go to the brand's sheets; APIs, recipes, commands and measurements stay with the studio, linked from the sheet. A user's choice inside a technical file is a decision; a measurement taken from a test is a reference until the user chooses it.
 
 ## When another session builds the engine
 
@@ -40,7 +40,7 @@ If the user has the engine built by a session of their own, the kit step becomes
 - Freeze the kit and ask its owner for a read-only inventory: code and dependencies by resolved path, which approved pieces it still regenerates and how that is measured.
 - If the user has a previous engine, read it and the prompt that commissioned it: they show what the user values and how the prompt was built.
 - Write the prompt last, from the files as they are after the cleanup, understood without the conversation: what is asked, what to read first, the approved catalogue, the user's binding decisions in their words, what is different for this brand, what is pending or not confirmed, what the builder may do before its plan is approved, and a one-page plan as first deliverable. Name open decisions (surfaces without a kit, link or copy assets) instead of choosing silently.
-- Say which brand files the engine may pin. Normative sheets may be pinned, ignoring tracking keys such as `validated` and `updated`; living documents (logs, README, working notes) are provenance only, never pass or fail. Otherwise the first ordinary edit of a record blocks production or breaks parity.
+- Say which brand files the engine may pin (record their hash and fail when they change). Normative sheets may be pinned, ignoring tracking keys such as `validated` and `updated`; living documents (logs, README, working notes) are provenance only, never pass or fail. Otherwise the first ordinary edit of a record blocks production or breaks parity.
 - Check every path, quote and count in the prompt with a script, then have the kit's owner read it for technical facts and a context-free agent read it cold for ambiguities, before delivering it.
 
 ## Accepting an engine another session built
