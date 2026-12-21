@@ -1,6 +1,6 @@
 ---
 name: project-architect
-description: "Decide the architecture and technology of any project before building it, or review the foundations of an existing one: landing page, website, store, SaaS or app with accounts, internal tool, API, mobile app or bot. Starts by asking what the project is about, asks only what the answers require and recommends with reasons and alternatives: platform, rendering, architecture, language and framework, whether a database is needed and which, identity, payments, hosting, CI/CD, security and cost, leaving a decision record in docs/decisions. It works out which phases the project needs and skips the rest (a static landing needs no database). Two modes: decide (new) or review (existing, full or one area). Use it whenever the user starts a project, asks what stack, database, framework or hosting to use, whether a backend is needed, or wants a technical second opinion, even without saying 'architecture'. Comes before Visual Director and landing-launch. Does not implement features, design visuals or give legal advice."
+description: "Decide the architecture and technology of any project before building it, or review the foundations of an existing one: landing page, website, store, SaaS or app with accounts, internal tool, API, mobile app or bot. Starts by asking what the project is about, asks only what the answers require and recommends with reasons and alternatives: platform, rendering, architecture, language and framework, whether a database is needed and which, identity, payments, hosting, CI/CD, security and cost, leaving a decision record in docs/decisions. It works out which phases the project needs and skips the rest (a static landing needs no database). Two modes: decide (new) or review (existing, full or one area). Use it whenever the user starts a project, asks what stack, database, framework or hosting to use, whether a backend is needed, or wants a technical second opinion, even without saying 'architecture'. Comes before Creative Director and landing-launch. Does not implement features, design visuals or give legal advice."
 compatibility: "For agents with access to project files. No specific tool is required: use what is already available and ask permission before installing anything, creating accounts or using authenticated sessions. Check current official documentation for anything volatile (versions, plans, limits, prices, support windows)."
 metadata:
   version: "1.0.0-draft"
@@ -19,7 +19,7 @@ This file says **what to do, in what order and when to stop**. The detail (decis
 ## Where it fits
 
 1. **project-architect** (this skill): technical foundations and decision record.
-2. **Visual Director**: visual design, inside the stack decided here.
+2. **Creative Director**: visual design, inside the stack decided here.
 3. **landing-launch**: public marketing pages operational (home, landing, pricing), meant to use the hosting, forms and data map from the record.
 Implementation of the application itself is outside these skills.
 
@@ -76,7 +76,7 @@ Providers and tools the user already uses or prefers (hosting, database, auth, p
 2. Do phase 1 and the triage. Store the brief at `docs/decisions/00-brief.md` (or the folder the project already uses for decisions). It is the context every other phase reads; do not repeat questions already answered.
 3. Walk the phases that apply, in order. In each: load its reference, ask what is material (budget, who maintains it, region, price tolerance, lock-in tolerance), investigate what is verifiable (code state, official documentation, plan limits), decide with a recommendation, write the decision, and meet the gate before moving on.
 4. Finish with phase 8: the decision record, the index with pending items, and the optional skeleton if the user wants it.
-5. Close with a summary: what was decided and why, what was skipped and why, which volatile facts were verified and when, what remains pending and who owns it, and the recommended next step (Visual Director, then landing-launch for the public pages).
+5. Close with a summary: what was decided and why, what was skipped and why, which volatile facts were verified and when, what remains pending and who owns it, and the recommended next step (Creative Director, then landing-launch for the public pages).
 Small, clear decisions are made directly; do not turn every choice into a process.
 
 ## Review mode

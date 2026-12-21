@@ -35,7 +35,7 @@ Focused thinking and session skills: spec, clarify, review and close:
 
 Landing pages, organic growth, visual direction and audiovisual brand:
 
-`visual-director`, `audiovisual-brand`, `landing-launch`, `organic-growth`.
+`creative-director`, `audiovisual-brand`, `landing-launch`, `organic-growth`.
 
 ### Agent tooling
 
@@ -47,9 +47,9 @@ Build and improve skills and MCP servers:
 
 The four work roles (`implementer`, `analyst`, `reviewer`, `simplifier`) are portable skills, not agent files. The runtime's primary agent loads `orchestrator` and, when delegating, uses its general subagent and tells it which role skill to load. The level-to-model ladder lives in the user's global instructions for each runtime; see [delegation](docs/references/delegation.md).
 
-The canonical workflow is [orchestrator](stack/skills/engineering/orchestrator/SKILL.md). `software-factory`, `visual-director`, `retro`, `what` and `close` keep explicit manual invocation limits: `software-factory` only starts on request and stops at a draft PR, and `close` runs only when the user invokes it or asks to close the session.
+The canonical workflow is [orchestrator](stack/skills/engineering/orchestrator/SKILL.md). `software-factory`, `retro`, `what` and `close` keep explicit manual invocation limits: `software-factory` only starts on request and stops at a draft PR, and `close` runs only when the user invokes it or asks to close the session.
 
-The [active Visual Director](stack/skills/marketing/visual-director/README.md) is portable. The [historical Visual Director dossier](docs/research/visual-director/README.md) is research history, not a runtime dependency. The same applies to the [Landing Launch dossier](docs/research/landing-launch/README.md), built with material from Marketing Skills (MIT), whose notice ships in [stack/skills/marketing/landing-launch/NOTICE.md](stack/skills/marketing/landing-launch/NOTICE.md), and the [Project Architect dossier](docs/research/project-architect/README.md), whose decision record template derives from MADR (`MIT OR CC0-1.0`), noted in [stack/skills/engineering/project-architect/NOTICE.md](stack/skills/engineering/project-architect/NOTICE.md). Other reference files in Landing Launch and Organic Growth adapt Marketing Skills (MIT), enumerated in their notices ([Organic Growth notice](stack/skills/marketing/organic-growth/NOTICE.md)).
+The [active Creative Director](stack/skills/marketing/creative-director/SKILL.md) is portable. The [historical Visual Director dossier](docs/research/visual-director/README.md) is research history, not a runtime dependency. The same applies to the [Landing Launch dossier](docs/research/landing-launch/README.md), built with material from Marketing Skills (MIT), whose notice ships in [stack/skills/marketing/landing-launch/NOTICE.md](stack/skills/marketing/landing-launch/NOTICE.md), and the [Project Architect dossier](docs/research/project-architect/README.md), whose decision record template derives from MADR (`MIT OR CC0-1.0`), noted in [stack/skills/engineering/project-architect/NOTICE.md](stack/skills/engineering/project-architect/NOTICE.md). Other reference files in Landing Launch and Organic Growth adapt Marketing Skills (MIT), enumerated in their notices ([Organic Growth notice](stack/skills/marketing/organic-growth/NOTICE.md)).
 
 ## Configuration and integrations
 

@@ -1,10 +1,8 @@
 # Composition families
 
-Twenty ways of composing a page or campaign, for proposing an open direction. A model asked to invent a look picks the category default every time, so use this list to force real distance between options: two directions from the same family are usually cosmetic variants.
+Twenty ways of composing a page or campaign, for proposing an open direction. A model asked to invent a look picks the category default, so take options from different families: two directions from the same family are usually cosmetic variants.
 
-This is a prompt for ideation, not a menu. Hold each family against the [subject inventory](good-design.md) and ask which one can carry something only this client has. Rule out any whose needs the project cannot meet. Justify the choice from the brief, combine or leave the list when the subject asks for it, and let the brand system win. The family is a way of composing; it still needs an idea from the subject.
-
-A family may break a default in [web craft](web-craft.md) on purpose; say so, and the first screen must still say what this is. On a redesign that keeps the content, families that depend on new words are available only if the existing copy can carry them.
+Hold each family against the [subject inventory](good-design.md) and rule out any whose needs the project cannot meet; the brand system wins, and the family still needs an idea from the subject. A family may break a default in [web craft](web-craft.md) on purpose; say so, and the first screen must still say what this is. On a redesign that keeps the content, families that depend on new words are available only if the existing copy can carry them.
 
 | Family | How it composes | Needs | Breaks when |
 | --- | --- | --- | --- |

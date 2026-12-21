@@ -1,6 +1,6 @@
 ---
 name: audiovisual-brand
-description: "Define a brand's audiovisual style surface by surface: images, carousels, stories, reels and shorts, YouTube video, covers, editing, motion graphics, captions, music and voice. Use when the user wants to set up, redo or tidy their audiovisual brand or video and image style, settle or change how a type of piece looks or sounds, or stop pieces coming out all the same; also when a production skill meets a surface whose style is not closed. It does not produce pieces (production skills) or direct a one-off piece (visual-director)."
+description: "Define a brand's audiovisual style surface by surface: images, carousels, stories, reels and shorts, YouTube video, covers, editing, motion graphics, captions, music and voice. Use when the user wants to set up, redo or tidy their audiovisual brand or video and image style, settle or change how a type of piece looks or sounds, or stop pieces coming out all the same; also when a production skill meets a surface whose style is not closed. It does not produce pieces (production skills) or direct a one-off piece (creative-director)."
 compatibility: "For agents with access to the brand's files. Image, video or voice generation, a video studio and grilling are optional: use what is available and ask before installing anything, spending credits, uploading or publishing."
 metadata:
   version: "1.2.0-draft"
@@ -15,7 +15,7 @@ Work from real samples and write the rule after the user chooses: a guide nobody
 ## Boundaries
 
 - **This skill defines and tests; it does not produce.** Samples are for choosing, not for publishing; say which one you are making whenever it could be read either way. Production skills make the pieces from the sheets this skill writes: see [handoff](references/handoff.md).
-- **Visual Director** is invoked only by the user. When a round needs genuinely distinct creative directions, suggest that the user invoke it; do not load it yourself.
+- **Creative Director** (`creative-director`) handles one-off creative directions. When a round needs genuinely distinct directions, use it; this skill still owns the surface rules.
 - **The general identity** (logo, palette, typefaces, verbal tone) has its own owner, such as `DESIGN.md` or a brand kit. Link to it; if the audiovisual work changes it, update that owner, not a copy.
 - **Brand taste stays with the brand.** What one brand prefers or measured goes into its sheets or its production skill. Do not edit this skill while you work: write what the work taught about the process in `audiovisual/lessons.md` and propose it at the close (phase 8). A skill edited mid-run turns one brand's details into every brand's rules.
 - **Permissions**: spending credits, installing tools, uploading, publishing, and cloning a voice or a likeness each need explicit permission. A connected account is not permission.
