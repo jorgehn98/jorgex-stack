@@ -57,7 +57,7 @@ A tell is a device produced by default, without a reason. It is a prompt to just
 
 From a 2026 study of about 247 One Page Love and Awwwards sites scored by model reviewers from screenshots (and a later study of about 100 Awwwards Sites of the Day), with about half a point of test noise. They measure gallery fashion as much as quality, associations are not causes, and the skill built on them never beat a no-skill baseline on average score. Calibrate suspicion; do not treat as rules.
 
-- Sites scoring 7.5+ vs under 6.5: icon-topped feature cards 1% vs 28%; tiny tracked-caps labels 16% vs 57%; gradient fills 22% vs 52%; shadows on resting elements 24% vs 48%; emoji 10% vs 26%.
+- Sites scoring 7.5+ vs under 6.5: icon-topped feature cards 1% vs 28%; tiny tracked-caps labels 16% vs 57%; pill badges 14% vs 34%; gradient fills 22% vs 52%; gradient text 2% vs 13%; shadows on resting elements 24% vs 48%; emoji 10% vs 26%.
 - No real difference: backdrop blur, italic-serif accent word, thin rules. Mono labels and index numbering were more common on top sites; the data points at tiny tracked text, not the typeface.
 - Model jurors rewarded: an idea that belongs to this client; one live thing; full content at readable size; a first screen with one dominant element and a real action; detailed drawings of the subject. They punished: a page so quiet it read as empty, small headlines, text sliding over pictures, recolouring mid-section, rows cut at the right edge, navigation taking over the first screen.
 

@@ -8,14 +8,14 @@ Read when the piece is authored by code or a timeline that must render the same 
 - Reconstruct each frame from its requested time, including seeded randomness and simulation state, so seeking or parallel rendering does not depend on previous playback. A value whose target changes several times stays a function of time when each change adds its own closed-form response (one spring step per change, summed) instead of state integrated per frame.
 - Artistic exposure or jitter cadence can differ from export fps; test the intended movement, not only the metadata.
 - Reused cached frames: confirm source, code, assets, fonts and timing still match, and invalidate affected frames otherwise. Filename or size is not that check.
-- One owner per property, one primary orchestration model. **Remotion** (React frame by frame) fits an existing React stack and typed variants; **HyperFrames** (seekable HTML/CSS/JS) fits webpage-native sources. Neither is the default. Setup is a separately approved action: read the official README first; HyperFrames needs Node >= 22 and FFmpeg, and its `init` may refresh global skills. For an offline 3D cinematic the 3D environment may be the primary render.
+- One owner per property, one primary orchestration model. **Remotion** (React frame by frame) fits an existing React stack and typed variants; **HyperFrames** (seekable HTML/CSS/JS) fits webpage-native sources. Neither is the default. Setup is a separately approved action: read the official README first; HyperFrames needs Node >= 22 and FFmpeg, and its `init` may refresh global skills. Do not rely on its skip flag to protect them (reported ignored); probe the installed executable with `--help` instead. For an offline 3D cinematic the 3D environment may be the primary render.
 - Many personalized outputs: separate design system, scene components, input schema, assets, timing rules and text constraints; design for worst-case text and media lengths.
 
 ## Layout and frame scale
 
 - **Layout before animation.** Build each scene's end state in static HTML/CSS first (fixed frame, text wrapped by `max-width`, no forced `<br>`), check it, then animate. Leave clearance for the peak size of anything that pulses or overshoots, away from `overflow: hidden` edges.
 - **A frame is not a page.** At 1920x1080: headlines about 64-120 px, body 28-42 px, labels not under about 18 px, borders 2-4 px, decorative layers at 12-25% opacity (not web-level 3-8%); less vanishes under compression and on a phone.
-- At least two focal points, content anchored to edges or zones rather than floating centered, a background with structure rather than an empty solid. A connector, rail or underline must name its start, end and job, or be cut.
+- One dominant focus at a time; when the eye needs a path, anchor a quieter secondary element in another zone. Content anchored to edges or zones rather than floating centered, a background with structure rather than an empty solid. A connector, rail or underline must name its start, end and job, or be cut.
 
 ## Seekable-runtime hazards
 
@@ -40,4 +40,4 @@ When the direction calls for visible hand-made line (wobbling strokes, hatched s
 
 ## Export check
 
-Render the frames at beats, transitions and text holds first; fix composition, legibility and timing there (a pre-check, not a substitute for playback). Before reporting success check render and encoder exit status, the complete expected frame sequence and a decodable output; a log saying "wrote" or an existing file is insufficient, and a failed export stays failed even if a preview looked good. Then inspect playback per [quality bar](quality-bar.md).
+Render the frames at beats, transitions and text holds first; fix composition, legibility and timing there (a pre-check, not a substitute for playback). Before reporting success check render and encoder exit status, the complete expected frame sequence or stream and a decodable output; a log saying "wrote" or an existing file is insufficient, and a failed export stays failed even if a preview looked good. Then inspect playback per [quality bar](quality-bar.md).

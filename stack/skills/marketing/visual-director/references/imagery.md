@@ -13,7 +13,7 @@ Do not plan around pictures you do not have. Order of preference for the source 
 3. **Found in open collections**, whenever an honest one exists.
 4. **Drawn from the subject**, for what no honest picture exists of.
 5. **Honestly generic stock**, only where generic is true (the open sea for a house on the sea), never standing in for a specific product, dish, room, person or screen.
-6. **Type and colour alone**, on purpose. Legitimate: pages with no images scored as well as those with them.
+6. **Type and colour alone**, on purpose. Legitimate: pages with no images scored as well as those with them, in a sample of only seven sites.
 
 A found picture shows the world around the client (city, materials, history, the kind of thing it makes), never presented as the client's own product, room, dish, person or team. A caption says what the picture is; do not add sentences about what it is not.
 
@@ -32,7 +32,7 @@ Openverse, Wikimedia Commons, the Art Institute of Chicago, the Met, NASA and th
 
 Draw the subject's own things (the stool's three legs, the enamel sign, the street plan, the invoice the tool produces). If you cannot name what a drawing depicts in the subject's world, it is decoration.
 
-- **Three levels of detail:** big shapes that read at a glance, middle shapes that describe, small details that reward a second look.
+- **Three levels of detail:** big shapes that read at a glance, middle shapes that describe, small details that reward a second look; a drawing that would pass as a placeholder icon at full size is not finished.
 - **One graphic language**, in the palette's real colours. Light comes from flat tone steps (a lit face and a shaded face), not gradients.
 - Draw large and let the motif return at different scales; scattered small doodles read as filler.
 - If drawings could be mistaken for real products, say nearby that they are drawings until photographs exist.
@@ -66,7 +66,7 @@ A 3D gallery was the one layout associated with lower scores and worse usability
 
 Choose one per piece: untouched; all greyscale; multiply on a light field (removes a white studio ground); or slightly darkened on a dark page. Colour washes, duotone, blur, fake grain, vignettes and polaroid shadows are effects, not treatments, unless the concept asks for them.
 
-When photographs carry the colour, keep the interface neutral and take its ink from the image's darkest tone.
+When photographs carry the colour, keep the interface neutral and take its ink from the image's darkest tone; a flat field sampled from the picture (its sky or shadow) anchors a section to it.
 
 ## Text over pictures
 

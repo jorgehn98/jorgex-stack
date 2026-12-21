@@ -22,7 +22,7 @@ Classify the request (`NEW` / `REDESIGN` / `CONTINUATION` / `EDIT`), identify th
 | Reference | Read when |
 | --- | --- |
 | [visual direction](references/visual-direction.md) | Creating, continuing or substantially changing the direction. |
-| [good design](references/good-design.md) | Testing a direction for genericity, or a result reads as templated. |
+| [good design](references/good-design.md) | Creating a direction, testing it for genericity, or a result reads as templated. |
 | [composition families](references/composition-families.md) | Proposing open directions that need real distance between them. |
 | [design system](references/design-system.md) | Defining palette, type, layout, material and motion tokens, or extracting a kit from a live site. |
 | [design record](references/design-record.md) | A durable visual record or style memory is needed, or one such as DESIGN.md must be reused. |
@@ -61,7 +61,7 @@ One system: palette by role, type hierarchy, layout rhythm, material, imagery tr
 
 ## 4. Method
 
-Use the existing stack and pick each tool for a concrete job, the minimum sufficient. Verify the official documentation for the version, interface, compatibility and licence you actually use, and declare what stays unchecked. Do not run an installer or `npx <package> --help` as a presence probe: it downloads and executes the package. Check rights before using, composing, downloading or generating any asset. If a tool is missing, offer a concrete fallback; installing, connecting or authenticating is not permission to spend, upload or publish.
+Use the existing stack and pick each tool for a concrete job, the minimum sufficient. Verify the official documentation for the version, interface, compatibility and licence you actually use, and declare what stays unchecked. Inspect the real assets, installed binaries, connectors and whether a render or server is reachable before promising fidelity, interaction or export; if a needed service has no connector, ask which platform the user has. Do not run an installer or `npx <package> --help` as a presence probe: it may download and execute the package. Check rights before using, composing, downloading or generating any asset. Installing, connecting, spending, uploading, cloning and publishing need explicit authorization within the agreed scope, and authenticating or having a connector is not that authorization; never silently install or replace the stack. If a tool is missing, offer a concrete fallback.
 
 ## 5. Prototype
 
@@ -69,11 +69,11 @@ Outline the experience before producing. Prototype the riskiest, most characteri
 
 ## 6. Produce and review
 
-Produce within the approved scope, then inspect the real output in every modality you can: frames and full playback with audio, pages at representative sizes (see [quality bar](references/quality-bar.md)). Judge the creative axis against the brief and the technical axis separately. Fix the cause, then re-check only what changed. If you could not preview or hear it, record the check as pending, never as passed, and claim only the modality you actually inspected.
+Produce within the approved scope, then inspect the real output in every modality you can: frames and full playback with audio, pages at representative sizes (see [quality bar](references/quality-bar.md)). Judge the creative axis against the brief and the technical axis separately. Fix the cause, then re-check what changed and what depends on it, bounding cost, time and retries by the project's rules or the user's choice. If you could not preview or hear it, record the check as pending, never as passed, and claim only the modality you actually inspected.
 
 ## 7. Deliver and remember
 
-Report what was built, how it was previewed, what was verified, what remains unverified and the known compromises. Treat feedback as a delta: adjust the affected scope and reopen only the decision it contradicts. When the user accepts a piece and wants it to serve future work, record it as an approved example with its scope in the project's existing style record ([design record](references/design-record.md)); an example becomes a rule only with explicit authorization, and a brand's audiovisual surface system owns its own rules.
+Report what was built, how it was previewed, what was verified, what remains unverified and the known compromises. Treat feedback as a delta: adjust the affected scope and reopen only the decision it contradicts. When the user accepts a piece and wants it to serve future work, record it as an approved example following [design record](references/design-record.md).
 
 ## Boundaries
 

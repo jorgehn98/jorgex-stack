@@ -30,4 +30,4 @@ One owner per audio property (voice, music, effects level). Process only where i
 
 ## Consent
 
-Voice cloning and likeness use need explicit permission. A model name, credits or credentials are not a license. Missing permission, budget or tool: state the fallback and its limitation. Rules for spending, uploading and rights: [generative media](generative-media.md).
+Voice cloning and likeness use need explicit permission. A model name, credits or credentials are not a license. Missing permission, budget or tool: state the fallback and its limitation. Spending, uploads and rights follow the authorization rule in the skill's Method section ([SKILL.md](../SKILL.md)).

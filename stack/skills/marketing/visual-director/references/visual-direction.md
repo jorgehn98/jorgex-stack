@@ -33,6 +33,10 @@ For web, the first viewport foregrounds the most characteristic thing in the sub
 
 Memory test: if someone left after one screen or two seconds, what would they describe an hour later? If the honest answer is a mood, the concept has not committed.
 
+## Open composition inside a locked brand
+
+A brand fixes the visual system, not necessarily the composition: when the composition is open, offer distinct options inside the brand. Before implementation, run the competitor and genericity tests in [good design](good-design.md) and revise any direction that still reads as a template.
+
 ## Avoid generated defaults
 
 The tells registry and the evidence behind it live in [good design](good-design.md). Name the few defaults this direction deliberately excludes, so production does not drift back to them.

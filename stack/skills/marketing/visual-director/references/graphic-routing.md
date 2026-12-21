@@ -28,4 +28,4 @@ A **fixed** export shows the necessary information without interaction. If the s
 
 ## Delivery
 
-Export the accepted master with exact copy, correct dimensions, alpha and color for each destination. If the destination needs prepress, confirm the specific profile, bleed and separation first. Tokens live in [design system](design-system.md) and [design record](design-record.md); motion for a piece that moves is designed separately.
+Export the accepted master with exact copy, correct dimensions, alpha and color for each destination. If the destination needs prepress, confirm the specific profile, bleed and separation first. Reuse the project-owned tokens (roles in [design system](design-system.md), ownership in [design record](design-record.md)); motion for a piece that moves is designed separately.

@@ -27,7 +27,7 @@ Define a project vocabulary instead of animating ad hoc: entry, exit, emphasis, 
 ## UI ranges and hard limits
 
 - Starting ranges: 100-200 ms micro feedback and hover, 150-300 ms menus and panels, 250-450 ms dialogs and screen changes, 500-900 ms page and hero reveals. Leaving takes about 70% of arriving. Keyboard-driven or all-day repeated actions do not animate.
-- Typographic motion: choose granularity from reading; character-level destroys legibility and is costly.
+- Typographic motion: choose granularity from reading; character-level motion can destroy legibility and is costly; reserve it for short, readable text.
 - WCAG: no more than three flashes per second (2.3.1); automatic motion over 5 s needs pause, stop or hide (2.2.2). Ambient loops stop when their view unmounts.
 - View Transitions API does not apply `prefers-reduced-motion` by itself: handle the media query explicitly.
 

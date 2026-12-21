@@ -25,7 +25,7 @@ Have something viewable early and deepen it.
 ## Method
 
 - Author it as code that writes SVG (or the project's component framework) from a parts list; compute geometry once and rebuild only changing shapes per frame.
-- Group the parts (base, structure, mechanism, controls, the one subject); detail must belong to the mechanism, never be noise. Draw back to front; filled solids, not wireframes.
+- Group the parts (base, structure, mechanism, controls, the one subject); detail must belong to the mechanism, never be noise. Draw back to front, splitting any part that wraps another into rear and front shapes; filled solids, not wireframes. Use the existing stack: do not require or install a figure kit.
 - Tone carries hierarchy: base quiet, structure mid, subject strongest, exactly one lit accent for the part to watch. Use color only when color is the subject.
 - Frame it: figure number, short title, interaction hint and live readout, with words kept out of the drawing.
 - Motion is calm and time-based, responds to pointer and keyboard, pauses offscreen and stills under reduced motion.

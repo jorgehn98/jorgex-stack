@@ -50,6 +50,7 @@ Rewrite line breaks, re-crop pictures to portrait with `object-position` per bre
 
 Scale, tracking and measure are in [design system](design-system.md). On the web, also:
 
+- Real quotation marks, ellipses and en dashes for ranges.
 - `tabular-nums` for prices, tables and dates; `hyphens: none` in titles; `text-wrap: pretty` in paragraphs; non-breaking space between number and unit and before a short last word in a headline.
 - About twice as much space above a heading as below it.
 - Optical alignment: round or diagonal initials (O, C, A, T, W) look indented, so pull large headlines about 0.04-0.06 em left.

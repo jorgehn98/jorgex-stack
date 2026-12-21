@@ -20,6 +20,6 @@ A demo may use simulated data, but never present a fake success state as the pro
 - Keep loading, empty, no-results, error and success distinct, with a real recovery action. An error says what happened, why and what to do next. Under about 300 ms needs no indicator; a wait toward a minute needs a way to stop or retry.
 - Test the edges: a very long title, a very large list, zero and one item, slow loading, missing images.
 - Visible keyboard focus in a logical order, focus returned after closing popovers, `Escape` to cancel. Reduced motion is verified per animation in the real integration.
-- Layout stays stable under reflow down to the declared narrow width. Decorative canvas or 3D has a fallback, loads lazily, and never blocks core content or navigation.
+- Announce meaningful status changes without moving focus, and preserve the project's back/forward routing contract. Layout stays stable under reflow down to the declared narrow width. Decorative canvas or 3D has a fallback, loads lazily, and never blocks core content or navigation.
 
-Before adding heavy graphics, profile first paint and interaction, cap pixel ratio, compress textures and models, and suspend offscreen render loops. Use real or specific content, never lorem; images follow [imagery](imagery.md).
+Start with composition, typography, CSS and SVG; add a library, Canvas or 3D only for a requirement simpler layers cannot meet. Before adding heavy graphics, profile first paint and interaction, cap pixel ratio, reduce shadows and postprocessing on low-power devices, compress textures and models, and suspend offscreen render loops. Use real or specific content, never lorem; images follow [imagery](imagery.md).

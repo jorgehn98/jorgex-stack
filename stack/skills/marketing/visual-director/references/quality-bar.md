@@ -11,7 +11,7 @@ Choose the sample that can expose the concept's main risks; reuse valid existing
 - **Fixed graphic**: the piece at its real viewing size and in its destination context.
 - **3D**: the defining view/interaction, target-device conditions, and the fallback when nonessential graphics fail.
 
-Collect findings in one pass, prioritize what compromises the brief, correct as one batch, then re-check only changed areas and their dependencies. No fixed review count: new material defects need another check; cosmetic polishing is not a completion criterion. Record what was inspected, the finding and the remaining limit in the existing delivery/checkpoint, not in a new panel, backlog or ledger.
+Collect findings in one pass, prioritize what compromises the brief, correct as one batch, then re-check only changed areas and their dependencies. No fixed review count; bound cost, time and retries by the project's rules or the user's choice: new material defects need another check; cosmetic polishing is not a completion criterion. Record what was inspected, the finding and the remaining limit in the existing delivery/checkpoint, not in a new panel, backlog or ledger.
 
 ## Two axes
 
@@ -26,7 +26,7 @@ Your reading of your own work is the least reliable. When the piece is substanti
 Judge the picture, not the code. If a problem is visible in the render, it is real. Make each look separately, skip those the medium does not need, and check the [generic tells](good-design.md) as part of it.
 
 1. **One second, then five.** Glance away: what did you see? One answer, not "a website". Then as a stranger: what is this, who is it for, what next?
-2. **Squint.** Two or three large masses with clear size differences. Many similar small masses mean nothing leads. One dominant focus, with a secondary path when the composition needs one.
+2. **Squint.** Two or three large masses with clear size differences. Many similar small masses mean nothing leads. One dominant focus, with a secondary path when the composition needs one; the dominant entry has at least two of scale, weight, space, tracking and alignment pushing the same way.
 3. **Cover the logo.** Could this belong to a competitor or another industry? Does the idea reach the end or turn into stock blocks?
 4. **Edges.** Count distinct left edges of text. Two or three reused on purpose is composed; six means things were placed one at a time.
 5. **Space.** Related things close, unrelated far. Is each gap a rest or a [hole](good-design.md)? Do margins match?
@@ -41,7 +41,7 @@ Judge the picture, not the code. If a problem is visible in the render, it is re
 
 **Name findings as a designer would:** "the supporting paragraph starts 40 px left of the headline's edge", "this is the third split in a row". "Could be more polished" is not a finding. Write each round in the same shape: what you saw in one second, the idea in one sentence, layout words by section, top three problems with where each shows and its fix.
 
-**Fix in this order; later items cannot rescue earlier ones:** idea, hierarchy, composition, typography, imagery, colour, detail, motion. When removing something leaves a gap, close it, enlarge what remains or let a picture or field of colour take it; do not refill it with an ornament. When an effect looks unnecessary, compare with and without it; remove it only if clarity or coherence improves.
+**Fix in this order; later items cannot rescue earlier ones:** idea, hierarchy, composition, typography, imagery, colour, detail, motion. When removing something leaves a gap, close it, enlarge what remains or let a picture or field of colour take it; do not refill it with an ornament. Name each library's job in one sentence; if two share a job, justify or simplify. When an effect looks unnecessary, compare with and without it; remove it only if clarity or coherence improves.
 
 ## Web checks
 

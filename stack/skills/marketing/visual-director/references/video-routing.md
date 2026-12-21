@@ -28,3 +28,7 @@ For each used clip, apply one contract to its video, associated source audio and
 ## Mixing methods
 
 FFmpeg and similar tools are infrastructure (transcode, mux, concatenate, overlay, audio mix/normalize, frame sequences, final encode), not the art-directed motion layer when a richer runtime is more maintainable. Combine methods by scene; keep one clock owner and one property owner across the piece.
+
+## Delivery
+
+Confirm the requested format, inspect the existing project directory before creating one, and handle Unicode paths. For edited or programmatic work deliver an editable project source plus the requested export; elsewhere include the source only when it is needed.

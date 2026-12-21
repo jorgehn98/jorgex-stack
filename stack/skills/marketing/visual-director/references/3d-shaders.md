@@ -21,7 +21,7 @@ Build fidelity only where the idea needs it: **previz / blocking / camera** in a
 
 ## Assets and performance
 
-Deliver glTF/GLB: reduced polygons, packed/resized and compressed textures, compressed geometry where supported, intentional animation clips, static separated from animated. Measure GPU memory, load time and frame rate on representative target hardware.
+For web delivery prefer glTF/GLB: reduced polygons, packed/resized and compressed textures, compressed geometry where supported, intentional animation clips, static separated from animated. Measure GPU memory, load time and frame rate on representative target hardware.
 
 ## Design decisions and fallback
 

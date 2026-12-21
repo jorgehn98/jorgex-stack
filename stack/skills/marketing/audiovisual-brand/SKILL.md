@@ -15,7 +15,7 @@ Work from real samples and write the rule after the user chooses: a guide nobody
 ## Boundaries
 
 - **This skill defines and tests; it does not produce.** Samples are for choosing, not for publishing; say which one you are making whenever it could be read either way. Production skills make the pieces from the sheets this skill writes: see [handoff](references/handoff.md).
-- **Visual Director** is invoked only by the user. When a round needs genuinely distinct creative directions, suggest that the user invoke it; do not load it yourself.
+- **Visual Director** (`visual-director`) handles one-off creative directions. When a round needs genuinely distinct directions, use it; this skill still owns the surface rules.
 - **The general identity** (logo, palette, typefaces, verbal tone) has its own owner, such as `DESIGN.md` or a brand kit. Link to it; if the audiovisual work changes it, update that owner, not a copy.
 - **Brand taste stays with the brand.** What one brand prefers or measured goes into its sheets or its production skill. Do not edit this skill while you work: write what the work taught about the process in `audiovisual/lessons.md` and propose it at the close (phase 8). A skill edited mid-run turns one brand's details into every brand's rules.
 - **Permissions**: spending credits, installing tools, uploading, publishing, and cloning a voice or a likeness each need explicit permission. A connected account is not permission.

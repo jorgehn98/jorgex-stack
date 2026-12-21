@@ -47,4 +47,4 @@ Define how the system adapts across breakpoints, aspect ratios and formats. Stat
 
 ## Brand precedence
 
-A supplied brand system wins over these defaults unless the user explicitly asks for a reinterpretation. For an audiovisual piece, a closed sheet for its surface (from `audiovisual-brand`) is that brand system: keep to it rather than redefining the surface from one piece. A working direction is provisional and does not overwrite an existing kit. Exact values have one owner (code, tokens or master file); this reference explains intent and does not duplicate values. See [design record](design-record.md).
+A supplied brand system wins over these defaults unless the user explicitly asks for a reinterpretation. For an audiovisual piece, a closed sheet for its surface (from `audiovisual-brand`) is that brand system: keep to it rather than redefining the surface from one piece. Exact values have one owner (code, tokens or master file); this reference explains intent and does not duplicate values. See [design record](design-record.md).
