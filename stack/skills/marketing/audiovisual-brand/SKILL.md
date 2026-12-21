@@ -151,8 +151,9 @@ Before calling the system ready, run one real piece per family through productio
 - **Ask for the gaps first.** Have it return what the sheet lacked, contradicted or did not cover before building; the reviewer records those in the sheet, the executor does not edit it.
 - **Steps that need a paid account or a person** (voice generation, photography, footage) are fed in as finished files, like an input from a third party. State explicitly which steps stay outside the test; giving the clean executor an account is not required.
 - **Only the sheets the piece actually used** move to `validated: yes`, and only with the user's approval of the piece.
+- **The user can waive the validating piece.** When the user decides to close the system now, run each format as a test execution with test ids and output in `pruebas/` (plus parity against the previous producer when one exists), mark nothing as validated by a real piece, and write in the validation log that the sheets closed by the user's decision with no real piece behind them. The next scheduled piece leaves through the normal flow. You do not produce tomorrow's content just to prove the system, and another agent's approval does not replace the user's.
 
-**Done when** the piece is approved, the audit showed the executor worked only from the sheets and the kit, the sheets and templates it used reflect it and say `validated: yes`. Sibling sheets the piece did not use stay `no` until a piece uses them.
+**Done when** the piece is approved, the audit showed the executor worked only from the sheets and the kit, the sheets and templates it used reflect it and say `validated: yes` — or the user closed the system with the test executions above and the log says so. Sibling sheets the piece did not use stay `no` until a piece uses them.
 
 ### 8. Closing the system
 
@@ -182,7 +183,7 @@ A round reaches the user only when you would defend every option in it.
 - **One version at a time before the user.** While a version waits for their verdict, do not send a newer one of the same piece. Once they approve it, stop: a stricter target of your own is no reason for another round.
 - **One reviewer per piece, with the decisions in front.** Whoever reviews gets the approved brief and what was already decided; a new reviewer each round reopens what the last one settled. A review separates what blocks from what is optional, and new ideas wait for the next piece. Do not schedule rounds in advance.
 
-When several agents work together, agree at the start who makes, who reviews, who spends and who speaks to the user. One of them presents each round and asks; the others report to that one, so the user never gets the same question twice.
+When several agents work together, agree at the start who makes, who reviews, who spends and who speaks to the user. One of them presents each round and asks; the others report to that one, so the user never gets the same question twice. In a shared room the plan changes arrive as comments on the task card in play and the card body goes stale: re-read the card before each step and follow the latest comment. An order to move "everything" to the new producer is checked against the producer's own format catalog (and its validator), not against the list a teammate enumerates.
 
 ## Closing a decision
 

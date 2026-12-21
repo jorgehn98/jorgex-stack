@@ -9,7 +9,7 @@ Run only on explicit request. A retrospective is not a phase after every task.
 
 ## Scope
 
-- Use the named session or the current conversation. When the user names it, also valid: several related sessions, a Kanban task, a skill with its uses over a period, a procedure or automation, a set of instructions, or a project or profile within the authorized scope.
+- Use the named session or the current conversation. If the user names a wider scope, it is also valid: several related sessions, a Kanban task, a skill with its uses over a period, a procedure or automation, a set of instructions, or a project or profile. Read only the histories and files the user points to.
 - Do not browse unrelated private histories or invent measurements.
 
 ## Friction to look for
@@ -39,7 +39,7 @@ For each instruction or skill in scope, ask: what does the agent need to know th
 
 ## After applying
 
-Only when the user authorized the changes: check that the original problem is solved, that no other procedure broke, that no important restriction was lost, and compare size before and after with the evidence of the improvement.
+Only when the user authorized the changes: check that the original problem is solved, that no other procedure broke, that no important restriction was lost, and compare the size of the instructions before and after, with the evidence of the improvement.
 
 ## Output
 
