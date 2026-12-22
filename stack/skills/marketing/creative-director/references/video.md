@@ -33,7 +33,7 @@ Hazards of seekable runtimes:
 ## Recorded footage
 
 - Clarify which edit was asked for (subtitles, silence cut, reordering, rate change) and do not add others. Preserve the master.
-- ASR timestamps are estimates, and forced alignment does not verify the transcript. `silencedetect` measures level, not speech. Never infer silence or a safe cut from transcript gaps alone. A local ASR may download weights: say so first.
+- ASR timestamps are estimates, and forced alignment does not verify the transcript. `silencedetect` measures level, not speech. Never infer silence or a safe cut from transcript gaps alone. For audio that is not in English use a multilingual model, not an `.en` one or an automatic translator. A local ASR may download weights: say so first.
 - A repetition may be emphasis: mark it and let the editor decide; do not delete it automatically.
 - One contract per clip (trim, speed, offset) governs its video, its audio and its cues. Account for variable frame rate. Derive the usable range from decoded footage, not the nominal duration.
 - Audio runs to the full media duration, not the last word; leave guard bands and listen at the joins. If footage ends early, choose a replacement or an intended hold, never a silent freeze.
@@ -44,7 +44,7 @@ Hazards of seekable runtimes:
 
 - Each element is justified by the brief; silence is valid. **Cloning a voice or using a likeness needs explicit permission.**
 - Build music-led pieces from the approved track: measure its beats and onsets instead of assuming the tempo, and place a sound by its peak, not by where its file starts. Not every cut lands on a beat.
-- If approved narration or music changes, even at the same length, every caption, cue and animation synced to it is invalid until re-checked. Fit visuals to the master; do not change the song to suit the footage, and get approval before adding effects or ducking to a preserved track.
+- If approved narration or music changes, even at the same length, every caption, cue and animation synced to it is invalid until re-checked. Fit visuals to the master; do not change the song to suit the footage. Editing the approved track, regenerating vocals, or adding effects or ducking to it needs approval first.
 - Speech stays intelligible over music. There is no universal loudness target: check the platform's.
 - Captions transcribe speech; on-screen titles are design, and neither replaces the other.
 - Supplying lyrics or audio to a generator does not prove lip-sync, and neither does waveform similarity. Inspect picture and sound together, and report what share of the piece was checked.

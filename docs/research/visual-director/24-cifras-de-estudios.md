@@ -1,6 +1,6 @@
 # 24 — Cifras de los estudios de galerías y pantallas
 
-> Registro del 2026-12-22. Estas cifras vivían en las referencias de la skill (`good-design.md`, `web-craft.md`, `imagery.md`, `product-ui.md` y `motion-graphics.md`, versión `2.2.0-draft`) y salieron de ella en la `3.0.0-draft`. Se trasladan tal como estaban escritas allí; los datos originales no están en este repositorio y no se han vuelto a comprobar.
+> Registro del 2026-12-22. Estas cifras vivían en las referencias de la skill (`good-design.md`, `web-craft.md`, `imagery.md`, `product-ui.md` y `motion-graphics.md`, versión `2.2.0-draft`) y salieron de ella en la reorganización de diciembre de 2026. Se trasladan tal como estaban escritas allí; los datos originales no están en este repositorio y no se han vuelto a comprobar.
 
 ## 1. Por qué salieron de la skill
 

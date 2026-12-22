@@ -2,8 +2,6 @@
 name: audiovisual-brand
 description: "Define a brand's audiovisual style, surface by surface: images, carousels, stories, reels, YouTube, covers, motion, captions, music and voice. Use to set up, redo or tidy that style, change how a type of piece looks or sounds, stop pieces coming out identical, or close a surface production needs. It does not produce the pieces."
 compatibility: "For agents with access to the brand's files. Image, video or voice generation, a video studio and grilling are optional."
-metadata:
-  version: "2.0.0-draft"
 ---
 
 # Audiovisual Brand
@@ -88,19 +86,19 @@ Settle the Visual block of [foundations](references/foundations.md) before build
 
 ### 3. Video grammar
 
-On short samples of the first video surface, without added music or effects, settle the Video grammar and Recording blocks. Skip this phase and the next if the brand publishes no video.
+On short samples of the first video surface, without added music or effects, settle the Video grammar and Recording blocks of [foundations](references/foundations.md). Skip this phase and the next if the brand publishes no video.
 
 **Done when** the user approves the sample watched on a phone.
 
 ### 4. Sound foundations
 
-Add sound to the approved sample, so sound and image are judged separately, and settle the Sound block. Re-check caption timing against the voice. Then propose the Variation rule block (at the end of phase 2 if the brand has no video).
+Add sound to the approved sample, so sound and image are judged separately, and settle the Sound block of [foundations](references/foundations.md). Re-check caption timing against the voice. Then propose the Variation rule block (at the end of phase 2 if the brand has no video).
 
 **Done when** the user has listened to and approved voices, musical character and mix, and has approved the Variation rule.
 
 ### 5. Surface rounds
 
-Close each surface in the agreed order, usually the most frequent first, then its siblings. For each: confirm its job, formats and checks, start from references the user likes, run rounds, review each before showing it, and show several examples of the same system so the user sees the variation. A surface the user says adds little closes as a rule written from their words, noting what its first real piece must settle.
+Close each surface in the agreed order, usually the most frequent first, then its siblings. For each: confirm its job, formats and checks, start from references the user likes, run rounds, review each before showing it, and show several examples of the same system so the user sees the variation. What each sheet must decide, its checks and its template are in [surfaces](references/surfaces.md). A surface the user says adds little closes as a rule written from their words, noting what its first real piece must settle.
 
 **Done when** the user chooses explicitly, no named defect stays open and the decision is closed (see "Closing a decision").
 
@@ -153,7 +151,7 @@ When several agents work together, agree who makes, reviews, spends and speaks t
 
 When the user confirms, do all of this in the same turn; decisions left in chat get lost:
 
-1. Write or update the sheet with exact values (a value you propose is marked as yours), fixed versus varying, and its approved and rejected examples.
+1. Write or update the sheet, following the [sheet template](references/surfaces.md#sheet-template), with exact values (a value you propose is marked as yours), fixed versus varying, and its approved and rejected examples.
 2. Move what it replaces to `legacy/` (a small change follows "Changes later" instead), mirroring the original path, with a row in `legacy/README.md` (item, date, reason, replaced by); first update every reference to the old path.
 3. Move the approved and useful rejected examples from the round folder to `references/<surface>/`; the rest waits for the cleanup of phase 6.
 4. Update the surface's state in the README and add the entry to `decisions.md` with the date and the user's words; say in the chat any interpretation of a non-literal answer.

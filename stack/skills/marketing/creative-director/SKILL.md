@@ -1,22 +1,20 @@
 ---
 name: creative-director
 description: "Direct visual work that needs a creative decision, not a patch: websites, landing pages, interfaces and dashboards, video and motion graphics, posters, thumbnails, slides and carousels. Use to choose or redo a look, design or redesign a page, screen or piece, or when a design reads generic. Not for routine styling or bug fixes."
-metadata:
-  version: "3.0.0-draft"
 ---
 
 # Creative Director
 
 Make the work specific to its subject, coherent and memorable. A technically valid file is not an effective piece: judge it against purpose, audience, message and call to action. Subject before style, concept before stack. Answer in the user's language.
 
-For routine edits (styling, a button, a form, a layout fix) stay in the normal project workflow; do not manufacture a brief or a redesign.
+For bounded edits in any medium (a style tweak, a button, a caption, a silence cut, a crop, an export) stay in the normal project workflow: no brief, no redesign and neither of the two required readings.
 
 ## Two required readings
 
 Skipping these is the known failure of this skill: the piece comes out correct and generic. Read each one whole, in every medium, and leave its evidence where the user can see it.
 
 1. **[Direction](references/direction.md), before proposing, designing or building.** Evidence: the idea sentence, why the nearest competitor could not use it, and the defaults this piece excludes. When continuing an approved direction, quote its idea instead of writing a new one.
-2. **[Review](references/review.md), before showing any render, prototype or deliverable.** Evidence: what you saw in the first second, and the three main problems found in the real render, each with where it shows and what you did about it.
+2. **[Review](references/review.md), before showing any render, prototype or deliverable.** Evidence: what you saw in the first second, and up to three main problems really found in the render, each with where it shows and what you did about it. If there are fewer, say so; do not invent defects to fill the list.
 
 The minimum that holds even in a hurry:
 
@@ -37,6 +35,7 @@ Open the ones whose condition is met. A piece can meet several: a landing page w
 | [product UI](references/product-ui.md) | Screens people work in (dashboard, admin, settings), or a page showing product fragments. |
 | [imagery](references/imagery.md) | Finding, licensing, generating, drawing or placing pictures. |
 | [video](references/video.md) | Anything timed: programmatic video, edited footage, music, voice, captions. |
+| [review, Fixed graphics](references/review.md#fixed-graphics) | A poster, thumbnail, slide or carousel: read that section before composing, since recomposing per format, colour profile and bleed shape the layout. |
 | [explanatory figures](references/explanatory-figures.md) | A hard idea needs a crafted, often interactive illustration. |
 
 ## 1. Context and brief

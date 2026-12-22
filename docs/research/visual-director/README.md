@@ -2,7 +2,7 @@
 
 Investigación que sustenta la skill **Creative Director** (antes Visual Director), cuya fuente vive en [`stack/skills/marketing/creative-director/`](../../../stack/skills/marketing/creative-director/SKILL.md). Sirve para decidir mejoras de la skill con evidencia; no es una dependencia de la skill instalada ni un conjunto de instrucciones activas.
 
-La versión de la skill está en su frontmatter, no aquí.
+Este dossier no lleva la versión ni el estado de la skill: el historial está en Git.
 
 ## Cómo leerlo
 
@@ -27,7 +27,7 @@ Para mejorar una referencia de la skill, empieza por los capítulos que la suste
 | `explanatory-figures.md` | [22](22-grafica-composicion-y-assets.md), [24](24-cifras-de-estudios.md) |
 | `review.md` | [07](07-validacion-y-decisiones-pendientes.md), [10](10-criterio-artistico-y-taste.md), [15](15-marca-portable-y-grafica-fija.md), [19](19-direccion-creativa-prototipos-y-critica.md), [22](22-grafica-composicion-y-assets.md), [23](23-impeccable-extraccion-2026-11.md) |
 
-Los capítulos nombran a veces las referencias anteriores a la `3.0.0-draft` (`good-design.md`, `quality-bar.md`, `video-routing.md`…); son historia y no se reescriben.
+Los capítulos nombran a veces las referencias anteriores a la reorganización de diciembre de 2026 (`good-design.md`, `quality-bar.md`, `video-routing.md`…); son historia y no se reescriben.
 
 ## Capítulos
 

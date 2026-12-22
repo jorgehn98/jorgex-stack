@@ -19,7 +19,7 @@ Judge the picture, not the code. If a problem is visible in the render, it is re
 11. **Substance.** Everything the brief asked for, complete and readable? Any invented proof?
 12. **Collisions.** Does anything cover a headline, statement or button at any scroll position or timestamp?
 
-**Name findings as a designer would:** "the supporting paragraph starts 40 px left of the headline's edge", "this is the third split in a row". "Could be more polished" is not a finding. Write each round the same way: what you saw in one second, the idea in one sentence, layout words by section, and the top three problems with where each shows and its fix.
+**Name findings as a designer would:** "the supporting paragraph starts 40 px left of the headline's edge", "this is the third split in a row". "Could be more polished" is not a finding. Write each round the same way: what you saw in one second, the idea in one sentence, layout words by section, and up to three main problems, only real ones, with where each shows and its fix.
 
 **Fix in this order; later items cannot rescue earlier ones:** idea, hierarchy, composition, typography, imagery, colour, detail, motion. When removing something leaves a gap, close it or enlarge what remains; do not refill it with an ornament.
 
