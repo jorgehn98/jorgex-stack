@@ -117,6 +117,9 @@
       "effect": "allow"
     }
   ],
+  "instructions": [
+    "~/.config/opencode/AGENTS.local.md"
+  ],
   "update": "auto",
   "compaction": {
     "auto": true,
