@@ -1,6 +1,6 @@
 # Landing Launch — dossier de investigación
 
-Material de trabajo con el que se construyó la skill **Landing Launch**, cuya fuente vive en [`stack/skills/landing-launch/`](../../../stack/skills/landing-launch/SKILL.md). Sirve para modificar la skill con el contexto de por qué es como es; no es una dependencia de la skill instalada ni un conjunto de instrucciones activas, y no se incluye en el paquete npm.
+Material de trabajo con el que se construyó la skill **Landing Launch**, cuya fuente vive en [`stack/skills/marketing/landing-launch/`](../../../stack/skills/marketing/landing-launch/SKILL.md). Sirve para modificar la skill con el contexto de por qué es como es; no es una dependencia de la skill instalada ni un conjunto de instrucciones activas, y no se incluye en el paquete npm.
 
 La skill no se ha probado todavía con evaluaciones (casos de prueba ni optimización de la descripción). Este dossier no contiene resultados de evaluación.
 
@@ -29,6 +29,27 @@ La skill no se ha probado todavía con evaluaciones (casos de prueba ni optimiza
 - Criterio al resumir: se queda lo que tiene consecuencias, los errores frecuentes, los detalles cambiantes y el orden entre fases; se va lo básico que una IA ya sabe hacer.
 - Añadido posterior (2026-10-14), a partir de una revisión de la fase 10: medir el build de producción y no el servidor de desarrollo, auditar las páginas del embudo y no solo la portada, mirar la composición del bundle antes de recortar, y no retirar funciones, integraciones ni dependencias por rendimiento o nota sin aprobación del titular.
 
+## Reestructuración (2026-12-22)
+
+La skill pasó de once referencias a cinco y de unas 25.000 palabras a unas 6.300. Salió el conocimiento general (psicología, fórmulas de copy, SEO básico, posicionamiento) y lo repetido entre archivos; quedan las decisiones, los límites, las trampas comprobadas y las puertas. Los capítulos 01–11 y sus fuentes se conservan aquí como registro.
+
+| Capítulos | Archivo actual de la skill |
+| --- | --- |
+| 01 | `SKILL.md` (modo crear) |
+| 02, 03, 04 | `references/message-and-copy.md` |
+| 05, 06 | `references/search-and-agents.md` |
+| 07, 08 | `references/capture-and-measurement.md` |
+| 09 | `references/legal.md` |
+| 10, 11 | `references/quality-and-launch.md` |
+
+Correcciones hechas en la skill, que prevalecen sobre los capítulos:
+
+- **Puertas imposibles en orden.** SEO pedía Core Web Vitals, captación pedía el consentimiento legal, analítica pedía probar un banner aún sin construir y rendimiento pedía RUM activo antes de lanzar. Cada puerta exige ahora solo lo que ya puede existir y lo demás se anota como pendiente de su fase.
+- **Muestra de un test A/B.** Escala con 1/d²: una mejora del 50 % necesita cerca de 1/100 de la muestra de una del 5 %, no 1/10.
+- **FAQ en Google.** Los resultados enriquecidos dejaron de mostrarse en mayo de 2026 ([registro de cambios de Google](https://developers.google.com/search/updates)).
+- **Chile.** La Ley 21.855, publicada el 23 de noviembre de 2026, fija la entrada en vigencia de la Ley 21.719 en el 15 de octubre de 2027 ([BCN](https://www.bcn.cl/leychile/navegar?idNorma=1230520), [Diario Oficial](https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf)).
+- **Referencia de accesibilidad:** [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
+
 ## Qué se descartó y por qué
 
 | Descartado | Motivo |
@@ -45,7 +66,7 @@ Cada extracto indica al inicio sus fuentes y, al final o en línea, lo descartad
 
 ## Capítulos
 
-| Fase de la skill | Extracto |
+| Fase original | Extracto |
 | --- | --- |
 | 01 Brief | [01-brief.md](01-brief.md) |
 | 02 Mensaje, oferta y precio | [02-mensaje-y-precio.md](02-mensaje-y-precio.md) |

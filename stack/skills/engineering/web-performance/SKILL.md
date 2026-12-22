@@ -1,6 +1,6 @@
 ---
 name: web-performance
-description: Measure, diagnose and improve the speed of any landing page, website or web app (Core Web Vitals LCP, INP and CLS, JavaScript weight, data requests per screen) with Chrome DevTools, and compare a candidate against its baseline without regressions. Use when asked to audit or speed up pages, fix a Core Web Vital, check whether a change (bundle, lazy loading, images, fonts, data fetching) made a page faster or slower, or report performance against production.
+description: "Measure, diagnose and compare the speed of web pages with Chrome DevTools: Core Web Vitals (LCP, INP, CLS), JavaScript weight and data requests per screen. Use to audit or speed up a page, check whether a change made it faster or slower, or report performance against production."
 compatibility: Requires the Chrome DevTools MCP server (chrome-devtools-mcp) or its `chrome-devtools` CLI; batch measurement uses the CLI. The scripts need Node, bash and Python 3.
 ---
 
@@ -32,12 +32,12 @@ Field data, 75th percentile of real visits, mobile and desktop separately:
 | INP | ≤ 200 ms | ≤ 500 ms | > 500 ms |
 | CLS | ≤ 0.1 | ≤ 0.25 | > 0.25 |
 
-Lab traces diagnose and compare; field data (CrUX, Search Console, first-party RUM) judges. Never compare a lab value with a field p75, and never promise a field improvement before new visits are collected. A page without enough traffic has no field data: everything is lab, and the report says so. Lab load traces do not measure INP; reproduce the interaction.
+Lab traces diagnose and compare; field data (CrUX, Search Console, first-party RUM) judges. Never compare a lab value with a field p75 or promise a field improvement before new visits arrive. Without enough traffic there is no field data: everything is lab, and the report says so.
 
 ## Workflow
 
 1. **Baseline.** Measure production, or the base branch, under the exact conditions you will reuse later, and record date, profile, CLI version and URLs. Screens behind a login use a test account or a local environment, never other users' data.
-2. **Diagnose per metric.** Trace with reload and read only the insights tied to the failing metric, then the matching reference: [LCP](references/lcp.md), [INP](references/inp.md), [CLS](references/cls.md). On data-driven screens, count requests per screen first (`list_network_requests`, or `DATA_PATTERN` in the scripts): that is usually where the cost is.
+2. **Diagnose per metric.** Trace with reload and read only the insights tied to the failing metric, with [the notes per metric](references/metrics.md). On data-driven screens, count requests per screen first (`list_network_requests`, or `DATA_PATTERN` in the scripts): that is usually where the cost is.
 3. **Findings and waves.** Give each finding an ID, evidence, the expected effect and its risk. Group them into waves that share no files, so they can be built and measured in parallel, each with its own local before and after. Keep backend, cache and data-layer changes in separate waves.
 4. **Combined measurement.** Merge all waves locally on one measurement branch over the same base and measure it against that base. A wave that does not regress alone can regress in the combination: two changes compete for the same bandwidth, or both split the same shared chunks.
 5. **Functional QA.** Run the same steps on base and candidate and compare screens, console errors and request counts. A faster page that broke a flow is a regression.
@@ -78,7 +78,7 @@ python3 scripts/median.py "$PERF_DIR/out.tsv"
 
 `serve-h2.mjs` resolves `/path`, `/path/index.html` and `/path.html` inside the build directory, so prerendered and static exports work; `--fallback` serves a SPA shell for anything else.
 
-`measure.sh` writes LCP, TTFB, CLS and a resource summary per URL (`resources.js`: HTTP status, transfer size, request, JavaScript and image counts, data requests matching `DATA_PATTERN`, HTML size, DOM nodes) and keeps each trace in `$PERF_DIR/traces`. Transfer sizes are 0 for cross-origin resources without `Timing-Allow-Origin`, so third-party weight is undercounted; `req=250+` means the resource timing buffer filled up. It aborts if `PERF_DIR` is unset, the CLI is missing or too old, no daemon is running or it is not `--isolated`, a local HTTPS URL meets a daemon without `--acceptInsecureCerts`, emulation, navigation, the trace or the resource summary fails, the page does not answer with a 2xx status, or the trace format is not the expected one.
+`measure.sh` writes LCP, TTFB, CLS and a resource summary per URL and keeps each trace in `$PERF_DIR/traces`. Third-party weight is undercounted, because cross-origin resources without `Timing-Allow-Origin` report a transfer size of 0; `req=250+` means the resource timing buffer filled up. It aborts instead of writing a doubtful number when the setup, the page or the trace is not what it expects: fix the cause it prints, do not work around it. `median.py` prints median, range and run count of LCP, TTFB and CLS; read the resource summary from the TSV.
 
 ## Guardrails
 
