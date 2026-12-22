@@ -1,6 +1,6 @@
 ---
 name: open
-description: Write and open a GitHub pull request or issue with its title, body, labels and links, claims checked against the code. Use when the user asks to open, create, draft or rewrite a PR or an issue, or to write up a finding or deferred work for the tracker. Not for deciding about an existing one (triage).
+description: Write and open a GitHub pull request or issue, with its claims checked against the code. Use to open, draft or rewrite a PR or issue, or to file a finding or deferred work. To decide about an existing one, use triage.
 ---
 
 # Open
@@ -32,5 +32,5 @@ Write a PR or an issue that a reader who was not in the session can act on. This
 - Drafting is free. Opening, editing or commenting is outward-facing: show the title and body and wait for the order, unless the user already authorized publishing this one.
 - Pass the body with `--body-file` from a scratch file outside the repository.
 - A PR opens as draft.
-- Link it: `Closes #N` for the issue it resolves, and a pointer to the origin (in the repo's language) for work spawned from another.
+- Link it: `Closes #N` for the issue it resolves, always with the English keyword even when the rest is in another language, because GitHub ignores translations and the issue would stay open. For work spawned from another item, add a pointer to the origin in the repository's language.
 - Report the URL, and say what was not done (not published, not marked Ready, check pending).

@@ -13,7 +13,6 @@
         "implementer",
         "analyst",
         "reviewer",
-        "simplifier",
         "xreview",
         "triage",
         "open",
@@ -35,8 +34,8 @@
     },
     {
       "title": "Agent tooling",
-      "description": "Build and improve skills and MCP servers.",
-      "skills": ["skill-creator", "mcp-builder"]
+      "description": "Build and improve skills.",
+      "skills": ["skill-creator"]
     }
   ]
 }
