@@ -1,15 +1,6 @@
 # Rebuild branch: a domain that already exists
 
-Read this when the domain already has code and data. It covers the patch-or-rebuild decision, the inventory, the route to the new core and the cutover.
-
-## Contents
-
-- Patch or rebuild
-- Inventory first
-- Route: parallel core or gradual replacement
-- Data migration
-- While building
-- Cutover and deletion
+Read this when the domain already has code and data.
 
 ## Patch or rebuild
 
@@ -21,7 +12,7 @@ Rebuild when several of these hold, and say which ones in the decision:
 - Required behaviour cannot be added without another patch on top of patches.
 - Data needed later (legal, audit, integration) is being lost and cannot be reconstructed.
 
-Patch when the model is sound and the defects are local: a wrong condition, a missing check, a missing field on an entity that is otherwise right. A rebuild costs more raw work, and that cost is only justified when the model itself is the problem.
+Patch when the model is sound and the defects are local: a wrong condition, a missing check, a missing field on an entity that is otherwise right.
 
 ## Inventory first
 
@@ -62,7 +53,7 @@ If preview environments are seeded with a fixture that runs from the main line, 
 
 ## Cutover and deletion
 
-Before the cutover PR, two checks are part of the method, not extras:
+Before the cutover PR, two checks are mandatory:
 
 - **Parity review against production, by domain.** Repeat the per-stage parity check for each whole domain, screen by screen, starting from the stage records and covering what changed in production since. Record the result with blockers and accepted losses.
 - **Release rehearsal on a restored copy of production.** Restore a recent production dump in an isolated database, apply the whole release, and compare data before and after (row counts and per-column fingerprints) plus targeted checks. Repeat it on the frozen candidate commit. Keep the rehearsal scripts in the repository, not in a temporary work folder, so the next cutover reuses them.

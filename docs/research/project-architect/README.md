@@ -1,6 +1,6 @@
 # Project Architect — dossier de investigación
 
-Material de trabajo con el que se construyó la skill **Project Architect**, cuya fuente vive en [`stack/skills/project-architect/`](../../../stack/skills/project-architect/SKILL.md). Sirve para modificar la skill con el contexto de por qué es como es; no es una dependencia de la skill instalada ni un conjunto de instrucciones activas, y no se incluye en el paquete npm.
+Material de trabajo con el que se construyó la skill **Project Architect**, cuya fuente vive en [`stack/skills/engineering/project-architect/`](../../../stack/skills/engineering/project-architect/SKILL.md). Sirve para modificar la skill con el contexto de por qué es como es; no es una dependencia de la skill instalada ni un conjunto de instrucciones activas, y no se incluye en el paquete npm.
 
 La skill no se ha probado todavía con evaluaciones (casos de prueba ni optimización de la descripción). Este dossier no contiene resultados de evaluación.
 
@@ -31,6 +31,9 @@ La skill no se ha probado todavía con evaluaciones (casos de prueba ni optimiza
 - La skill final es en inglés, como landing-launch.
 - Añadido posterior (2026-10-14), a partir de una revisión de la fase 10 de landing-launch: la fase 01 recoge como restricción el dispositivo y la red del público y ese dato alimenta la fase 03, cuyo criterio numérico de rendimiento incluye ya el peso de JS en cliente; la fase 06 decide el pipeline de imágenes y fuentes y deja el handler del formulario en la región de los datos.
 
+- Compactación posterior (2026-12-22): la skill pasa de ocho referencias por fase a tres archivos (`decisions.md`, `audit.md` y `record.md`), porque la mayor parte era conocimiento general. Las fuentes y lo no verificado de cada fase quedan solo aquí, en los apartados «No verificado / pendiente» y «Enlaces oficiales» de cada capítulo y en los informes. La skill deja de citar datos de Supabase y Vercel.
+- Corrección (2026-12-22): el capítulo 06 y el informe de Supabase dan por no documentada la exportación de hashes de contraseña. Supabase documenta su migración [entre proyectos propios](https://supabase.com/docs/guides/troubleshooting/migrating-auth-users-between-projects); hacia otro proveedor sigue sin verificarse.
+
 ## Qué se descartó y por qué
 
 | Descartado | Motivo |
@@ -55,4 +58,4 @@ La skill no se ha probado todavía con evaluaciones (casos de prueba ni optimiza
 | 07 Seguridad, privacidad y coste | [07-seguridad-privacidad-y-coste.md](07-seguridad-privacidad-y-coste.md) | [seguridad transversal](informes/arq-seguridad-transversal.md) |
 | 08 Registro de decisiones y esqueleto | [08-registro-y-esqueleto.md](08-registro-y-esqueleto.md) | [registro y esqueleto](informes/arq-registro-y-esqueleto.md) |
 
-Los extractos son borradores de extracción en español, marcados como pendientes de revisión; la skill final (en inglés) los resume y prevalece sobre ellos. Si difieren, manda la skill.
+Los extractos son borradores de extracción en español, marcados como pendientes de revisión; la skill final (en inglés) los resume y prevalece sobre ellos. Si difieren, manda la skill. Los números de fase son los de la primera versión: las fases 02 a 07 están hoy en `references/decisions.md`, la 01 en `SKILL.md`, la 08 en `references/record.md` y las tablas de auditoría en `references/audit.md`.
