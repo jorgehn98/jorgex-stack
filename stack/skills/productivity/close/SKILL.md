@@ -1,11 +1,11 @@
 ---
 name: close
-description: Close a working session when the user invokes close or says, in their own words, to close the session ("cerramos sesión", "cierra la sesión", "let's close the session"). Report what is pending, update docs, clean only what the session owns, write one memory summary and, if work remains, hand off. Never starts by itself after a finished task.
+description: Close the working session - pending items, docs, cleanup, memory summary and handoff. Use only when the user invokes close or says to close the session ("cerramos sesión", "cierra la sesión"), never on your own after finishing a task.
 ---
 
 # Close
 
-Run only on explicit request: `/close`, or the user saying in their own words to close the session. Finishing a task, merging a PR or "that's all for now" is not a close, and the agent never starts this on its own initiative.
+Finishing a task, merging a PR or "that's all for now" is not a request to close.
 
 ## 1. Pending
 

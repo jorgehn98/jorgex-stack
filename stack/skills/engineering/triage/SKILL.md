@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Decide what to do with a GitHub issue or PR given by URL or number, checking whether it is real, already done, worth doing and how complex, and for a PR whether it is well made and mergeable. Use when the user hands over such a reference or asks what needs attention. Not a code review of a candidate (xreview).
+description: Decide what to do with a GitHub issue or PR - real, already done, worth doing, mergeable. Use when the user hands over a URL or number, or asks which issues and PRs need attention. To review the code of a candidate, use xreview.
 ---
 
 # Triage
@@ -39,7 +39,7 @@ Turn an issue or PR into a decision. A PR is an issue with code attached: same c
 - **Fit:** does the diff solve the linked problem, and nothing more? Flag scope creep and unrelated changes.
 - **Quality:** correct, minimal, consistent with existing patterns, tests that protect real behavior, docs updated when behavior changes.
 - Run the relevant tests on the checked-out branch, under the rule in step 3.
-- For non-trivial or risky code, run `xreview` instead of reviewing it yourself. If you are a subagent or cannot launch reviewers, recommend it in the report.
+- For non-trivial or risky code, run `xreview` instead of reviewing it yourself, or recommend it in the report if you cannot launch reviewers.
 - A third-party PR also gets a look at new dependencies, install scripts, workflow changes and anything touching secrets.
 
 ## 6. Verdict
