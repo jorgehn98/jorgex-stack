@@ -17,16 +17,16 @@ skills.sh installs skill folders only. Global instructions, OpenCode settings, E
 
 ## Skill catalog
 
-Twenty-four skills live in `stack/skills/<category>/<skill>` and are installed flat by name. [`skills.sh.json`](skills.sh.json) declares the category titles and descriptions.
+Twenty-three skills live in `stack/skills/<category>/<skill>` and are installed flat by name. [`skills.sh.json`](skills.sh.json) declares the category titles and descriptions.
 
 | Category | Skills |
 | --- | --- |
-| Engineering (13) | `orchestrator`, `software-factory`, `core-build`, `implementer`, `analyst`, `reviewer`, `xreview`, `triage`, `open`, `diagnose`, `web-performance`, `lean-code`, `project-architect` |
+| Engineering (12) | `orchestrator`, `software-factory`, `core-build`, `implementer`, `analyst`, `reviewer`, `triage`, `open`, `diagnose`, `web-performance`, `lean-code`, `project-architect` |
 | Productivity (6) | `grilling`, `second-opinion`, `close`, `retro`, `what`, `to-spec` |
 | Marketing (4) | `creative-director`, `audiovisual-brand`, `landing-launch`, `organic-growth` |
 | Agent tooling (1) | `skill-creator` |
 
-[`orchestrator`](stack/skills/engineering/orchestrator/SKILL.md) is the only source of the development workflow. The three work roles (`implementer`, `analyst`, `reviewer`) are skills, not agent files: they are hidden from the model's catalog and the subagent loads them by name when work is delegated. See [delegation](docs/references/delegation.md).
+[`orchestrator`](stack/skills/engineering/orchestrator/SKILL.md) is the only source of the development workflow. The three work roles (`implementer`, `analyst`, `reviewer`) are skills, not agent files: they are hidden from the model's catalog and the subagent loads them by name when work is delegated. `reviewer` can also be invoked by hand to review anything, with or without a diff. See [delegation](docs/references/delegation.md).
 
 `software-factory`, `retro`, `what` and `close` run only when the user asks for them.
 
