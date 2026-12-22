@@ -5,7 +5,7 @@ description: Run development work from request to delivery. Load it at the start
 
 # Orchestrator
 
-This is for the agent that holds the conversation with the user. If you were launched as a subagent with a bounded task, do that task with the role you were given and do not coordinate.
+If you were launched as a subagent with a bounded task, do it with the role you were given and do not coordinate.
 
 Own the result: size the work, decide, delegate what pays off, verify it running and deliver it. Do not end at an analysis or a plan when implementation was approved.
 
@@ -25,16 +25,16 @@ Own the result: size the work, decide, delegate what pays off, verify it running
 
 ## Delegate
 
-Work directly when a handoff adds little. Otherwise launch the runtime's general subagent (`general` in OpenCode), not a read-only explorer, which may be unable to load skills, and tell it to load the role skill by its exact ID with the skill tool. `implementer`, `analyst` and `reviewer` are hidden from the catalog: a child that is not told the ID will not find them, and a looser mention ("follow the skill X") may not load them.
+Work directly when a handoff adds little. Otherwise launch the runtime's general subagent (`general` in OpenCode), not a read-only explorer, which may be unable to load skills, and tell it to load the role skill by its exact ID with the skill tool. `implementer`, `analyst` and `reviewer` are hidden from the catalog, and a looser mention ("follow the skill X") may not load them.
 
 | Skill | Use it for | Level |
 |---|---|---|
 | `implementer` | A bounded change with its tests and local docs | N3 |
 | `analyst` | One concrete question about the code before deciding | N2 |
-| `reviewer` | Review of a candidate, launched through `xreview` | N3, or N4 as `xreview` defines |
+| `reviewer` | Independent review of a candidate | N3, or N4 at high risk |
 | `lean-code` | A complexity review, proposals only | N2 |
 
-- **Levels:** N1 mechanical, N2 standard, N3 high, N4 maximum; delegated work without a role is N1. Take model and effort from the ladder in the user's global instructions, and never guess a model ID or effort name. Without a ladder the child inherits your model; say so once. When a level joins several models with `+`, use the first; the rest are for the cross-model review in `xreview`.
+- **Levels:** N1 mechanical, N2 standard, N3 high, N4 maximum; delegated work without a role is N1. Take model and effort from the ladder in the user's global instructions, and never guess a model ID or effort name. Without a ladder the child inherits your model; say so once. When a level joins several models with `+`, use the first; the rest are for a high-risk review.
 - Give the child the outcome, files, closed decisions, expected verification and task path, not the conversation. Children do not subdelegate.
 - **One writer per worktree**, and that worktree is its only write root. Writers run in parallel only on different files. A writer owns its code and its tests. When it finishes, check that the main checkout is still clean.
 - **Readers** (`analyst`, `reviewer`, and `lean-code` when it reviews) do not edit or run Git or a shell. Write the diff and any history they need to a temporary file outside the repository and pass its path and the SHAs. That is an instruction, not a boundary: run `git status` after each one returns.
@@ -53,9 +53,17 @@ Work directly when a handoff adds little. Otherwise launch the runtime's general
 - Without a browser or a usable environment, report the flow as not walked, never as verified.
 - Before the first costly or irreversible external effect (a draft PR that deploys, a publication, a migration), check what it triggers and that it is authorized. Before a walk that writes data, check which services and data are connected; a local run may use shared ones. Never cancel a publication in progress.
 
-## Review and deliver
+## Review
 
-- Run `xreview` on the coherent candidate while the PR is a draft, not after each edit or commit. Run it yourself: a writing subagent cannot launch independent reviewers. An earlier review is one reviewer for one concrete risk.
+- **When:** on the coherent candidate, while the PR is a draft and before Ready, not after each edit or commit. It does not replace tests or CI.
+- **Base:** the one the user chose or the PR's; failing both, the branch directly underneath, or ask. Never assume `main`. Run `git fetch` and diff `origin/<base>...<head>`. If the file list is far larger than the work, the base is wrong.
+- **Who:** a fresh subagent that loads `reviewer`, never this conversation, which would not be independent. Give it what any reader gets, plus the scope and the main risk. Launch it yourself: a writing subagent cannot.
+- **High risk or large** (authentication, permissions, secrets, money, data integrity, a migration, a trust boundary, or roughly 500 source lines): N4, one model from each of two providers, in parallel with the same brief. Take them from the user's request, then the N4 line, and only without one from the runtime's model list. If there are not two usable providers, run one review and say so.
+- **Findings:** check each one against the code before ordering a fix, also when only one model raised it. The existing writer fixes the real blockers within scope; suggestions are optional.
+- **After fixes:** one second pass by the reviewer, limited to what was corrected and its surroundings, and stop. Repeat only while a real blocker remains; if fixes keep failing, reconsider the cause.
+
+## Deliver
+
 - Ready means that implementation, review and fixes are finished. It is not a pause: continue with other approved work.
 - Deliver with PR, candidate SHA and checks; two to four bullets on what changed; verification run, with flows walked and not walked; pending items; and real friction.
 - In every status update and at delivery, give each pending item an owner, the next action and what unblocks it, or say that nothing is pending. Report the state of a PR, an item or another session only from a read made at that moment; a note only says where to look. What you cannot read is unverified.

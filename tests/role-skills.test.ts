@@ -19,7 +19,7 @@ it.each(ROLES)("keeps the %s role portable and hidden from the catalog", (role) 
 });
 
 it("keeps model IDs out of the skills that resolve models at run time", () => {
-  for (const skill of ["engineering/xreview", "productivity/second-opinion"]) {
+  for (const skill of ["engineering/orchestrator", "productivity/second-opinion"]) {
     const source = fs.readFileSync(path.join(REPO_ROOT, "stack", "skills", skill, "SKILL.md"), "utf8");
     expect(source, skill).not.toMatch(/\b(opus|sonnet|haiku|fable|gpt-|deepseek|astra)\b/i);
   }

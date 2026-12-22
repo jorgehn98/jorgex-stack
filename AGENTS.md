@@ -4,7 +4,7 @@ Repositorio público con skills portables, unas instrucciones globales y la conf
 
 ## Estructura
 
-- `stack/skills/<categoría>/<skill>`: veinticuatro skills en `engineering`, `productivity`, `marketing` y `agent-tooling`. Catálogo en el [README](README.md); para añadir, mover o retirar una, sigue [categorías](docs/references/skill-categories.md).
+- `stack/skills/<categoría>/<skill>`: veintitrés skills en `engineering`, `productivity`, `marketing` y `agent-tooling`. Catálogo en el [README](README.md); para añadir, mover o retirar una, sigue [categorías](docs/references/skill-categories.md).
 - `stack/system-prompt/AGENTS.md`: instrucciones globales, un único archivo pensado para enlazarse tal cual.
 - `stack/config/opencode/`: configuración de referencia. Los JSON no llevan comentarios; la guía explica los valores no obvios.
 - `docs/guides/` y `docs/references/`: procedimientos, porqué y límites. `docs/research/` es historia: no son instrucciones vigentes ni se reescribe como contrato actual.

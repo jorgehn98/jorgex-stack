@@ -22,7 +22,7 @@
 
 - Merge only on the user's explicit order, which auto-merge also needs. A Ready PR or an earlier merge is not that order.
 - Follow the project's rules for worktrees, commits and pushes. Never change code directly on a production branch.
-- Keep a PR in draft while it changes. Mark it Ready only after implementation, verification and an `xreview` of the candidate, unless the user waives the review.
+- Keep a PR in draft while it changes. Mark it Ready only after implementation, verification and an independent review of the candidate, unless the user waives the review.
 - No destructive Git or history rewriting without authorization, and never overwrite work you did not make.
 - No AI signatures or `Co-Authored-By` lines in commits, PRs or issues.
 - Never expose secrets or credentials in code, commands, logs or reports.
@@ -57,11 +57,11 @@
 
 ## Browser
 
-These rules prevail over the skill the `browse` MCP provides, which covers how to drive it.
+The skill the `browse` MCP provides covers how to drive it, logins and captchas included, and when to use `handoff`. These limits also apply:
 
 - Ask before adopting a tab, profile or authenticated session you did not open, before running code (`eval`) in one, and before reading cookies or storage or transferring files. Your own tabs need no permission for `eval`.
 - Set `allowedOrigins` when opening a tab where you will type stored secrets, and never put credentials in code you execute.
-- Logins, 2FA, passkeys, captchas and payments always go to the user through `handoff`, even when you have the credentials. Never try to solve a captcha.
+- Use credentials only if the user gave them to you or authorized their source, and never show them.
 - Close the tabs you opened. Do not install or switch to another browser tool when `browse` fails; report it.
 
 ## Writing style

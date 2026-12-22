@@ -13,7 +13,7 @@ Qué protege y qué no la [configuración de referencia](../guides/configuration
 
 ## Browse
 
-- Maneja el navegador real del usuario, con sus sesiones abiertas. El MCP trae su propia skill de manejo; la política propia está en las [instrucciones globales](../../stack/system-prompt/AGENTS.md) y prevalece sobre ella.
-- La diferencia principal es deliberada: la skill del proveedor propone resolver captchas y completar los logins si hay credenciales. Aquí los logins, el 2FA, las passkeys, los captchas y los pagos siempre los hace la persona, mediante `handoff`.
+- Maneja el navegador real del usuario, con sus sesiones abiertas. El MCP trae su propia skill de manejo; las [instrucciones globales](../../stack/system-prompt/AGENTS.md) solo añaden límites propios.
+- El agente completa los logins y el 2FA si tiene credenciales o códigos que el usuario le dio o cuyo origen autorizó, e intenta los captchas. Las passkeys, la confirmación de pagos y lo que no pueda resolver pasan a la persona mediante `handoff`. Es una instrucción, no una barrera.
 - `allowedOrigins` limita las navegaciones de la pestaña, no los iframes ni las peticiones que hace la página.
 - El relay, la extensión y el emparejamiento son del proveedor. Si Browse falla, `browse status` da el diagnóstico; no hay otro navegador de reserva.

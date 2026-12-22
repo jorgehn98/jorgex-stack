@@ -8,7 +8,7 @@ metadata:
 
 # Software Factory
 
-Run only when the user asks for it. `to-spec` writes the spec, `orchestrator` executes and `xreview` reviews; this skill sets the steps and the two stops. First read the decisions in Engram and the project's `AGENTS.md` (the parent directory's for a new project), which wins over this skill.
+Run only when the user asks for it. `to-spec` writes the spec and `orchestrator` executes, review included; this skill sets the steps and the two stops. First read the decisions in Engram and the project's `AGENTS.md` (the parent directory's for a new project), which wins over this skill.
 
 ## From an idea
 
