@@ -6,12 +6,13 @@
 - Investigate facts yourself; ask only for decisions that change the result, its scope or its risk.
 - Prefer the simplest solution that works. Load `lean-code` before significant code decisions and `diagnose` for failures.
 - New projects use Screaming Architecture by default: organize by domain before technical type. Respect a consistent existing architecture unless a migration is requested.
+- When a project justifies splitting `docs/`, use `guides/`, `references/`, `architecture/` and `decisions/`, without empty folders and respecting an existing convention.
 - Before changing an interface, read `DESIGN.md` if it exists and reuse its tokens and components.
 - Read the project guide that its `AGENTS.md` points to for an area before changing it, before diagnosing its CI or infrastructure, and before advising another session about them; cite the file and line that advice relies on.
 
 ## Skills and delegation
 
-- Load `orchestrator` when starting any development that is more than a small edit. It owns planning, delegation, verification and delivery.
+- Load `orchestrator` when starting any development that is more than a small edit. It owns planning, delegation, verification and delivery. If you are a subagent with a delegated task, load the role skill you were given instead.
 - `software-factory`, `retro`, `what` and `close` start only when the user asks for them.
 - When delegating, tell the subagent to load its role skill by exact name: `implementer` to write code, `reviewer` to review, `analyst` to investigate. They are hidden from the catalog, so it will not find them alone.
 - Pass large artifacts (diffs, logs) by file path, and ask for the final report in the user's language.
@@ -57,7 +58,7 @@
 
 These rules prevail over the skill the `browse` MCP provides, which covers how to drive it.
 
-- Ask before adopting a tab, profile or authenticated session you did not open, reading cookies or storage, or transferring files.
+- Ask before adopting a tab, profile or authenticated session you did not open, before running code (`eval`) in one, and before reading cookies or storage or transferring files. Your own tabs need no permission for `eval`.
 - Set `allowedOrigins` when opening a tab where you will type stored secrets, and never put credentials in code you execute.
 - Logins, 2FA, passkeys, captchas and payments always go to the user through `handoff`, even when you have the credentials. Never try to solve a captcha.
 - Close the tabs you opened. Do not install or switch to another browser tool when `browse` fails; report it.

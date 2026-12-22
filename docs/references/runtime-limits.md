@@ -5,7 +5,7 @@ Qué protege y qué no la [configuración de referencia](../guides/configuration
 ## Permisos de OpenCode
 
 - El trabajo ordinario no pide aprobación. Solo se deniegan `read` y `edit` sobre rutas de secretos: `.env` y variantes, `.ssh/`, `.aws/credentials`, `.npmrc`, `.git-credentials`, `id_rsa`, `id_ed25519`, `*.pem` y `*.key`.
-- **El shell queda fuera.** Esas reglas cubren las herramientas de lectura y edición; un `cat .env` o cualquier proceso puede abrir los mismos archivos con los permisos del usuario.
+- **`grep` y el shell quedan fuera.** Según la [documentación](https://opencode.ai/docs/permissions#actions), el permiso de `grep` se comprueba contra el patrón buscado y no contra la ruta, así que un `deny` de `read` no impide que una búsqueda muestre líneas de esos archivos. Un `cat .env` o cualquier otro proceso los abre con los permisos del usuario.
 - **Un agente puede editar la propia configuración**, y con ella estas reglas.
 - `*` también casa `/` y gana la última coincidencia. Por eso los patrones deniegan de más (`config.env.ts`, `public.key`, `id_rsa.pub`) y `*.env.example` se vuelve a permitir al final. `.envrc` y `.aws/config` quedan legibles.
 - `session.permissions: "autoaccept"` acepta cualquier petición que en otro caso preguntaría: un `ask` no frena nada en ese cliente. Para bloquear hace falta un `deny`.

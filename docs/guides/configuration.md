@@ -60,7 +60,7 @@ OpenCode carga esos archivos después de los `AGENTS.md`, suma las entradas de t
 
 Fusiona [`stack/config/opencode/opencode.json`](../../stack/config/opencode/opencode.json) en `~/.config/opencode/opencode.json`, o en `opencode.jsonc` si es el que ya usas; no mantengas los dos. Lo que no se explica solo:
 
-- `permissions` es una lista ordenada y gana la última coincidencia: por eso `*.env.example` se permite después de los `deny`. Qué protege y qué no, en [límites](../references/runtime-limits.md).
+- `permissions` es una lista ordenada y gana la última coincidencia: por eso `*.env.example` se permite después de los `deny`. Si tu configuración ya tiene `permissions`, no le añadas estas reglas al final: el `allow` de `external_directory` o el de `*.env.example` anularían restricciones tuyas. Enseña la diferencia y pregunta. Qué protegen y qué no, en [límites](../references/runtime-limits.md).
 - `update: "auto"` instala las versiones nuevas; el servidor en marcha no cambia hasta que se reinicia.
 - `compaction` reserva el 20 % del contexto y conserva los últimos 20.000 tokens.
 - `agents.plan.disabled` quita el modo plan nativo, porque planifican `orchestrator` y `to-spec`.

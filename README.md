@@ -64,4 +64,4 @@ Written in Spanish.
 
 ## License
 
-MIT for Stack. Skills that adapt third-party material carry a `NOTICE.md` with its license and attribution; preserve it when you copy them.
+MIT for Stack. Skills that adapt third-party material carry its license or attribution in a `NOTICE.md` or `LICENSE.txt`; preserve that file when you copy them.

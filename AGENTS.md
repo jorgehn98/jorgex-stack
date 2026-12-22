@@ -12,11 +12,11 @@ Repositorio público con skills portables, unas instrucciones globales y la conf
 
 ## Límites
 
-- **Repo público:** ni rutas absolutas de usuario, ni modelos o proveedores, ni credenciales, ni secciones propias de una máquina, tampoco en ejemplos, dossiers o reportes. Las rutas se escriben con `~` y los ejemplos usan marcadores como `<ruta-del-repo>`. En `docs/research/` no entran binarios ni transcripciones.
+- **Repo público:** ni rutas absolutas de usuario, ni credenciales, ni secciones propias de una máquina, tampoco en ejemplos, dossiers o reportes. Tampoco los modelos o proveedores de una configuración personal; `docs/research/` puede nombrarlos como historia. Las rutas se escriben con `~` y los ejemplos usan marcadores como `<ruta-del-repo>`. En `docs/research/` no entran binarios ni transcripciones.
 - **Sin instalador:** no se añaden CLI, scripts de instalación ni actualización de runtimes. skills.sh es el único canal de las skills; Engram y Browse se instalan con sus comandos oficiales.
 - **Configuración real:** al aplicar un cambio, copia previa y fusión que preserve lo ajeno. Un valor real que difiere del canon no se pisa: se informa. No se tocan memorias, datos de Engram, vaults ni credenciales.
 - **Nada de prometer protecciones:** ninguna configuración de aquí es un sandbox ([límites](docs/references/runtime-limits.md)).
-- **Skills ajenas:** no se instalan ni se mantienen. Se puede adaptar material de código abierto en skills propias, con su `NOTICE.md`. Solo una skill que ya divergió por completo de su origen deja de llevarlo, y lo decide Jorge (hoy, `creative-director`).
+- **Skills ajenas:** no se instalan ni se mantienen. Se puede adaptar material de código abierto en skills propias, con su `NOTICE.md` o `LICENSE.txt`, según el caso. Solo una skill que ya divergió por completo de su origen deja de llevarlo, y lo decide Jorge (hoy, `creative-director`).
 
 ## Trabajo
 
