@@ -6,7 +6,7 @@ Rank by expected return per unit of effort and risk. Search volume is an input, 
 
 1. **Correct what is false on published pages.** Every later step copies or spreads it.
 2. **Translate what demonstrably works.** Evidence of traction in one language is what makes it cheap; that the page exists is not evidence, and the business may have ruled the market out.
-3. **Bottom-funnel pages that do not exist**: comparisons, alternatives, pricing, integrations, migration. They convert buyers; do not justify them by AI citations, because assistants have cut how much they cite listicles and comparisons. A "best X" page that ranks its own brand first can hand the model the competitors it then recommends.
+3. **Bottom-funnel pages that do not exist**: comparisons, alternatives, pricing, integrations, migration. They convert buyers, and Google's AI features still cite them. Do not promise ChatGPT citations from them: vendor data from August 2026 (Peec AI, one snapshot) shows it citing listicles and comparisons much less. A "best X" page that ranks its own brand first can hand the model the competitors it then recommends.
 4. **Fact families without an owning page**, starting with what a buyer checks before paying.
 5. **Citation gaps** that match a real buyer question.
 6. **Internal links and orphans.** Move this up whenever the alternative is writing new pages: it is cheaper and often the real reason a good page has no traffic.

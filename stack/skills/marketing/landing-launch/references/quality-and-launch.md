@@ -45,7 +45,7 @@ Target WCAG 2.2 AA. Automated tools find only part of the failures, and miss mos
 
 ## Iterate
 
-An A/B test needs, per variant at 95% confidence and 80% power, roughly `16 × p × (1 − p) / d²` visitors, where `p` is the base conversion and `d` the absolute improvement to detect. At 3% base: about 52,000 for a 10% relative lift, 13,000 for 20% and 2,000 for 50%. The sample scales with 1/d², so a 50% lift needs about 1/100 of the sample of a 5% one.
+An A/B test needs, per variant at 95% confidence and 80% power, roughly `16 × p × (1 − p) / d²` visitors, where `p` is the base conversion and `d` the absolute improvement to detect. At 3% base: about 52,000 for a 10% relative lift, 13,000 for 20% and 2,000 for 50%. It uses only the base variance, so it falls short for large lifts (about 2,500 for that 50%): use a calculator for the final figure. The sample scales with 1/d², so a 50% lift needs about 1/100 of the sample of a 5% one.
 
 - **If the sample does not arrive in 4-6 weeks, do not test** (working rule): publish the change backed by user sessions or a short survey, and compare before and after with caution.
 - If you test: one hypothesis with a primary and a guardrail metric, few variants, at least two full weeks, no stopping early and no changes midway. A non-significant result is inconclusive, not a tie.

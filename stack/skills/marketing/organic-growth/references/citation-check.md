@@ -41,7 +41,7 @@ The sources cited say where to act: owned (fix the page), editorial (earn covera
 
 Log each wrong claim: the sentence, engine, prompt and date; verdict (accurate but incomplete, ambiguous, stale, false, subjective, unverifiable); severity (critical for price, availability, compatibility and safety); likely source; and the page that should state the truth.
 
-**Fix the source first**: the owning page, plainly and with a date, then the profiles. Ask third parties only for factual corrections, with evidence, never for removing fair criticism. Retest the same prompts after 4-8 weeks, and never promise that the answer will change.
+**Fix the source first**: the owning page, plainly and with a date, then the profiles. Ask third parties only to correct a false fact, with evidence, or to add another true one; never to remove fair criticism. Retest the same prompts after 4-8 weeks, and never promise that the answer will change.
 
 Off limits: fabricated corrections, editing your own Wikipedia entry and seeded forum posts.
 

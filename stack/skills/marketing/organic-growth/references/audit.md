@@ -10,7 +10,7 @@ Read the generated HTML as well as the source: a page can be right in the reposi
 - **Coverage matrix.** Count pages per family and locale in a table. A zero is a question, not yet a priority.
 - **Reach.** Inbound links from outside the family, the hub, the sitemap, `llms.txt`. A page nobody links to gets no traffic, whatever its quality.
 - **Crawlers.** Blocking search crawlers (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `meta-webindexer`) while asking to be cited is a contradiction; blocking training crawlers (`GPTBot`, `ClaudeBot`) is a separate opt-out. A WAF or CDN can block what `robots.txt` allows, so check both.
-- **The entity off the site.** LinkedIn, Google Business Profile, directories, review and partner pages state the same segment, category and proposition as the About page. Empty fields read as unknown and old claims get quoted as current. After a repositioning, change the profiles first and the site second. If assistants repeat a "con", publish the real number or process on the page that owns it; ask the publisher for a correction, never for removal.
+- **The entity off the site.** LinkedIn, Google Business Profile, directories, review and partner pages state the same segment, category and proposition as the About page. Empty fields read as unknown and old claims get quoted as current. After a repositioning, change the profiles first and the site second. If assistants repeat a "con" from an aggregator, publish the real number or process on the page that owns it. If the con is false, ask the publisher for a correction with evidence; if it is true, ask them to add another that is also true, never to remove it.
 
 ### Fact families
 

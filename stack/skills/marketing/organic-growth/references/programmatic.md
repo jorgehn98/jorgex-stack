@@ -35,4 +35,4 @@ A hub is the minimum, not distribution: link from existing pages with matching i
 4. After one full window indexed, for example 28 days, read Search Console per family.
 5. Expand the pattern of the pages that passed; handle the others one by one.
 
-No impressions a full window after indexing, on pages linked from outside the family, means that the intent or the page is wrong, or that the domain lacks authority. More pages fix neither: stop expanding. Removal needs the user's decision and a redirect wherever an equivalent exists. Record the outcome, failures included.
+No impressions a full window after indexing, on pages linked from outside the family, means that the intent or the page is wrong, or that the domain lacks authority. More pages fix neither: stop expanding. Propose consolidating or removing only when the evidence points to intent or page quality, not to missing domain authority. Removal needs the user's decision and a redirect wherever an equivalent exists. Record the outcome, failures included.

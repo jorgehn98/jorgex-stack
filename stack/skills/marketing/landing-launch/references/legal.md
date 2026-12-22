@@ -24,10 +24,10 @@ The rule that matters is usually that of the place where the **users** live, not
 |---|---|
 | Privacy policy, plus a short notice next to the form | Any personal data collected |
 | Owner details (legal notice, imprint) | Economic activity; content depends on the country |
-| Cookie policy and banner | Storage that is not strictly necessary: required in EU/UK, depends on the state in the US, no binding cookie rule found in the LatAm countries checked |
+| Cookie policy and banner | Storage that is not strictly necessary: required in EU/UK; depends on the state in the US. In Mexico, Argentina, Colombia, Chile and Peru no specific binding cookie rule was found (to confirm); in Brazil the ANPD publishes an indicative [cookie guide](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf) (reject button, nothing pre-checked). In all of them, a banner by default if non-essential tags load |
 | Separate marketing consent and unsubscribe | Any commercial email |
 | Terms of sale and withdrawal | Only if the site sells (that pure lead capture stays out is an interpretation: confirm) |
-| Accessibility statement or duties | E-commerce to consumers in the EU, with exemptions; litigation risk in the US |
+| Accessibility statement or duties | E-commerce to consumers in the EU, with exemptions (that pure lead capture stays out is an interpretation: confirm); litigation risk in the US |
 | Notice at collection and opt-out link | CCPA or state thresholds met |
 
 Whatever the market: testimonials and results real, with material connections disclosed; rights exercisable through a visible channel; unsubscribe in every commercial email; a processor contract with hosting, email, CRM, analytics and form providers, with the transfer mechanism checked; and a basic record of processing plus a procedure for rights requests and breaches, whose formal duty depends on size and country.
@@ -53,7 +53,7 @@ Whatever the market: testimonials and results real, with material connections di
 - Audience measurement can be exempt from consent only under strict conditions (AEPD and CNIL guides). No authority certifies tools and it depends on the configuration; the CNIL publishes one for Matomo. Even when exempt, disclose it.
 - The EU online dispute resolution platform was abolished (Regulation (EU) 2024/3228): do not link it. Complaint forms depend on each Spanish region.
 - Transfers to the US: check the provider's Data Privacy Framework certification or standard clauses, and the framework's current status.
-- Accessibility duties for consumer e-commerce: Ley 11/2023, with a microenterprise exemption for services.
+- Accessibility duties for consumer e-commerce: Ley 11/2023, with a microenterprise exemption for services. That pure lead capture falls outside it is an interpretation: confirm.
 
 **United Kingdom**
 - PECR soft opt-in covers only existing customers and similar products; a signup without a purchase does not trigger it.
