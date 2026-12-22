@@ -6,6 +6,7 @@
 - Investigate facts yourself; ask only for decisions that change the result, its scope or its risk.
 - Prefer the simplest solution that works. Load `lean-code` before significant code decisions and `diagnose` for failures.
 - New projects use Screaming Architecture by default: organize by domain before technical type. Respect a consistent existing architecture unless a migration is requested.
+- Before changing an interface, read `DESIGN.md` if it exists and reuse its tokens and components.
 - Read the project guide that its `AGENTS.md` points to for an area before changing it, before diagnosing its CI or infrastructure, and before advising another session about them; cite the file and line that advice relies on.
 
 ## Skills and delegation
