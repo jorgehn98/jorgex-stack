@@ -34,14 +34,16 @@ If photos are missing, solve it here: propose generating them, illustrating, lic
 
 ## 4. Build and look
 
-Build the chosen direction completely, not only its opening. Then look at the real result: on desktop and phone for a page, played whole for a video, at its final size for a graphic. Fix what fails before showing it, and say what you could not check.
+Build the chosen direction completely, not only its opening. Choosing it also approves the means it needs: use whatever fits best, including free libraries installed in the project and material licensed for commercial use, with its credits noted. Do not flatten the idea to avoid a dependency.
+
+Then look at the real result: on desktop and phone for a page, played whole for a video, at its final size for a graphic. Fix what fails before showing it, and say what you could not check.
 
 Show it and ask for changes. Adjust what they ask for without reopening what they already approved.
 
 ## Limits
 
 - Do not invent customers, figures, reviews or logos. Mark any sample content and list what the user must confirm.
-- Spending, installing, uploading, publishing, and cloning a voice, a likeness or someone else's site each need explicit permission. A connected account is not permission.
+- Spending, creating accounts, installing on the system, uploading, publishing, and cloning a voice, a likeness or someone else's site each need explicit permission. A connected account is not permission.
 - On an existing conversion page, do not change the message, offer or proof without permission.
 - The existing brand and design system win over your taste. Propose a departure; do not make one silently.
 
