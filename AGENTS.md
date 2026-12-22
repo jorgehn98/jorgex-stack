@@ -23,7 +23,7 @@ Repositorio público con skills portables, unas instrucciones globales y la conf
 - El flujo de desarrollo tiene una sola fuente: [orchestrator](stack/skills/engineering/orchestrator/SKILL.md).
 - Los bugs y mejoras sin desarrollar van a issues de GitHub. `work/` es local y está fuera de git: lo pequeño en `work/README.md` y lo grande en `work/{nombre}/` (PRD, plan y tasks), con el número de su issue en la cabecera. Se borra al terminar.
 - El trabajo no trivial va en un worktree dentro de `worktrees/`. El clon principal se queda en `main`, porque las instalaciones enlazadas leen de él.
-- Commit y push, según el encargo; merge, solo por orden explícita. La PR sigue en borrador mientras cambia y pasa a Ready tras implementar, verificar y revisar, con los checks requeridos en verde sobre el SHA candidato.
+- Commit y push, según el encargo; merge, solo por orden explícita. La PR sigue en borrador mientras cambia y pasa a Ready tras implementar, verificar y revisar. Antes de integrar, los checks requeridos deben estar en verde sobre el SHA candidato.
 - Código, skills, instrucciones globales y `README.md` en inglés; el resto de la documentación y la comunicación, en español.
 
 ## Verificación

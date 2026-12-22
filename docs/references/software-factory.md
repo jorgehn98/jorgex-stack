@@ -1,6 +1,6 @@
 # Software Factory
 
-[`software-factory`](../../stack/skills/engineering/software-factory/SKILL.md) lleva una idea o un issue hasta un resultado terminado con la mínima intervención humana. Está oculta del catálogo y solo la inicia el usuario. No define otro flujo: la ejecución es la del [orchestrator](../../stack/skills/engineering/orchestrator/SKILL.md). Aquí queda el porqué de sus límites.
+[`software-factory`](../../stack/skills/engineering/software-factory/SKILL.md) lleva una idea o un issue hasta un resultado terminado con la mínima intervención humana. Está oculta del catálogo y solo la inicia el usuario, a mano, con `@software-factory`. No define otro flujo: la ejecución es la del [orchestrator](../../stack/skills/engineering/orchestrator/SKILL.md). Aquí queda el porqué de sus límites.
 
 ## Decisiones
 

@@ -2,7 +2,7 @@
 
 Los roles de trabajo son tres skills, no agentes: `implementer` escribe código, `reviewer` revisa y `analyst` investiga una pregunta concreta. Quien delega lanza el subagente `general` de OpenCode y le dice qué skill cargar.
 
-Están ocultas del catálogo (`opencode/autoinvoke: false`) para no ocupar contexto ni activarse solas. Siguen registradas y se cargan por su ID exacto, así que hay que nombrarlas al delegar: el subagente no las descubre por su cuenta. Las propuestas de simplificación no tienen rol propio; las cubre `lean-code`.
+Están ocultas del catálogo (`opencode/autoinvoke: false`) para no ocupar contexto ni activarse solas. Siguen registradas, pero el subagente no las descubre por su cuenta: el encargo debe decir «carga la skill `<id>` con la herramienta `skill`», con el ID exacto. En una prueba con tres modelos, uno barato no la cargó cuando solo se le dijo «haz caso a la skill X». Las propuestas de simplificación no tienen rol propio; las cubre `lean-code`.
 
 ## Escalera
 

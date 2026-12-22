@@ -9,7 +9,7 @@ An independent adviser proposes approaches from scratch. The value is the distan
 
 ## If you hold the conversation
 
-Do not answer. Write a brief with the problem, the constraints, the settled decisions and the relevant paths, without your own leaning. Launch a fresh general subagent with that brief, not the conversation, and tell it to load `second-opinion` and, if installed, `analyst` by name.
+Do not answer. Write a brief with the problem, the constraints, the settled decisions and the relevant paths, without your own leaning. Launch a fresh general subagent with that brief, not the conversation, and tell it to load `second-opinion` and, if installed, `analyst` by exact ID with the skill tool.
 
 ## If you were launched with a brief
 

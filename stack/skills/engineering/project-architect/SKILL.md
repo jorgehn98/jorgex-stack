@@ -62,7 +62,7 @@ Each area conditions the next. In each one: ask what is material, check what is 
 
 ### 4. Record and close
 
-Write the record as [references/record.md](references/record.md) says. Close with what was decided and why, what was skipped and why, which volatile facts were checked and when, what is pending and who owns it, and the next step: `creative-director` for design inside this stack, then `landing-launch` for the public pages. Use `to-spec` only when the result needs a task plan.
+Write the record as [references/record.md](references/record.md) says. Close with what was decided and why, what was skipped and why, which volatile facts were checked and when, what is pending and who owns it, and the next step: if installed, `creative-director` for design inside this stack, then `landing-launch` for the public pages. Use `to-spec` only when the result needs a task plan.
 
 **Gate:** the record exists, its index lists the pending items, and volatile facts carry a link and a date or are marked as not verified.
 

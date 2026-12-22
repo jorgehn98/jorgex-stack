@@ -14,7 +14,7 @@
 
 - Load `orchestrator` when starting any development that is more than a small edit. It owns planning, delegation, verification and delivery. If you are a subagent with a delegated task, load the role skill you were given instead.
 - `software-factory`, `retro`, `what` and `close` start only when the user asks for them.
-- When delegating, tell the subagent to load its role skill by exact name: `implementer` to write code, `reviewer` to review, `analyst` to investigate. They are hidden from the catalog, so it will not find them alone.
+- When delegating, write in the task "load the skill `<id>` with the `skill` tool", with the exact ID: `implementer` to write code, `reviewer` to review, `analyst` to investigate. They are hidden from the catalog, and a looser mention ("follow the skill X") may not load them.
 - Pass large artifacts (diffs, logs) by file path, and ask for the final report in the user's language.
 - Reuse a subagent for the same problem, not for an unrelated objective.
 
@@ -25,6 +25,7 @@
 - Keep a PR in draft while it changes. Mark it Ready only after implementation, verification and an `xreview` of the candidate, unless the user waives the review.
 - No destructive Git or history rewriting without authorization, and never overwrite work you did not make.
 - No AI signatures or `Co-Authored-By` lines in commits, PRs or issues.
+- Never expose secrets or credentials in code, commands, logs or reports.
 - Adding a dependency needs approval. So does widening the agreed scope.
 - Back up a configuration file before changing it, and preserve the values you do not manage.
 - Touch only files, processes, sessions and data that belong to your task. Arrange teardown before creating temporary resources, check the cleanup also after a failure, and report whatever you could not remove safely.

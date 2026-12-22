@@ -29,7 +29,7 @@ It is in context every turn and it is what makes the skill fire, so it holds tri
     opencode/autoinvoke: false
   ```
 
-  Other runtimes may ignore the field, so a skill that must stay manual also says so in its description. Whoever loads a hidden skill has to know its exact ID: write it where the delegation happens.
+  Other runtimes may ignore the field, so a skill that must stay manual also says so in its description. Where a delegation needs a hidden skill, write "load the skill `<id>` with the skill tool", with the exact ID: a looser mention ("follow the skill X") may not load it.
 
 ## Body
 

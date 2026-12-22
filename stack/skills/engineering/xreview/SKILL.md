@@ -19,7 +19,7 @@ A wrong target or base wastes every reviewer.
 
 ## 2. Launch the reviewer
 
-- Launch one general subagent and tell it to load `reviewer` by its exact name; it is hidden from the catalog. Never load it in the agent holding the conversation: that review would not be independent.
+- Launch one general subagent and tell it to load the skill `reviewer`, by that exact ID, with the skill tool; it is hidden from the catalog. Never load it in the agent holding the conversation: that review would not be independent.
 - If you are a subagent and cannot launch others, do not review it yourself. Return one brief per reviewer to the parent (role, models, scope, SHAs, worktree, diff path) and stop.
 - Write the diff to a temporary file outside the repository. Pass its path, the SHAs, the scope, the main risk and the exact `work/{name}` path if there is one, not the conversation. The reviewer only reads.
 - A complexity review is separate: a subagent with `lean-code`, only when the user asks or complexity is the question. Its proposals never block.
@@ -35,7 +35,7 @@ A large or high-risk candidate is reviewed at level N4, by one model from each o
 ## 3. Consolidate
 
 - Check every finding against the code yourself. Reject duplicates and impossible scenarios. A finding several models share is likelier, but one raised by a single model is checked, not dropped.
-- If you cannot settle the premise of a blocking finding from the code at hand, a fresh subagent with `analyst` may check it once. Not for non-blocking findings.
+- If you cannot settle the premise of a blocking finding from the code at hand, a fresh subagent, told to load `analyst` the same way, may check it once. Not for non-blocking findings.
 - Order fixes for real blockers within scope from the existing writer; ask before expanding it. Suggestions stay optional: zero observations is not the goal.
 
 ## 4. After fixes

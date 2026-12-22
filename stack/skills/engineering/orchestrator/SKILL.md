@@ -25,7 +25,7 @@ Own the result: size the work, decide, delegate what pays off, verify it running
 
 ## Delegate
 
-Work directly when a handoff adds little. Otherwise launch the runtime's general subagent (`general` in OpenCode), not a read-only explorer, which may be unable to load skills, and name the role skill by its exact ID. `implementer`, `analyst` and `reviewer` are hidden from the catalog, so a child that is not told the name will not find them.
+Work directly when a handoff adds little. Otherwise launch the runtime's general subagent (`general` in OpenCode), not a read-only explorer, which may be unable to load skills, and tell it to load the role skill by its exact ID with the skill tool. `implementer`, `analyst` and `reviewer` are hidden from the catalog: a child that is not told the ID will not find them, and a looser mention ("follow the skill X") may not load them.
 
 | Skill | Use it for | Level |
 |---|---|---|
