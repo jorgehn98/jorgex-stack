@@ -1,8 +1,8 @@
 # Visual Director — dossier de investigación
 
-Investigación que sustenta la skill **Visual Director**, cuya fuente vive en [`stack/skills/visual-director/`](../../../stack/skills/visual-director/README.md). Sirve para decidir mejoras de la skill con evidencia; no es una dependencia de la skill instalada ni un conjunto de instrucciones activas.
+Investigación que sustenta la skill **Creative Director** (antes Visual Director), cuya fuente vive en [`stack/skills/marketing/creative-director/`](../../../stack/skills/marketing/creative-director/SKILL.md). Sirve para decidir mejoras de la skill con evidencia; no es una dependencia de la skill instalada ni un conjunto de instrucciones activas.
 
-La versión, el estado y los resultados de evaluación de la skill viven en su propio README, no aquí.
+Este dossier no lleva la versión ni el estado de la skill: el historial está en Git.
 
 ## Cómo leerlo
 
@@ -17,18 +17,17 @@ Para mejorar una referencia de la skill, empieza por los capítulos que la suste
 
 | Referencia de la skill | Capítulos |
 | --- | --- |
-| `SKILL.md` (fases, rutas, fronteras) | [00](00-encargo-y-arquitectura.md), [04](04-conversacion-autonomia-y-revision.md) |
-| `discovery.md`, `visual-direction.md` | [04](04-conversacion-autonomia-y-revision.md), [10](10-criterio-artistico-y-taste.md), [19](19-direccion-creativa-prototipos-y-critica.md), [23](23-impeccable-extraccion-2026-11.md) |
-| `design-system.md`, `design-record.md` | [09](09-brand-kit-evolutivo.md), [15](15-marca-portable-y-grafica-fija.md) |
-| `frontend-routing.md` | [03](03-web-narrativa-cro-y-motion.md), [17](17-casos-web-narrativos-y-cro.md), [21](21-web-interfaces-estados-y-experiencia.md) |
-| `video-routing.md` | [01](01-video-metodos-y-pipelines.md), [02](02-video-herramientas-y-evidencia.md), [08](08-edicion-y-transcripcion.md), [13](13-edicion-multimodal-y-flujos-reales.md), [16](16-acabado-audiovisual-y-entrega-editable.md) |
-| `graphic-routing.md` | [15](15-marca-portable-y-grafica-fija.md), [22](22-grafica-composicion-y-assets.md) |
-| `motion-graphics.md` | [01](01-video-metodos-y-pipelines.md), [03](03-web-narrativa-cro-y-motion.md), [14](14-remotion-hyperframes-transcripcion-y-limites.md) |
-| `3d-shaders.md` | [01](01-video-metodos-y-pipelines.md), [06](06-clodyssey-aprendizajes.md), [20](20-generacion-controlada-y-referencias.md) |
-| `generative-media.md` | [02](02-video-herramientas-y-evidencia.md), [20](20-generacion-controlada-y-referencias.md) |
-| `audio.md` | [08](08-edicion-y-transcripcion.md), [12](12-transcripcion-precision-y-silencios.md), [16](16-acabado-audiovisual-y-entrega-editable.md) |
-| `opendesign.md`, `official-docs.md` | [05](05-herramientas-y-conectores.md), [11](11-skills-externas-aportes-y-limites.md) |
-| `quality-bar.md`, `evals/` | [07](07-validacion-y-decisiones-pendientes.md), [10](10-criterio-artistico-y-taste.md), [19](19-direccion-creativa-prototipos-y-critica.md), [23](23-impeccable-extraccion-2026-11.md) |
+| `SKILL.md` (lecturas obligatorias, fases, fronteras) | [00](00-encargo-y-arquitectura.md), [04](04-conversacion-autonomia-y-revision.md), [05](05-herramientas-y-conectores.md) |
+| `direction.md`, `composition-families.md` | [10](10-criterio-artistico-y-taste.md), [19](19-direccion-creativa-prototipos-y-critica.md), [23](23-impeccable-extraccion-2026-11.md), [24](24-cifras-de-estudios.md) |
+| `system.md` | [01](01-video-metodos-y-pipelines.md), [03](03-web-narrativa-cro-y-motion.md), [09](09-brand-kit-evolutivo.md), [14](14-remotion-hyperframes-transcripcion-y-limites.md), [15](15-marca-portable-y-grafica-fija.md), [24](24-cifras-de-estudios.md) |
+| `web.md` | [03](03-web-narrativa-cro-y-motion.md), [17](17-casos-web-narrativos-y-cro.md), [21](21-web-interfaces-estados-y-experiencia.md), [24](24-cifras-de-estudios.md) |
+| `product-ui.md` | [21](21-web-interfaces-estados-y-experiencia.md), [24](24-cifras-de-estudios.md) |
+| `imagery.md` (incluye generación) | [02](02-video-herramientas-y-evidencia.md), [20](20-generacion-controlada-y-referencias.md), [22](22-grafica-composicion-y-assets.md), [24](24-cifras-de-estudios.md) |
+| `video.md` (incluye edición y audio) | [01](01-video-metodos-y-pipelines.md), [02](02-video-herramientas-y-evidencia.md), [06](06-clodyssey-aprendizajes.md), [08](08-edicion-y-transcripcion.md), [12](12-transcripcion-precision-y-silencios.md), [13](13-edicion-multimodal-y-flujos-reales.md), [14](14-remotion-hyperframes-transcripcion-y-limites.md), [16](16-acabado-audiovisual-y-entrega-editable.md) |
+| `explanatory-figures.md` | [22](22-grafica-composicion-y-assets.md), [24](24-cifras-de-estudios.md) |
+| `review.md` | [07](07-validacion-y-decisiones-pendientes.md), [10](10-criterio-artistico-y-taste.md), [15](15-marca-portable-y-grafica-fija.md), [19](19-direccion-creativa-prototipos-y-critica.md), [22](22-grafica-composicion-y-assets.md), [23](23-impeccable-extraccion-2026-11.md) |
+
+Los capítulos nombran a veces las referencias anteriores a la reorganización de diciembre de 2026 (`good-design.md`, `quality-bar.md`, `video-routing.md`…); son historia y no se reescriben.
 
 ## Capítulos
 
@@ -44,6 +43,7 @@ Para mejorar una referencia de la skill, empieza por los capítulos que la suste
 - [10 — Criterio artístico](10-criterio-artistico-y-taste.md): ocho principios comunes atribuidos, sin prohibiciones ni cuotas; evaluación artística y funcional.
 - [19 — Dirección creativa, prototipos y crítica](19-direccion-creativa-prototipos-y-critica.md): método de dirección, prototipo como pregunta y crítica por lentes separadas.
 - [23 — Impeccable v4.8.0, extracción conductual](23-impeccable-extraccion-2026-11.md): los tres frenos contra el promedio, qué se adoptó y qué se rechazó en la lectura de noviembre.
+- [24 — Cifras de los estudios de galerías y pantallas](24-cifras-de-estudios.md): los datos que salieron de la skill, con sus límites.
 - [09 — Brand kit evolutivo](09-brand-kit-evolutivo.md): un dueño por dato, provisional frente a canónico, versionado y reutilización.
 - [05 — Herramientas y conectores](05-herramientas-y-conectores.md): cómo se introduce una herramienta externa, revisión local previa y qué no autoriza instalar o conectar.
 - [11 — Skills externas](11-skills-externas-aportes-y-limites.md): cuatro repositorios y cuatro fuentes profesionales, con qué adoptar, adaptar y rechazar.

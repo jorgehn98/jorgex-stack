@@ -2,7 +2,7 @@
 
 ## Surface map
 
-Start the map from this list, keep the surfaces the brand uses or may use (including channels not used yet if the user wants them ready), and add any the brand has that are missing. Each surface gets a state and, when closed, a sheet.
+Start the map from this list, keep the surfaces the brand uses or may use, and add any that are missing. Each surface gets a state and, when closed, a sheet.
 
 - Post image
 - Image carousel
@@ -55,18 +55,18 @@ Write exact values, not adjectives. State what is not done as clearly as what is
 
 ## What each surface must decide
 
-Besides the common sections:
+Besides the common sections of the sheet:
 
 | Surface | Also decide |
 | --- | --- |
-| Post image | Whether they carry a headline or are just the photo; types of post (quote, photo, announcement, figure) and a layout for each; what text goes on the image and what goes in the caption. |
-| Image carousel | Range of slides; slide types and order (cover, content, card, closing); role of the mascot or person; text over photo (overlay opacity, minimum contrast). |
-| Video or mixed carousel | Which slides are video; duration and amount of movement per slide; the shared audio track (some platforms use one track for the whole carousel); a static cover; consistency with the image carousel. |
-| Story | Natural or produced, and who posts it; its own safe area (top and bottom bars); stickers and links; duration; whether it derives from a reel or a carousel. |
-| Vertical short video | Narrative structure and hook; pace of shot changes; whether graphics overlay the footage or take the full screen; spoken or not (as settled in the framing, refined here); voices; music and mix; captions or bubbles; motion; opening and closing; duration; differences between platforms and whether one file serves all. |
-| Horizontal video and YouTube | Types of video; pace compared with the short format; where the person goes while graphics fill the screen; editing of recorded footage (cuts, zooms, B-roll, colour); brand frame or lower thirds; chapters; end screen; captions; music; intro and outro. |
-| YouTube thumbnail | Share of the frame for the person or character; number of words (two to four is a common hook); contrast; the corner left free for the duration badge; relation to the blog cover. Loudness comes from size, contrast and expression, not from banned colours or urgency. |
-| Blog cover | Formats and sizes (including web formats); background bank; layouts and their rotation; what AI generates and what code composes (headlines and accents outside the AI). |
+| Post image | Headline or just the photo; types of post (quote, photo, announcement, figure) and a layout for each; what goes on the image and what in the caption. |
+| Image carousel | Range of slides; slide types and order; role of the mascot or person; text over photo (overlay opacity, minimum contrast). |
+| Video or mixed carousel | Which slides are video and how much they move; the shared audio track (some platforms use one for the whole carousel); a static cover; consistency with the image carousel. |
+| Story | Natural or produced, and who posts it; its own safe area (top and bottom bars); stickers and links; whether it derives from a reel or a carousel. |
+| Vertical short video | Structure and hook; pace of shot changes; graphics over the footage or full screen; spoken or not; captions or bubbles; opening and closing; whether one file serves all platforms. |
+| Horizontal video and YouTube | Types of video; pace compared with the short format; where the person goes while graphics fill the screen; lower thirds, chapters and end screen. |
+| YouTube thumbnail | Share of the frame for the person or character; number of words (two to four is a common hook); the corner left free for the duration badge; relation to the blog cover. Loudness comes from size, contrast and expression, not from banned colours or urgency. |
+| Blog cover | Formats and sizes (including web formats); background bank; layouts and their rotation; headlines and accents composed in code, outside the AI. |
 | Reel cover | Framing inside the profile-grid crop; title legible at thumbnail size; relation to the video frames (the first frame rarely works). |
 
 ## Checks by surface

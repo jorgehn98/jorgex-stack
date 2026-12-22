@@ -4,22 +4,20 @@ What every surface inherits. Write it in `foundations.md` with exact values, one
 
 ## Visual
 
-- **Main style and families.** The visual language and how surfaces group into families (for example editorial, illustrated, product, brand video), with an explicit yes on the grouping. Say where the main style does not apply and what those pieces use instead, and that two styles are not mixed in one piece unless the user asks.
-- **Palette by role**: what each colour means and where it is forbidden. Link to the identity owner for the values.
-- **Typography by role**: headline, text, interface, figures, captions. Test accented capitals and diacritics in every template.
+- **Main style and families.** How surfaces group into families (editorial, illustrated, product, brand video), with an explicit yes on the grouping. Say where the main style does not apply, what those pieces use instead, and that two styles are not mixed in one piece unless the user asks.
+- **Palette and typography by role**: what each colour means and where it is forbidden; faces for headline, text, interface, figures and captions. Link to the identity owner for the values. Test accented capitals and diacritics in every template.
 - **Grid and scale**: a base canvas per aspect ratio and an integer scale, so the style is identical in every format instead of rescaled.
 - **Logo**: position and size, measured from the real file.
-- **Characters or the person**: states, cropping, outfits, canonical facts and a **canonical reference**. Always generate from the canonical reference, never from a previous piece: chaining references degrades the character. For a personal brand, also approved photos, framings and whether AI images of the person are allowed. A reusable character gets its own sheet: [characters](characters.md).
+- **Characters or the person**: outfits, framings, canonical facts and a **canonical reference**. Always generate from the canonical reference, never from a previous piece: chaining references degrades the character. For a real person, also which photos are approved and whether AI images of them are allowed. A reusable character gets its own sheet: [characters](characters.md).
 - **How the subject is shown**: real screenshots or rebuilt, literal texts, illustrative figures labelled as such.
 - **Limits of tone**: what the brand never does visually.
 
 ## Video grammar
 
-- **Layers**: footage, brand graphics, captions, motion, and what each may do.
-- **Editing recorded footage**: silence cuts, rhythm, B-roll, zooms, colour, target duration per format. For a personal brand this is the central decision.
-- **Motion graphics**: amount of movement, transitions, text entrances, the moments that earn emphasis.
-- **Captions**: always or not, style, minimum size measured on a phone; every voiced line readable without sound.
-- **Openings and closings**: the hook in the first seconds, intro, outro, end screens.
+- **Editing recorded footage**: silence cuts, rhythm, B-roll, zooms, colour, duration per format. For a personal brand this is the central decision.
+- **Layers and motion**: what footage, graphics, captions and motion may each do, how much movement, and which moments earn emphasis.
+- **Text for the voice**: every voiced line is readable without sound. What the brand decides is how (captions, bubbles or on-screen text), in what style and at what minimum size, measured on a phone.
+- **Openings and closings**: hook, intro, outro, end screens.
 - **Technical export** per platform, built into the template so it is not rediscovered.
 
 ## Recording
@@ -29,10 +27,9 @@ Only what the style needs from the camera: light, framing, background, wardrobe,
 ## Sound
 
 - **Spoken or not** per type of piece: a script written for silent text sounds robotic once voiced.
-- **Voice casting** per role: the user's recorded voice, a clone (explicit permission, recorded) or a catalogue voice, with provider, voice id and parameters. Test a voice on two or three sentences before any piece uses it.
-- **Voice direction**: parameters recorded as a standing rule and checked in each request before spending.
-- **Musical character**: the emotion the music carries, not only tempo or genre; listen before choosing. Sources and licences allowed.
-- **Mix**: levels, ducking under voice, loudness per platform. Sound effects that belong to the brand.
+- **Voice casting** per role: the user's recorded voice, a clone (explicit permission, recorded) or a catalogue voice, with provider, voice id and parameters, checked in each request before spending. Test a voice on two or three sentences before any piece uses it.
+- **Musical character**: the emotion the music carries, not only tempo or genre. Sources and licences allowed.
+- **Mix**: levels, ducking under voice, loudness per platform, and the sound effects that belong to the brand.
 - **Rotation and cost**: how often a track may repeat, the music log, cost per piece and its cap.
 
 Present voices as the same line in every candidate, and music as one recommended track plus one alternative.
