@@ -1,9 +1,11 @@
 ---
 name: orchestrator
-description: Run development work from request to delivery. Load it at the start of any feature, refactor, migration or fix that is more than a small edit, when resuming planned work, and before delegating code, handling several PRs or merging. Skip it for a small, understood change.
+description: Run development work from request to delivery. Load it at the start of any feature, refactor, migration or fix that is more than a small edit, when resuming planned work, and before delegating code, handling several PRs or merging. Not for a small, understood change or a delegated subagent.
 ---
 
 # Orchestrator
+
+This is for the agent that holds the conversation with the user. If you were launched as a subagent with a bounded task, do that task with the role you were given and do not coordinate.
 
 Own the result: size the work, decide, delegate what pays off, verify it running and deliver it. Do not end at an analysis or a plan when implementation was approved.
 
@@ -23,18 +25,19 @@ Own the result: size the work, decide, delegate what pays off, verify it running
 
 ## Delegate
 
-Work directly when a handoff adds little. Otherwise launch the runtime's general subagent (`general` in OpenCode), not a read-only explorer, which may be unable to load skills, and name the role skill by its exact ID. The roles are hidden from the catalog, so a child that is not told the name will not find them.
+Work directly when a handoff adds little. Otherwise launch the runtime's general subagent (`general` in OpenCode), not a read-only explorer, which may be unable to load skills, and name the role skill by its exact ID. `implementer`, `analyst` and `reviewer` are hidden from the catalog, so a child that is not told the name will not find them.
 
 | Skill | Use it for | Level |
 |---|---|---|
 | `implementer` | A bounded change with its tests and local docs | N3 |
 | `analyst` | One concrete question about the code before deciding | N2 |
 | `reviewer` | Review of a candidate, launched through `xreview` | N3, or N4 as `xreview` defines |
+| `lean-code` | A complexity review, proposals only | N2 |
 
 - **Levels:** N1 mechanical, N2 standard, N3 high, N4 maximum; delegated work without a role is N1. Take model and effort from the ladder in the user's global instructions, and never guess a model ID or effort name. Without a ladder the child inherits your model; say so once. When a level joins several models with `+`, use the first; the rest are for the cross-model review in `xreview`.
 - Give the child the outcome, files, closed decisions, expected verification and task path, not the conversation. Children do not subdelegate.
 - **One writer per worktree**, and that worktree is its only write root. Writers run in parallel only on different files. A writer owns its code and its tests. When it finishes, check that the main checkout is still clean.
-- **Readers** (`analyst`, `reviewer`) do not edit or run Git or a shell. Write the diff and any history they need to a temporary file outside the repository and pass its path and the SHAs. That is an instruction, not a boundary: run `git status` after each one returns.
+- **Readers** (`analyst`, `reviewer`, and `lean-code` when it reviews) do not edit or run Git or a shell. Write the diff and any history they need to a temporary file outside the repository and pass its path and the SHAs. That is an instruction, not a boundary: run `git status` after each one returns.
 - Reuse a worker for the same problem and start fresh for another. If one returns blocked or partial, keep what is safe and answer the question; do not restart an active writer.
 - On costly work, ask for an early observable result. If calls keep failing, change the scope, the tool or the hypothesis instead of repeating them.
 
