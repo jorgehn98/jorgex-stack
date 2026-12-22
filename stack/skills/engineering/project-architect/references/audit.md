@@ -15,7 +15,7 @@ Input: repository, configuration, hosting and plan, and the existing record. Wal
 - A shared cache serving personalized responses.
 - Customer or critical data without a copy outside the failure domain, or whose backups were never restored.
 - Non-production environments pointing at production personal data.
-- Access or money granted from the browser redirect or from unverified webhooks; card data stored or passing through the own server.
+- Access or money granted from the browser redirect, or from webhooks that do not verify the signature, deduplicate or act idempotently; card data stored or passing through the own server.
 - A language, framework or engine version without security fixes.
 - A plan whose terms forbid the commercial use it is put to, when the provider can disable the project.
 - Public content with an SEO goal that is invisible without JavaScript; a platform that cannot cover a hard requirement.
@@ -28,7 +28,7 @@ Input: repository, configuration, hosting and plan, and the existing record. Wal
 - Other data without an external copy or a tested restore; destructive migrations without a prior backup; a free plan holding data that cannot be lost.
 - No data map or retention; sensitive data copied to cache, search, analytics or logs.
 - User key that is the email or a provider's `sub`; hashes without algorithm and parameters; tokens in web storage; a JWT session that is neither short-lived nor revocable.
-- Webhooks that do not verify, deduplicate or tolerate retries; a WebSocket that does not authenticate or check `Origin`; email without SPF, DKIM and DMARC.
+- Other webhooks that do not verify, deduplicate or tolerate retries; a WebSocket that does not authenticate or check `Origin`; email without SPF, DKIM and DMARC.
 - Pay-per-use services, AI included, without a spend limit; critical services without a tested exit.
 - Deploys outside the pipeline, broad CI tokens, no tested rollback, no MFA on infrastructure accounts.
 - Domain owned by a third party or without auto-renewal; no external probe or certificate alert; a VPS without a named operator.

@@ -56,7 +56,11 @@ The brief and the record always apply. A light area is one question and one line
 
 ### 3. Areas, in order
 
-Type and architecture, language and framework, data, identity and services, hosting, security and cost. Each conditions the next. In each one: ask what is material, check what is verifiable, decide, write the decision and meet the area's gate before moving on. Make small, clear decisions directly.
+Type and architecture, language and framework, data, identity and services, hosting, security and cost. Before the first one, save the brief with its triage in `00-brief.md` (path in [references/record.md](references/record.md)), so an interrupted session does not lose it.
+
+**Gate:** `00-brief.md` is saved, triage included.
+
+Each area conditions the next. In each one: ask what is material, check what is verifiable, decide, write the decision and meet the area's gate before moving on. Make small, clear decisions directly.
 
 ### 4. Record and close
 
