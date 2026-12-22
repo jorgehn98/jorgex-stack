@@ -1,8 +1,6 @@
-# Verificación proporcional
+# Verificación
 
-Implementer posee producción y pruebas. La política de testing y TDD está en [su skill](../../stack/skills/engineering/implementer/SKILL.md): escoger el riesgo real, la protección existente y el seam más cercano; no hacer suites ni snapshots de prosa por ceremonia ni una cadena fija tester/implementer.
-
-## Comandos del repo
+La política de pruebas está en la skill [implementer](../../stack/skills/engineering/implementer/SKILL.md). Este repositorio no tiene código de producto: los tests leen directamente las skills y `skills.sh.json`, sin build ni typecheck.
 
 ```text
 pnpm install --frozen-lockfile
@@ -10,19 +8,11 @@ pnpm exec vitest run tests/<archivo>.test.ts
 pnpm test
 ```
 
-Vitest ejecuta los tests directamente con el directorio `tests/`; no hay build ni typecheck del producto. `package.json` solo declara `vitest` como dependencia de desarrollo y el script `test`.
-
 ## Qué protegen los tests
 
-- `tests/skills-sh.test.ts`: toda skill de `stack/skills/<categoría>/` aparece en su grupo de `skills.sh.json`, sin nombres inexistentes, y `paths` apunta a una carpeta real.
-- `tests/manual-skills.test.ts`: `software-factory` conserva su invocación manual en el frontmatter.
-- `tests/role-skills.test.ts`: los cuatro roles son skills portables con solo `name` y `description`, y las skills que resuelven modelos en tiempo de ejecución no fijan IDs de modelo.
-- `tests/skill-frontmatter.test.ts`: el YAML de cada `SKILL.md` es válido y la descripción no supera los 1024 caracteres (issue #296), además de los casos de regresión de formato y límite.
+- `tests/skills-sh.test.ts`: cada skill aparece en el grupo de su categoría, sin nombres inexistentes, y `paths` apunta a una carpeta real.
+- `tests/skill-frontmatter.test.ts`: el YAML de cada `SKILL.md` es válido y la descripción no supera los 1024 caracteres (issue #296).
+- `tests/manual-skills.test.ts`: las skills de invocación manual siguen declarándola en su frontmatter.
+- `tests/role-skills.test.ts`: los roles son skills portables y las skills que eligen modelo al ejecutarse no fijan ninguno.
 
-Los tests no importan código de producto: leen directamente `stack/skills/**/SKILL.md` y `skills.sh.json`.
-
-## CI
-
-`Quality gate` ejecuta en cada PR solo `pnpm install --frozen-lockfile` y `pnpm test`. Las actions están fijadas por SHA y el checkout no conserva credenciales. No hay publicación npm ni gates de build o typecheck.
-
-Ver [workflow canónico](../../stack/skills/engineering/orchestrator/SKILL.md) y las reglas locales del [AGENTS.md](../../AGENTS.md).
+El check `Quality gate` ejecuta en cada PR la instalación congelada y `pnpm test`.

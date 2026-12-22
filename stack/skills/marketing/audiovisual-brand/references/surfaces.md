@@ -1,102 +1,60 @@
 # Surfaces
 
-## Surface map
+What to decide for each type of piece, the sheet to record it, and the checks that are easy to miss. Use only the parts the brand needs.
 
-Start the map from this list, keep the surfaces the brand uses or may use (including channels not used yet if the user wants them ready), and add any the brand has that are missing. Each surface gets a state and, when closed, a sheet.
+## Sheet
 
-- Post image
-- Image carousel
-- Video or mixed carousel
-- Story
-- Vertical short video: reel, TikTok, Short
-- Horizontal video and YouTube (tutorial, vlog, talking head, brand video)
-- YouTube thumbnail
-- Blog cover
-- Reel cover
-- Others the brand uses: social banners, ads, live or podcast covers, newsletter headers.
-
-Sibling surfaces derive from each other (thumbnail and blog cover, post image and carousel slide): close one, then adapt the other in a short round instead of starting from zero.
-
-A system that several surfaces share (a character or an illustration system, for example) gets its own line in the map, with state, references and tests, and is closed before the surfaces that use it.
-
-## Sheet template
-
-Every sheet has the same sections in the same order, so any agent reads them the same way:
+Keep it to about a page. Drop the lines that do not apply.
 
 ```markdown
----
-state: testing | closed | legacy
-validated: yes | no
-updated: YYYY-MM-DD
-supersedes: <path in legacy/, if any>
----
 # <Surface>
 
-## Use              what the piece is for and what it is not
-## Format           resolution, aspect ratio, base canvas and scale factor, duration
-## Safe area        measured in px per platform, plus profile-grid and preview crops
-## Composition      allowed layouts, in order of preference
-## Type and colour  roles used here, minimum sizes, colours allowed and banned
-## People and characters  who appears, how, from which canonical reference; for a person,
-                         shot and framing and which parts may use AI voice or image of them
-                         (permission recorded)
-## Text             formula, length, tone, call to action per channel
-## Sound            spoken or not, voice, music character, mix (video surfaces)
-## Editing and motion  rhythm, cuts, effects, captions (video surfaces)
-## Fixed / varies   what never changes and what rotates, with its repeat rule
-## Generation       what AI makes, what code makes, tool and model, expected cost
-## Export           codec, bitrate, file format, naming and delivery path
-## Checklist        yes/no checks before delivery, with the tool that measures each
-## Fallback         what to do if generation fails after two attempts
-## References       approved and rejected examples, one line of why each
+Status: in progress | approved, not yet tried | finished | retired
+Updated: YYYY-MM-DD
+
+- **Purpose:** what the piece is for, and when not to use it
+- **Format:** size, duration, safe areas, file type
+- **Look:** layout, type, colour, imagery, who appears
+- **Text:** length, tone, call to action
+- **Motion and sound:** rhythm, transitions, captions, voice, music
+- **Fixed:** what never changes
+- **Varies:** what changes, the options, and how soon they may repeat
+- **How it is made:** template, code, camera or AI; tool, source files, usual cost
+- **Never:** what the brand does not do here
+- **Check before delivery:** short yes/no list
+- **Examples:** approved and rejected, with one line on why
 ```
 
-Write exact values, not adjectives. State what is not done as clearly as what is. A sheet is sufficient when another agent could produce the first piece from it without asking.
+It is good enough when someone new could make a piece from it without asking.
 
-## What each surface must decide
+## What to decide
 
-Besides the common sections:
-
-| Surface | Also decide |
+| Surface | Decide |
 | --- | --- |
-| Post image | Whether they carry a headline or are just the photo; types of post (quote, photo, announcement, figure) and a layout for each; what text goes on the image and what goes in the caption. |
-| Image carousel | Range of slides; slide types and order (cover, content, card, closing); role of the mascot or person; text over photo (overlay opacity, minimum contrast). |
-| Video or mixed carousel | Which slides are video; duration and amount of movement per slide; the shared audio track (some platforms use one track for the whole carousel); a static cover; consistency with the image carousel. |
-| Story | Natural or produced, and who posts it; its own safe area (top and bottom bars); stickers and links; duration; whether it derives from a reel or a carousel. |
-| Vertical short video | Narrative structure and hook; pace of shot changes; whether graphics overlay the footage or take the full screen; spoken or not (as settled in the framing, refined here); voices; music and mix; captions or bubbles; motion; opening and closing; duration; differences between platforms and whether one file serves all. |
-| Horizontal video and YouTube | Types of video; pace compared with the short format; where the person goes while graphics fill the screen; editing of recorded footage (cuts, zooms, B-roll, colour); brand frame or lower thirds; chapters; end screen; captions; music; intro and outro. |
-| YouTube thumbnail | Share of the frame for the person or character; number of words (two to four is a common hook); contrast; the corner left free for the duration badge; relation to the blog cover. Loudness comes from size, contrast and expression, not from banned colours or urgency. |
-| Blog cover | Formats and sizes (including web formats); background bank; layouts and their rotation; what AI generates and what code composes (headlines and accents outside the AI). |
-| Reel cover | Framing inside the profile-grid crop; title legible at thumbnail size; relation to the video frames (the first frame rarely works). |
+| Post image | Photo alone or with a headline; which types of post exist; what goes on the image and what in the caption |
+| Carousel | Number and types of slide; how the cover opens and the last one closes; whether some slides are video |
+| Story | Natural or produced; who posts it; stickers and links |
+| Reel, short, TikTok | Opening; pace; graphics over the footage or full screen; spoken or not; captions; ending |
+| Long video | Types of video; pace; where the person goes when graphics appear; chapters, end screen |
+| Video or blog cover | Space for the person or object; number of words; background; how it relates to the video or article |
+| Reel cover | Title and framing inside the profile grid crop; the first frame rarely works |
 
-## Checks by surface
+**Recorded footage:** how pauses and mistakes are cut, zooms, extra shots, colour, light, background and microphone. For a personal brand this is often the decision that matters most.
 
-Defaults of craft for the rounds; the brand's sheet overrides them.
+**Voice:** which pieces are spoken, by whom, and the exact voice and settings. Test it on two or three sentences. A script written to be read sounds robotic when spoken.
 
-**Every surface**
+**Music:** the feeling it carries, not only its genre; allowed sources and licences; its level under the voice; how often a track may repeat.
 
-- Each proportion gets its own composition from the same elements; an automatic crop cuts titles and faces.
-- Use the platform's safe-area file as it is. Only what matters (text, face, mouth) must stay inside it.
-- Mark invented data as an example. An approved style does not approve an invented claim.
-- Open every generated image at full size before using it: invented text or logos, hands, room for the title.
+**A recurring character:** where it may appear, and whether it may stand in for the real person (ask, do not assume). Approve one full-body reference first, then expressions and poses as they are needed, and test it moving and speaking before relying on it in video.
 
-**Covers** (reel, thumbnail, carousel, blog)
+## Checks that are easy to miss
 
-- Read the cover alone: it says the topic and what the viewer gains, and the piece delivers it.
-- Check it at full size, in the grid crop and at thumbnail size beside other covers. If the title does not fit, shorten it or change the layout; shrinking the type is not a fix.
-- One protagonist. Keep the head whole or frame a deliberate close-up.
-- Close several composition families and alternate them.
-
-**Carousels**
-
-- Slides 1 and 2 each stand alone, since platforms may show the second as a cover.
-- Review neighbouring slides together for repeated layouts, and test complete carousels, not covers with the same interior.
-- A video slide is complete on its first frame and visibly moves; otherwise make it a still.
-
-**Recorded footage and motion graphics**
-
-- Look for existing raw takes before asking for a new recording. Cut pauses, keep every word.
-- Each piece has its own setting and structure: the same title and centred object on every shot is one template.
-- Captions transcribe the voice literally; a separate headline may carry the hook.
-
-**Image inside another template** (newsletter header, profile banner): open the host template and its owner skill first.
+- Each format gets its own composition; automatic crops cut faces and titles.
+- A cover says its topic on its own at thumbnail size, and the piece delivers it. If the title does not fit, shorten it instead of shrinking the type.
+- Leave the corner of a video cover free for the duration badge.
+- The second slide of a carousel may be shown as its cover: make it stand alone.
+- A video slide is complete on its first frame.
+- Spoken pieces can be followed without sound, and captions match what is said.
+- Accents and special characters exist in the chosen font.
+- Invented data in a sample is marked as an example. Approving a style does not approve a claim.
+- Look at whole carousels and several consecutive pieces, not only covers.

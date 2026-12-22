@@ -1,96 +1,46 @@
 ---
 name: lean-code
-description: Lean / anti-overengineering skill. Use when deciding whether code should exist, when to prefer stdlib or native APIs, and when to simplify recently changed code without changing behavior.
+description: Choose the smallest solution that works, or review code for needless complexity. Use before adding a helper, abstraction, layer or dependency, when simplifying code without changing behavior, and for a complexity review or audit.
 ---
 
 # Lean Code
 
-Use the smallest change that genuinely solves the problem.
-
-## Understand first
-
-Before choosing a rung, read the affected code and understand the touched flow and caller impact. Trace the actual path through inputs, outputs, callers and shared seams; a small diff at the wrong seam is not lean.
+Aim for the smallest change that genuinely solves the problem. Trace the real flow and its callers first: a small diff at the wrong seam is not lean.
 
 ## The ladder
 
-Work top-down. Stop as soon as a step solves it:
+Stop at the first step that solves it:
 
-1. **Do nothing / delete it** if the need is speculative or nothing depends on the code.
-2. **Reuse existing project code** if a helper, component, command or module already solves the same need.
-3. **Use stdlib first** before adding a package or custom helper.
-4. **Use native/platform APIs** before wrapping them in new abstractions.
-5. **Use an already-installed dependency** when it safely covers the case.
-6. **Write the smallest obvious code** only when the previous steps do not fit.
+1. **Delete it or do not build it**, when the need is speculative or nothing depends on the code.
+2. **Reuse** a helper, component or pattern the project already has.
+3. **Standard library or platform API**, without wrapping it.
+4. **A dependency already installed.** A new one needs approval.
+5. **The smallest obvious code.**
 
-## Questions to ask
+## Hold the line
 
-- Does this need new code at all?
-- Is there already a project helper or pattern that does it?
-- Can stdlib or the platform do it directly?
-- Can an existing dependency already cover this safely without adding a new one?
-- Can the same result be expressed with one clear step instead of a new layer?
+- Lean is less complexity and less surface to change, not fewer lines. Dense one-liners and hidden intent are not lean.
+- Stop when a simplification would weaken security or permissions, validation, accessibility, persistence or deletion safety, concurrency protection, a public contract or type, or a test that protects real behavior.
+- Fix a bug once at the shared seam, not with a patch per caller that leaves sibling paths exposed.
+- Judge a design by how hard a real change is: edits forced in unrelated places, or one responsibility spread across modules. Simplify an interface before adding a layer on top of it.
+- Probes, replay scripts and harnesses are temporary: try the project's runner and fixtures first, and arrange their teardown before running them. Keep one only for a named recurring consumer the existing tools cannot serve. What stays is the regression test, not the environment.
+- Record a limit you accept on purpose, with its ceiling and what would reopen it, in one place that already exists (the task, an issue or the backlog).
 
-## Guardrails
+## Reviewing complexity
 
-Lean code does **not** mean weaker code.
+When the assignment is to propose, review or audit, change nothing: whoever writes applies what is approved. As a delegated reader, do not run a shell either. Stay in the diff or scope you were given; an audit states its scope.
 
-For bug fixes, distinguish the reported symptom from root cause. Prefer one fix at the shared seam when appropriate instead of repeating caller-side patches or leaving sibling paths exposed.
+Look in this order:
 
-Reject line-count-only code golf: reduce complexity and change surface, not merely line count. Shorter code that weakens clarity/correctness, hides intent or is fragile is not lean.
+1. **Delete:** what can disappear, move to the standard library or platform, or lose a premature abstraction.
+2. **Reuse:** duplicated flows and needless coupling.
+3. **Clarify:** only after the first two. Deep nesting, long parameter lists, unnamed business numbers, names that drifted.
 
-When accepting a deliberate limit, record its ceiling, revisit trigger and exactly one existing tracking home: the current task, an issue or the project's backlog. Do not create a parallel marker or ledger.
+Not worth a proposal:
 
-Keep explicit code when the change touches:
+- Taste, cosmetics, or a rewrite that only moves the complexity elsewhere.
+- Removing an abstraction that earns its place, or merging separate responsibilities.
+- Anything that needs an unrelated redesign or widens the diff.
+- Bugs, security, test gaps and comments: those are review findings, not simplifications.
 
-- security or permissions
-- validation or sanitisation
-- accessibility
-- data-loss or persistence boundaries
-- public contracts, types, schemas, or APIs
-- tests or regression seams
-
-If simplification weakens any of those, stop.
-
-Do not add a new dependency unless the task explicitly requires it or the project already has approval for that dependency.
-
-## How to use it
-
-### Implementation
-
-Before adding a new helper, wrapper, abstraction, or dependency, run the ladder again.
-Prefer the narrowest change that solves the real need.
-
-### Design friction
-
-- Judge a design by how hard a real change is, not by how it looks.
-- Look for coupling that forces unrelated edits and for one responsibility scattered across modules.
-- Prefer a small interface over a deep module to another layer; simplify the interface before adding one.
-
-### Diagnostic tooling
-
-- Reuse the project's runner, fixtures, helpers and existing diagnostic commands before building a harness.
-- New probes, replay scripts and harnesses are temporary by default, with explicit resource ownership and teardown arranged before execution.
-- Keep tooling only for a concrete recurring need within the approved scope: name its consumer, why the existing harness cannot cover it and who maintains it. Seek approval if keeping it expands the scope.
-- A successful one-off investigation does not justify a permanent command, framework or dependency.
-- Preserve the authoritative regression test and compact reproduction evidence, not the disposable environment.
-- Do not remove meaningful permission, concurrency or deletion protection just to shrink the diff.
-
-### Review / simplification
-
-Use it as a bloat filter: delete, stdlib, native/platform, reuse, or shrink.
-If the code is already minimal and clear, leave it alone.
-
-### Audit
-
-State the scope explicitly (repository or path) and report only; an audit applies nothing. Rank findings as:
-
-- delete
-- stdlib
-- native/platform
-- reuse
-- yagni
-- shrink
-
-Do not propose rewrites that only move complexity around.
-
-List separately what should be deferred because of risk or because it is outside the scope.
+Report each proposal with `file:line`, what changes, the concrete maintenance benefit and any behavior affected, highest value first. List apart what should wait because of risk or scope. "Already sufficient" is a valid result.

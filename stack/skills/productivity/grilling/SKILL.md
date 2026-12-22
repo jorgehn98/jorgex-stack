@@ -1,17 +1,15 @@
 ---
 name: grilling
-description: Clarify an idea, requirement or consequential decision by combining focused questions with evidence. Use when ambiguity changes the intended result, scope or risk.
+description: Interview the user to settle an idea or decision before acting on it.
 ---
 
 # Grilling
 
-- Use the conversation first; do not ask again for settled facts or preferences.
-- Inspect the relevant code, inputs and real constraints before asking technical questions.
-- Distinguish facts you can investigate from product choices only the user can make.
-- Group independent questions that can be answered now; hold dependent questions until their prerequisites are settled.
-- Offer a concrete recommendation with its trade-off. Use the runtime's question tool when available.
-- Challenge contradictions and unsupported assumptions. Do not invent legacy data or exhaust every imaginable branch.
-- For a recurring automation, settle its trigger, its output and where a human intervenes.
-- Stop when the outcome, boundaries and material risks are understood; ordinary implementation preferences are not another interview.
+Ask until the outcome, the limits and the material risks are clear, then stop.
 
-Output: the decisions that matter and the unresolved points that remain. Clarification does not authorize implementation or external effects.
+- Do not ask what the conversation already settled. Investigate facts yourself and ask only what the user has to decide.
+- Ask independent questions together and dependent ones once their premise is settled, each with your recommendation and its trade-off. Use the runtime's question tool when there is one.
+- Challenge contradictions and unsupported assumptions.
+- For a recurring automation, settle its trigger, its output and where a person intervenes.
+
+End with the decisions made and what is still open. This does not authorize implementing anything.

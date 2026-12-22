@@ -1,36 +1,34 @@
 # JorgeX Stack
 
-Repositorio público de skills y configuración de referencia para Claude Code, Codex CLI, OpenCode v2 y Pi oficial. No hay CLI, instalador ni producto TypeScript: `stack/` es el canon que una persona o un agente aplica a mano siguiendo la guía.
-
-## Producto y límites
-
-- **Skills:** veintiséis skills locales en `stack/skills/<categoría>/<skill>`, en cuatro categorías de origen (`engineering`, `productivity`, `marketing`, `agent-tooling`). skills.sh es el único canal de instalación; [`skills.sh.json`](skills.sh.json) describe la agrupación. Los cuatro roles de trabajo son skills que carga el subagente general del runtime, sin agentes propios ni modelos predeterminados. Catálogo: [README](README.md) y [delegación](docs/references/delegation.md).
-- **Configuración de referencia:** `stack/config/<runtime>/` guarda fragmentos nativos de Claude Code, Codex, OpenCode y Pi (incluida la extensión local `compact-tools.ts`); `stack/system-prompt/` guarda los módulos de instrucciones globales (`AGENTS.md`, `browser-use.md`, `writing-style.md` y `browse.md`). Los valores reales se explican en la [guía de configuración](docs/guides/configuration.md).
-- **Guía para agentes:** [`docs/guides/configuration.md`](docs/guides/configuration.md) tiene dos recorridos: máquina limpia y aplicar un cambio en la máquina real. Al aplicar cambios: copia previa, fusión que preserve valores ajenos, bloques con marcadores `<!-- jorgex:<sección> -->`, puente `@` de Claude y enlaces de skills al repo. No se pisan valores existentes que difieran del canon; se reportan.
-- **Sin instalador:** no se añade CLI, script de instalación, menú, operación headless ni actualización de runtimes. Engram, Browse y los paquetes de Pi se instalan con sus comandos oficiales, que la guía lista en orden. Este repo no descarga binarios ni ejecuta setups.
-- **Repo público:** nada de rutas absolutas de usuario, modelos, proveedores, tokens, credenciales ni secciones locales de máquina. Las rutas se escriben con `~` y los ejemplos usan marcadores como `<ruta-del-repo>`. No copiar configuración personal ni secretos desde una máquina real.
-- **Límites que no se prometen:** ninguna configuración es un sandbox universal; los límites de permisos, Codex y Browse están en [`docs/references/runtime-limits.md`](docs/references/runtime-limits.md). No tocar memorias, datos de Engram, vaults ni credenciales. El dossier histórico de la skill (entonces llamada Visual Director) en `docs/research/visual-director/` es investigación propia, no instrucciones activas; no añadir binarios, transcripciones ni rutas personales a los dossiers ni reescribir historia como contrato actual.
-- **Skills ajenas:** no se instalan ni mantienen skills ajenas. Se puede adaptar información de proyectos de código abierto para crear skills propias. Una skill que ya divergió por completo de su origen no lleva `NOTICE` ni referencias a él (decisión de Jorge, 21-dic-2026; hoy solo `creative-director`); las demás conservan el suyo hasta decidirlo.
+Repositorio público con skills portables, unas instrucciones globales y la configuración de referencia de OpenCode v2. No hay CLI, instalador ni producto TypeScript: `stack/` es el canon que se aplica a mano siguiendo la [guía de configuración](docs/guides/configuration.md).
 
 ## Estructura
 
-- `stack/skills/`: las skills, por categoría. No cambiar su contenido salvo lo que exija el test de frontmatter.
-- `stack/config/`: archivos de referencia nativos; los JSON no llevan comentarios y la guía explica los valores no obvios.
-- `stack/system-prompt/`: módulos de instrucciones globales.
-- `docs/guides/configuration.md`: procedimiento para máquina limpia y para aplicar cambios en la máquina real.
-- `docs/references/`: porqué, compatibilidad y límites; solo se conserva lo que sigue aportando.
-- `docs/research/`: dossiers históricos, fuera del alcance de cambios de producto.
-- `tests/`: pruebas de las skills y de `skills.sh.json`, sin importar código de producto.
+- `stack/skills/<categoría>/<skill>`: veintitrés skills en `engineering`, `productivity`, `marketing` y `agent-tooling`. Catálogo en el [README](README.md); para añadir, mover o retirar una, sigue [categorías](docs/references/skill-categories.md).
+- `stack/system-prompt/AGENTS.md`: instrucciones globales, un único archivo pensado para enlazarse tal cual.
+- `stack/config/opencode/`: configuración de referencia. Los JSON no llevan comentarios; la guía explica los valores no obvios.
+- `docs/guides/` y `docs/references/`: procedimientos, porqué y límites. `docs/research/` es historia: no son instrucciones vigentes ni se reescribe como contrato actual.
+- `tests/`: comprueban las skills y `skills.sh.json`.
 
-## Trabajo y verificación
+## Límites
 
-El workflow tiene una sola fuente: [orchestrator](stack/skills/engineering/orchestrator/SKILL.md). Specs formales en `work/{nombre}/tasks/NN.md`, PRD para alcance y plan como único tablero; Engram para historia/decisiones. Implementer posee producción/pruebas y aplica simplificaciones; simplifier siempre lector. Verificación proporcional en [testing](docs/references/testing.md).
+- **Repo público:** ni rutas absolutas de usuario, ni credenciales, ni secciones propias de una máquina, tampoco en ejemplos, dossiers o reportes. Tampoco los modelos o proveedores de una configuración personal; `docs/research/` puede nombrarlos como historia. Las rutas se escriben con `~` y los ejemplos usan marcadores como `<ruta-del-repo>`. En `docs/research/` no entran binarios ni transcripciones.
+- **Sin instalador:** no se añaden CLI, scripts de instalación ni actualización de runtimes. skills.sh es el único canal de las skills; Engram y Browse se instalan con sus comandos oficiales.
+- **Configuración real:** al aplicar un cambio, copia previa y fusión que preserve lo ajeno. Un valor real que difiere del canon no se pisa: se informa. No se tocan memorias, datos de Engram, vaults ni credenciales.
+- **Nada de prometer protecciones:** ninguna configuración de aquí es un sandbox ([límites](docs/references/runtime-limits.md)).
+- **Skills ajenas:** no se instalan ni se mantienen. Se puede adaptar material de código abierto en skills propias, con su `NOTICE.md` o `LICENSE.txt`, según el caso. Solo una skill que ya divergió por completo de su origen deja de llevarlo, y lo decide Jorge (hoy, `creative-director`).
 
-Pendientes: bugs y mejoras sin desarrollar van a issues de GitHub. `work/` es local y fuera de git: tareas pequeñas en `work/README.md` y tareas grandes (PRD, plan, tasks) en `work/{nombre}/`, con el número de su issue en la cabecera. Al terminar se borran. Regla completa en el `AGENTS.md` de la carpeta superior (`JorgeX Tech`).
+## Trabajo
 
-Usar un worktree para trabajo no trivial, dentro de `worktrees/` de la raíz comprobada con Git y excluido localmente; también valen los worktrees nativos del runtime. No sobrescribir trabajo ni usar Git destructivo sin autorización. Mantener PR draft mientras cambia; Ready al final de implementación, verificación y revisión pertinente. Verificar checks requeridos y SHA candidato antes de integrar. Commit/push según autorización del encargo; merge siempre por orden explícita.
+- El flujo de desarrollo tiene una sola fuente: [orchestrator](stack/skills/engineering/orchestrator/SKILL.md).
+- Los bugs y mejoras sin desarrollar van a issues de GitHub. `work/` es local y está fuera de git: lo pequeño en `work/README.md` y lo grande en `work/{nombre}/` (PRD, plan y tasks), con el número de su issue en la cabecera. Se borra al terminar.
+- El trabajo no trivial va en un worktree dentro de `worktrees/`. El clon principal se queda en `main`, porque las instalaciones enlazadas leen de él.
+- Commit y push, según el encargo; merge, solo por orden explícita. La PR sigue en borrador mientras cambia y pasa a Ready tras implementar, verificar y revisar. Antes de integrar, los checks requeridos deben estar en verde sobre el SHA candidato.
+- Código, skills, instrucciones globales y `README.md` en inglés; el resto de la documentación y la comunicación, en español.
 
-**pnpm siempre.** Requisitos en `package.json`; verificar la toolchain preparada antes de aislar HOME y no instalar ni cambiar herramientas implícitamente. Comandos reales:
+## Verificación
+
+Siempre pnpm, con la versión que fija `package.json`. No hay build, typecheck ni lint.
 
 ```text
 pnpm install --frozen-lockfile
@@ -38,10 +36,4 @@ pnpm exec vitest run tests/<archivo>.test.ts
 pnpm test
 ```
 
-No hay build, typecheck ni lint: los tests leen `stack/skills/**/SKILL.md` y `skills.sh.json` directamente con Vitest. Mantener la validación de frontmatter (YAML válido y descripción de 1024 caracteres como máximo) y las comprobaciones de agrupación, invocación manual y roles portables. Antes de temporales o procesos: teardown automático, plazos acotados y almacenamiento adecuado fuera del repo para HOME/stage; detener solo procesos propios y verificar cleanup, también al fallar. No simular checks verdes.
-
-## CI y publicación
-
-`Quality gate` verifica solo `pnpm install --frozen-lockfile` y `pnpm test`, con actions fijadas por SHA y checkout sin credenciales. El paquete `jorgex-stack` de npm está deprecado y no hay publicación nueva; la fuente de verdad es este repositorio. No editar pins ajenos ni publicar manualmente sin autorización.
-
-Código/identificadores y `README.md` en inglés; resto de documentación y comunicación en español. KISS, YAGNI y lean-code antes de código significativo. Verificar APIs y rutas contra fuentes reales, no inventar contratos ni prometer enforcement de permisos. Cero secretos en código, ejemplos, documentación, logs y reportes. [Referencias](README.md#references).
+El check `Quality gate` ejecuta solo la instalación congelada y los tests, con las actions fijadas por SHA y un checkout sin credenciales; no cambies esos pins sin autorización. Qué protege cada test, en [testing](docs/references/testing.md). El paquete de npm está deprecado y no se publica nada.

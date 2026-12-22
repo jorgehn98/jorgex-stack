@@ -178,5 +178,5 @@ visual-director/
 ## 11. Estado al cierre y pendientes
 
 - **Cerrado el 2026-10-03**: arquitectura mínima (§3), fases (§4), brief (§5), métodos compartidos (§6), referencias con dueño (§7), referencias de herramientas (§8), propiedad y fronteras (§9) y dueño único por dato (§10).
-- **Materialización**: al cerrar este capítulo la skill nueva no existía. Después se implementó siguiendo esta estructura; su estado vive en el [README de la skill](../../../stack/skills/visual-director/README.md).
+- **Materialización**: al cerrar este capítulo la skill nueva no existía. Después se implementó siguiendo esta estructura; su estado vive en [la propia skill](../../../stack/skills/marketing/creative-director/SKILL.md).
 - **Sin verificar**: el vídeo final y el audio de CLODYSSEY, los renders de cualquier caso futuro y las métricas reales de cualquier entrega. La arquitectura está cerrada; la calidad se demuestra con piezas reales, no en este dossier.

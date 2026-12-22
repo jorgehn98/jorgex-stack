@@ -1,16 +1,15 @@
 ---
 name: to-spec
-description: Turn an agreed objective into a concise PRD, delivery plan and Markdown task specifications, for code or any other kind of work. Use before substantial implementation or when an approved scope changes materially.
+description: Write the PRD, delivery plan and task specifications of an agreed objective, for code or any other work. Use before substantial implementation or when an approved scope changes materially.
 ---
 
 # To Spec
 
-Turn an agreed objective into `work/{name}/` with a PRD, a plan and task specifications. The core is the same for any kind of work; the section *When the work changes code* keeps everything a code change needs. It applies task by task: a task that changes code carries it, one that does not omits it instead of inventing its content. Templates: [references/templates.md](references/templates.md).
+Turn an agreed objective into `work/{name}/` with a PRD, a plan and task specifications. The section *When the work changes code* applies task by task: a task that changes no code omits it instead of inventing its content. Templates: [references/templates.md](references/templates.md).
 
 ## Before writing
 
-- Synthesize the conversation and the findings that matter to the work —code findings, market or operational facts, prior decisions—; do not repeat an interview that already closed the decisions.
-- Investigate unresolved unknowns yourself. Ask only for material product decisions that remain.
+- Start from the decisions and findings already in the conversation; do not repeat the interview. Investigate the remaining unknowns yourself and ask only for material product decisions.
 - "Consider X" or "evaluate X" is a question, not a requirement: find who consumes it before specifying it.
 - `{name}` is one canonical kebab-case name shared by the work directory and, when the work changes code, by the branch and worktree.
 
@@ -28,13 +27,11 @@ Turn an agreed objective into `work/{name}/` with a PRD, a plan and task specifi
 - A task is an integrated, independently verifiable result, not a microphase such as a RED, test or GREEN step, a docs-only step, a single draft or a single asset.
 - Criteria are verifiable and specific: "the type includes X" or "the welcome email goes out within a minute of signup", not "the type is correct" or "the campaign works".
 - In a task, separate verified facts from assumptions, cite the source of what you copy and include only what is pertinent.
-- Prefer the smallest existing or simplest solution. State what disappears as well as what is added.
+- State what disappears as well as what is added.
 - Separate dependencies on other work from external prerequisites; do not assume an unpublished artifact or an unconfirmed commitment exists.
 - Mark an unresolved material decision as `[NEEDS CLARIFICATION: …]`. It stays visible and blocks approval of the affected work.
 
 ## When the work changes code
-
-These rules apply, exactly as written, to every task that changes code, including those inside mixed work. A task that changes no code omits them rather than inventing their content.
 
 - Plan the delivery of code changes in pull requests, each with its branch, worktree and base@SHA, and keep the bases and merge order compatible with the task dependencies.
 - Testing decision per behavior change: risk, existing protection, new behavior to protect, chosen seam and action (add, update, reuse or no new test) with its reason.
@@ -46,13 +43,11 @@ These rules apply, exactly as written, to every task that changes code, includin
 
 - Every requested outcome maps to a criterion, and every criterion to at least one task.
 - Every task has an owner, scope, files (areas, if it changes no code) and dependencies; when it changes code, also a complete testing decision and the browser flows of any user-facing behavior.
-- When tasks change code, PR bases and merge order are compatible with task dependencies.
-- Tasks and plans without code leave out the code-specific tables and headings instead of leaving them empty or filling them with invented content.
 - References resolve, and PRD, plan and tasks do not contradict each other.
-- No blank section was filled with a fabricated requirement.
+- No section was left empty or filled with an invented requirement.
 
 ## Limits
 
 - Present the plan for user approval.
 - Planning does not implement, publish, merge or authorize changes to a live system or installation.
-- Execution, tracking and cleanup belong to whoever executes the work; in code work, the orchestrator.
+- Execution, tracking and cleanup belong to whoever executes the work; in code work, `orchestrator`.

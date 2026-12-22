@@ -2,7 +2,7 @@
   "name": "jorgex-stack",
   "version": "2.21.1",
   "private": true,
-  "description": "Skills compartidas y configuración de referencia para Claude Code, Codex CLI, OpenCode v2 y Pi oficial",
+  "description": "Skills portables, instrucciones globales y configuración de referencia para OpenCode v2",
   "type": "module",
   "license": "MIT",
   "repository": {
