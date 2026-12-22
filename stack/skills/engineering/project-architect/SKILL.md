@@ -2,8 +2,6 @@
 name: project-architect
 description: "Decide a project's technical foundations before building it, or review existing ones. Use when starting a project, choosing stack, database, framework, hosting, auth or payments, asking whether a backend is needed, or checking whether an architecture makes sense. Not for implementing features, visual design or legal advice."
 compatibility: "For agents with access to project files. No specific tool is required."
-metadata:
-  version: "2.0.0-draft"
 ---
 
 # Project Architect
