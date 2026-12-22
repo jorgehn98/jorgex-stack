@@ -6,7 +6,7 @@ Fecha de esta primera consolidación: 2026-08-24.
 
 ## Cómo usar esta carpeta
 
-Este índice y el dossier son investigación/evidencia histórica, no contratos operativos. Los documentos conservan vocabulario y referencias de su época; no usar tiers, receipts, workflows o herramientas retiradas como instrucciones actuales. El [README del producto](../../README.md) y el [workflow canónico](../../stack/skills/orchestrator/SKILL.md) describen el uso vigente. Una propuesta requiere alcance/consumidor/autorización antes de implementarse; no instala herramientas por mencionarlas.
+Este índice y el dossier son investigación/evidencia histórica, no contratos operativos. Los documentos conservan vocabulario y referencias de su época; no usar tiers, receipts, workflows o herramientas retiradas como instrucciones actuales. El [README del producto](../../README.md) y el [workflow canónico](../../stack/skills/engineering/orchestrator/SKILL.md) describen el uso vigente. Una propuesta requiere alcance/consumidor/autorización antes de implementarse; no instala herramientas por mencionarlas.
 
 ## Documentos
 
