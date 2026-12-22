@@ -6,6 +6,7 @@ Prepares one page, and the site files at first launch, to be indexed, read and q
 
 - **Indexing.** Pages duplicated per ad segment get `noindex` or a canonical to the main page.
 - **AI training crawlers**: allow or block. It is the publisher's decision and separate from being cited.
+- **Google's AI features**: stay in or out of AI Overviews and AI Mode. It is set site-wide in Search Console, not in `robots.txt`.
 - **`llms.txt` and `/pricing.md`**: optional, only if someone will keep them current; a stale price file is worse than none.
 
 ## Page
@@ -24,7 +25,7 @@ Mark up only what is real and visible, reviews and ratings above all. Before add
 
 ## AI search: what to claim
 
-For AI Overviews and AI Mode, Google asks for no special markup, AI text files or separate content, and it ignores `llms.txt`; other agents may use it. Do not promise rankings or visibility percentages from AEO/GEO tools, and do not create a page per query variant: it can breach Google's scaled-content policy.
+Google asks for no special markup, AI text files, chunking or rewriting for AI Overviews and AI Mode, and Search ignores `llms.txt`; other agents may use it ([guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), checked 2026-12-22). Appearing there requires a page that is indexed and eligible for a snippet, so `nosnippet` keeps it out, and a site not excluded by the **Search generative AI control** in Search Console. Do not promise rankings or visibility percentages from AEO/GEO tools, and do not create a page per query variant: doing it to manipulate results breaches Google's scaled-content policy.
 
 If `llms.txt` exists, link it from a visible page or a `<link>` in the head; agents mostly arrive through links, not guessed paths.
 
@@ -33,7 +34,8 @@ If `llms.txt` exists, link it from a visible page or a `<link>` in the head; age
 - Start from `User-agent: *` with `Allow: /`. An allowlist of named agents silently excludes everyone nobody listed.
 - Add a named group only for a deliberate exception. A named group **replaces** the `*` rules for that bot, so re-read the existing group before touching it.
 - Search and citation: `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `meta-webindexer`. Blocking these does cost citations.
-- Training: `GPTBot`, `ClaudeBot`, `Google-Extended`, `meta-externalagent`. Blocking these is not blocking citations, and `Google-Extended` does not affect Google Search.
+- Training: `GPTBot`, `ClaudeBot`, `meta-externalagent`. Blocking these is not blocking citations.
+- `Google-Extended` covers Gemini training **and** grounding outside Search, so blocking it can cost links in the Gemini app. It does not affect Google Search, AI Overviews or AI Mode ([controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls), checked 2026-12-22).
 - Fetches on user request (`ChatGPT-User`, `Claude-User`, `Perplexity-User`) may ignore `robots.txt`.
 - Keep `facebookexternalhit`: it builds the preview when someone shares the URL.
 - **The WAF or CDN is a separate gate.** It can block a crawler that `robots.txt` allows, often by default and without anyone having decided it. Apply the same policy there, and throttle with 429 and `Retry-After`, not a challenge page.
@@ -41,8 +43,14 @@ If `llms.txt` exists, link it from a visible page or a `<link>` in the head; age
 
 ## Checks
 
-- **Blocking**: 200 with no `noindex` in meta or `X-Robots-Tag` (unless deliberate), not blocked by `robots.txt`; correct canonical and a single URL version; key content in the served HTML.
-- **High**: title, H1 and description aligned; sitemap lists only canonical indexable URLs and `robots.txt` references it; crawler policy deliberate; allowed crawlers get 200 without a challenge (`curl -A` with each user agent, plus a look at the WAF rule, since real bots are also checked by IP).
+On staging the deliberate `noindex` or password is expected: check that it comes from the environment and will not ship.
+
+- **Blocking**: 200 and no `noindex` in the production configuration (unless deliberate), not blocked by `robots.txt`; correct canonical; key content in the served HTML.
+- **High**: title, H1 and description aligned; sitemap lists only canonical indexable URLs and `robots.txt` references it; crawler policy deliberate.
 - **Medium**: schema valid and matching the visible page; missing paths return 404; three internal links; crawler names dated; sharing preview.
 
-**Pending until later phases**, not part of this gate: Core Web Vitals (phase 6: field p75 LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1) and, once the URL is public, Search Console inspection, Bing Webmaster Tools and the **paste test**: give the URL to an assistant that browses and ask what plans and prices it has; if it fails, agents cannot read the price.
+**Pending until phase 6**, not part of this gate:
+
+- Core Web Vitals (field p75 LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1).
+- On the public URL: a single host, protocol and slash variant; allowed crawlers get 200 without a challenge (`curl -A` with each user agent, plus a look at the WAF rule, since real bots are also checked by IP); Search Console inspection and its generative AI control matching the decision; Bing Webmaster Tools.
+- The **paste test**: give the public URL to an assistant that browses and ask what plans and prices it has; if it fails, agents cannot read the price.

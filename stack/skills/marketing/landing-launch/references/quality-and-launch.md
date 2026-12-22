@@ -26,6 +26,7 @@ Target WCAG 2.2 AA. Automated tools find only part of the failures, and miss mos
 - Final copy with no `[NEED`, lorem, "TBD" or test prices; real contact details; no broken links; legal pages linked.
 - The capture, consent and indexing checks of the earlier phases repeated on the deployed build.
 - **Staging is `noindex` or behind a password, and production is not.** Canonical, sitemap and `robots.txt` point to production.
+- The legal drafts have been through legal review.
 - If it replaces a page: 301 map tested with a sample of old URLs.
 - No secrets in client JS or the repo, and no dependency with a known serious vulnerability.
 - Real phone, Safari and the in-app browsers of the networks that will send traffic; sharing preview; useful 404.
@@ -36,10 +37,10 @@ Target WCAG 2.2 AA. Automated tools find only part of the failures, and miss mos
 
 ## At launch and after
 
-1. Deploy redirects together with the page. Check status, title, canonical and **no `noindex` in production**.
+1. Deploy redirects together with the page. Check status, title, canonical, a single host and slash variant and **no `noindex` in production**, and that the crawlers you allow pass the WAF.
 2. Submit a real form: it reaches every destination and the conversion appears once.
 3. Repeat quickly the speed, keyboard and consent checks: CDN, cache and real scripts change results.
-4. Submit the sitemap to Search Console and Bing; request indexing once; run the paste test if the page shows a price.
+4. Submit the sitemap to Search Console and Bing; inspect the URL, request indexing once and set the generative AI control as decided; run the paste test if the page shows a price.
 5. First two weeks: 404s and indexing daily, then weekly; the full flow again at 2-3 days and at one week; traffic and conversions per page against the previous period; platform conversions against the server record.
 6. Monthly: field metrics, broken links, certificate and domain expiry, form errors, new scripts and consent. Quarterly: visible dates, figures and prices, the policy against real processing, the volatile legal sources, and a site-wide technical pass with `organic-growth` if installed.
 
@@ -58,4 +59,4 @@ An A/B test needs, per variant at 95% confidence and 80% power, roughly `16 × p
 
 ## Gate
 
-**To publish**: lab metrics within threshold and no regression against the baseline, manual accessibility without blockers, the list above complete with evidence, rollback rehearsed, alerts and field measurement configured. **To call it launched**: production checks passed, field measurement receiving data or its traffic limitation stated, and a named owner for the first two weeks. Field results stay pending until real visits arrive.
+**To publish**: lab metrics within threshold and no regression against the baseline, manual accessibility without blockers, the *Before publishing* list complete with evidence, rollback rehearsed, alerts and field measurement configured. **To call it launched**: production checks passed, field measurement receiving data or its traffic limitation stated, and a named owner for the first two weeks. Field results stay pending until real visits arrive.
