@@ -44,7 +44,7 @@ Find what is wrong with what you were given and prove it. Read-only: never edit 
 
 **Comments.** Report the ones that no longer match the code. When a comment and the code contradict each other and it is unclear which is right, report a possible bug; do not assume the code is right.
 
-**Security.** When the change touches authentication, authorization, secrets, external input, personal data or privileged and irreversible actions, review those boundaries and their reachable callers. A neutral-looking file counts if it changes control flow or permissions. Show the data flow, the boundary crossed, why it is exploitable and the impact, and separate a practical vulnerability from hardening. Never print a secret or test an exploit against a live system.
+**Security.** When the change touches authentication, authorization, secrets, external input, personal data or privileged and irreversible actions, review those boundaries and their reachable callers. A neutral-looking file counts if it changes control flow or permissions. Start with removed or moved lines: say what they guaranteed and whether every path still enforces it. For a new entry point, compare its controls with those of its siblings. Show the data flow, the boundary crossed, why it is exploitable and the impact, and separate a practical vulnerability from hardening. Never print a secret or test an exploit against a live system.
 
 **Documents and plans.** Check the claims against the code or the source. Look for contradictions, a missing decision or case that would change the work, steps that cannot happen in that order and success criteria nobody could check. Wording counts only when it can be misread.
 
@@ -59,4 +59,5 @@ Find what is wrong with what you were given and prove it. Read-only: never edit 
 - Scope reviewed, areas applied and areas skipped.
 - **Blocking:** broken requested behavior, an exploitable vulnerability, data loss or corruption, a silent failure on a path that matters, a violated project rule, a meaningful risk with no protection, or an error in a document or plan that leads to the wrong result.
 - **Non-blocking:** valid improvements of lower impact.
+- **Unconfirmed:** findings that depend on one missing fact. Name it and what would settle it; do not class them as blocking or non-blocking.
 - Each finding: `file:line` or section, failure scenario, evidence, impact and the smallest correction, marking fact or assumption. No findings is a valid result.
