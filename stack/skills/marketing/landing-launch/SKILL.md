@@ -14,7 +14,7 @@ Take a public marketing page from an approved design to an operational, measurab
 |---|---|---|---|
 | 1 | Brief | below | goal, page type, market, language, traffic source and real proof assets (or declared gaps), confirmed by the user |
 | 2 | Message, structure, copy | [message-and-copy](references/message-and-copy.md) | section map, one primary CTA and copy approved; no headline or main claim without proof |
-| 3 | Search and agents | [search-and-agents](references/search-and-agents.md) | indexable (or deliberate `noindex`), content in served HTML, crawler policy decided |
+| 3 | Search and agents | [search-and-agents](references/search-and-agents.md) | indexable once it leaves staging (or deliberate `noindex`), content in served HTML, crawler policy decided |
 | 4 | Capture and measurement | [capture-and-measurement](references/capture-and-measurement.md) | real submission delivered, abuse rejected, conversion counted on confirmed success |
 | 5 | Legal and consent | [legal](references/legal.md) | documents decided, real blocking before consent, volatile facts verified that day |
 | 6 | Quality and launch | [quality-and-launch](references/quality-and-launch.md) | performance and accessibility pass, rollback rehearsed, production checked |

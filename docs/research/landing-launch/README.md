@@ -47,7 +47,8 @@ Correcciones hechas en la skill, que prevalecen sobre los capítulos:
 - **Puertas imposibles en orden.** SEO pedía Core Web Vitals, captación pedía el consentimiento legal, analítica pedía probar un banner aún sin construir y rendimiento pedía RUM activo antes de lanzar. Cada puerta exige ahora solo lo que ya puede existir y lo demás se anota como pendiente de su fase.
 - **Muestra de un test A/B.** Escala con 1/d²: una mejora del 50 % necesita cerca de 1/100 de la muestra de una del 5 %, no 1/10.
 - **FAQ en Google.** Los resultados enriquecidos dejaron de mostrarse en mayo de 2026 ([registro de cambios de Google](https://developers.google.com/search/updates)).
-- **Chile.** La Ley 21.855, publicada el 23 de noviembre de 2026, fija la entrada en vigencia de la Ley 21.719 en el 15 de octubre de 2027 ([BCN](https://www.bcn.cl/leychile/navegar?idNorma=1230520), [Diario Oficial](https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf)).
+- **Mercados.** La skill desarrolla solo UE y España. Para cualquier otro país da una regla corta: comprobar la norma en su fuente oficial el mismo día y, mientras tanto, banner y bloqueo previo por defecto. El detalle de Reino Unido, Estados Unidos y Latinoamérica queda solo en este dossier, con la fecha de su verificación.
+- **IA de Google.** La inclusión en AI Overviews y AI Mode se controla en Search Console; `Google-Extended` cubre el entrenamiento y el uso de contenido en Gemini fuera de Search ([controles](https://developers.google.com/search/docs/fundamentals/gen-ai-controls), 2026-12-22).
 - **Referencia de accesibilidad:** [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
 ## Qué se descartó y por qué
