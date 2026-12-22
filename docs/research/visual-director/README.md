@@ -11,23 +11,27 @@ Este dossier no lleva la versión ni el estado de la skill: el historial está e
 - **Fuentes.** Cada afirmación externa cita un código (V01, W03, AS02…) registrado en [fuentes.md](fuentes.md) con su enlace, fecha, SHA cuando aplica, y qué evidencia aporta y cuál no.
 - **Material fuente.** El material de terceros analizado y el de las rondas de evaluación no forman parte de este repositorio. No se añade aquí material de terceros, binarios, transcripciones ni rutas personales.
 
-## De la skill al dossier
+## Por qué la skill es ahora breve
 
-Para mejorar una referencia de la skill, empieza por los capítulos que la sustentan. La correspondencia es orientativa.
+En diciembre de 2026 se redujo a un solo `SKILL.md`. En una prueba pequeña con un mismo encargo, la versión con guías no dio mejores páginas que trabajar sin skill. No es una prueba concluyente: fue un solo encargo y el juicio fue subjetivo. La skill aporta ahora la conversación con el usuario, las ideas y los frenos, y deja el oficio de diseño al modelo. Las guías retiradas están en el historial de Git de `stack/skills/marketing/creative-director/references/`.
 
-| Referencia de la skill | Capítulos |
+## Capítulos por tema
+
+La correspondencia es orientativa.
+
+| Tema | Capítulos |
 | --- | --- |
-| `SKILL.md` (lecturas obligatorias, fases, fronteras) | [00](00-encargo-y-arquitectura.md), [04](04-conversacion-autonomia-y-revision.md), [05](05-herramientas-y-conectores.md) |
-| `direction.md`, `composition-families.md` | [10](10-criterio-artistico-y-taste.md), [19](19-direccion-creativa-prototipos-y-critica.md), [23](23-impeccable-extraccion-2026-11.md), [24](24-cifras-de-estudios.md) |
-| `system.md` | [01](01-video-metodos-y-pipelines.md), [03](03-web-narrativa-cro-y-motion.md), [09](09-brand-kit-evolutivo.md), [14](14-remotion-hyperframes-transcripcion-y-limites.md), [15](15-marca-portable-y-grafica-fija.md), [24](24-cifras-de-estudios.md) |
-| `web.md` | [03](03-web-narrativa-cro-y-motion.md), [17](17-casos-web-narrativos-y-cro.md), [21](21-web-interfaces-estados-y-experiencia.md), [24](24-cifras-de-estudios.md) |
-| `product-ui.md` | [21](21-web-interfaces-estados-y-experiencia.md), [24](24-cifras-de-estudios.md) |
-| `imagery.md` (incluye generación) | [02](02-video-herramientas-y-evidencia.md), [20](20-generacion-controlada-y-referencias.md), [22](22-grafica-composicion-y-assets.md), [24](24-cifras-de-estudios.md) |
-| `video.md` (incluye edición y audio) | [01](01-video-metodos-y-pipelines.md), [02](02-video-herramientas-y-evidencia.md), [06](06-clodyssey-aprendizajes.md), [08](08-edicion-y-transcripcion.md), [12](12-transcripcion-precision-y-silencios.md), [13](13-edicion-multimodal-y-flujos-reales.md), [14](14-remotion-hyperframes-transcripcion-y-limites.md), [16](16-acabado-audiovisual-y-entrega-editable.md) |
-| `explanatory-figures.md` | [22](22-grafica-composicion-y-assets.md), [24](24-cifras-de-estudios.md) |
-| `review.md` | [07](07-validacion-y-decisiones-pendientes.md), [10](10-criterio-artistico-y-taste.md), [15](15-marca-portable-y-grafica-fija.md), [19](19-direccion-creativa-prototipos-y-critica.md), [22](22-grafica-composicion-y-assets.md), [23](23-impeccable-extraccion-2026-11.md) |
+| Conversación, fases y fronteras | [00](00-encargo-y-arquitectura.md), [04](04-conversacion-autonomia-y-revision.md), [05](05-herramientas-y-conectores.md) |
+| Dirección y composición | [10](10-criterio-artistico-y-taste.md), [19](19-direccion-creativa-prototipos-y-critica.md), [23](23-impeccable-extraccion-2026-11.md), [24](24-cifras-de-estudios.md) |
+| Sistema visual y movimiento | [01](01-video-metodos-y-pipelines.md), [03](03-web-narrativa-cro-y-motion.md), [09](09-brand-kit-evolutivo.md), [14](14-remotion-hyperframes-transcripcion-y-limites.md), [15](15-marca-portable-y-grafica-fija.md), [24](24-cifras-de-estudios.md) |
+| Web | [03](03-web-narrativa-cro-y-motion.md), [17](17-casos-web-narrativos-y-cro.md), [21](21-web-interfaces-estados-y-experiencia.md), [24](24-cifras-de-estudios.md) |
+| Interfaz de producto | [21](21-web-interfaces-estados-y-experiencia.md), [24](24-cifras-de-estudios.md) |
+| Imagen y generación | [02](02-video-herramientas-y-evidencia.md), [20](20-generacion-controlada-y-referencias.md), [22](22-grafica-composicion-y-assets.md), [24](24-cifras-de-estudios.md) |
+| Vídeo, edición y audio | [01](01-video-metodos-y-pipelines.md), [02](02-video-herramientas-y-evidencia.md), [06](06-clodyssey-aprendizajes.md), [08](08-edicion-y-transcripcion.md), [12](12-transcripcion-precision-y-silencios.md), [13](13-edicion-multimodal-y-flujos-reales.md), [14](14-remotion-hyperframes-transcripcion-y-limites.md), [16](16-acabado-audiovisual-y-entrega-editable.md) |
+| Figuras explicativas | [22](22-grafica-composicion-y-assets.md), [24](24-cifras-de-estudios.md) |
+| Revisión | [07](07-validacion-y-decisiones-pendientes.md), [10](10-criterio-artistico-y-taste.md), [15](15-marca-portable-y-grafica-fija.md), [19](19-direccion-creativa-prototipos-y-critica.md), [22](22-grafica-composicion-y-assets.md), [23](23-impeccable-extraccion-2026-11.md) |
 
-Los capítulos nombran a veces las referencias anteriores a la reorganización de diciembre de 2026 (`good-design.md`, `quality-bar.md`, `video-routing.md`…); son historia y no se reescriben.
+Los capítulos nombran referencias que la skill ya no tiene (`good-design.md`, `quality-bar.md`, `video-routing.md`…); son historia y no se reescriben.
 
 ## Capítulos
 

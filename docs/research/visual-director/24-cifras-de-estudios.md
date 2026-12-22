@@ -4,7 +4,7 @@
 
 ## 1. Por qué salieron de la skill
 
-Miden moda de galería tanto como calidad, las asociaciones no son causas y la skill construida sobre ellas no superó de media a una base sin skill. Sirven para calibrar sospechas, no como reglas. En la skill quedan los criterios que se sostienen sin la cifra y las trampas de implementación.
+Miden moda de galería tanto como calidad, las asociaciones no son causas y la skill construida sobre ellas no superó de media a una base sin skill. Sirven para calibrar sospechas, no como reglas.
 
 ## 2. Estudio de galerías (2026)
 
@@ -42,4 +42,4 @@ Unos 247 sitios de One Page Love y Awwwards, puntuados por modelos a partir de c
 
 ## 4. Animación y comprensión
 
-Tversky et al. (2002) no encontraron una ventaja fiable de la animación sobre una buena imagen fija para enseñar. La skill conserva la consecuencia: se anima cuando quien mira debe seguir un cambio.
+Tversky et al. (2002) no encontraron una ventaja fiable de la animación sobre una buena imagen fija para enseñar. Consecuencia práctica: animar cuando quien mira debe seguir un cambio.
