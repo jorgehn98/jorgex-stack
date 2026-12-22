@@ -1,102 +1,59 @@
 # Citation check
 
-Whether assistants name the brand can be measured. How precisely is the honest part.
+The output is a **log of what happened**, never a visibility score: models change under the same name, answers vary between runs, and locale shifts them. A score that moves because the model was updated is worse than none.
 
-Model versions change under the same name, answers vary between runs, and locale and personalization shift results. So the output is a **log of what happened** — prompt, model, date, verbatim answer — never a single "visibility score" that implies precision the data does not support. A score that moves because the model was updated, not because the site changed, is worse than no score.
+## What to record
 
-## The ladder
+Appearing is not one outcome:
 
-Appearing is not one outcome but five rungs. Each has different selection criteria and a different business meaning:
-
-| Rung | What it means | What governs it |
+| Level | Meaning | Governed by |
 |---|---|---|
-| **Read** | The model retrieved the page while building the answer, without citing it | Crawlability, parseable structure, relevance |
-| **Cited** | The page appears as a source in the answer | Usefulness of the content: structure, facts, clarity, freshness |
-| **Mentioned** | The brand is named in the answer text | Entity recognition and how the web talks about it |
-| **Recommended** | The brand is on the shortlist the buyer would consider | What reviews, press, communities and profiles say, mostly off the site |
-| **Recommended against** | The model names the product as one to avoid for that use case | Weak or contradictory third-party consensus, a real limitation, a stale claim |
+| **Read** | Retrieved but not cited. Visible only in server logs or when the engine shows its searches; otherwise leave it unknown | Crawlability, structure |
+| **Cited** | A page is a source of the answer | Facts, clarity, freshness |
+| **Mentioned** | The brand is named | Entity recognition |
+| **Recommended** | On the shortlist | Reviews, press, communities, mostly off the site |
+| **Recommended against** | Named as one to avoid | Weak consensus, a real limitation, a stale claim |
 
-Record the **tone** of the mention too: favorable, neutral, hedged or negative. A recommendation with a caveat is not the same outcome as a clean one, and being recommended against is an explicit rule-out, not an absence.
+Per run: date, exact prompt and set version, engine, model and version if shown, locale, level, tone (favorable, neutral, hedged, negative), competitors named, sources cited, and the **exact sentence** about the brand. Save it as JSONL or a table beside the prompt file, and do not summarize the quote away.
 
 ## Prompts
 
-Choose questions a buyer would actually type, never questions written to smuggle in the brand:
-
-- **Category**: "best CRM for small law firms"
-- **Comparison**: "Acme vs Rival"
-- **Problem**: "how do I invoice clients in euros as a freelancer"
-- **Language and market variants**: the same intent in each locale the site serves
-
-Keep 10–20 core prompts. More prompts do not fix noise; repeated runs do. Store them in a file beside the log so later runs stay comparable, and **version the set**: a version number plus a dated log of every addition, removal or reweighting. Never compare two periods that used different sets; recalculate on the prompts both share.
-
-Add two **controls**, which show whether the measurement itself drifted:
-
-- The brand name alone must always name the brand.
-- An unrelated category must never name it.
-
-If a control moves, the engine or the prompt set changed, not the site.
-
-Read results **by topic, not prompt by prompt**. "Best auth API", "SSO for a SaaS" and "SAML providers" are one topic; count how often the brand and each competitor appear across the topic. A competitor in 18 of 25 runs while the brand is in 4 is the finding; one prompt where both appeared once is noise.
-
-Include **multi-turn buying conversations**, not only single prompts. Commercial conversations rarely end after one turn: the opening prompt decides which sources get pulled, and the later turns decide who stays on the shortlist. Write one opening prompt and two or three realistic follow-ups (define the need, build a shortlist, compare, validate with "what do users complain about with X?", resolve migration risk, choose). Run the conversation in one session and record per turn whether the brand was mentioned, recommended, cited or dropped. The turn where it falls off is the gap.
+- 10-20 that a buyer would type, never written to smuggle in the brand: category, comparison and problem, in each locale served.
+- Two **controls**: the brand name alone must name the brand, and an unrelated category must not. If a control moves, the engine or the set changed, not the site.
+- **Version the set** and log every change. Compare periods only on the prompts both share.
+- Include one or two **buying conversations** in a single session: an opening question, then shortlist, comparison, complaints and migration. Record the turn where the brand drops off; that is the gap.
 
 ## Running
 
-Ask each question exactly as written, in a fresh context, in the target locale and language. Run each prompt 3–5 times per platform and report the rate with its sample size ("cited in 3 of 5 runs"), never a yes/no from one run. For every run record:
-
-| Field | Why |
-|---|---|
-| date | runs are only comparable over time |
-| prompt and portfolio version | verbatim, matching the prompt file |
-| model and version, if shown | the model changing is the main confounder |
-| level: read / cited / mentioned / recommended / recommended against | the rung, not a yes/no |
-| tone of the mention: favorable / neutral / hedged / negative | a caveat changes the outcome |
-| competitors named | shows who occupies the answer |
-| exact sentence mentioning the brand | the quote is the evidence |
-
-Save as JSONL or a table beside the prompt file. Do not summarize away the quote.
-
-## Where the cited sources come from
-
-Classify the sources the answer cites, not only whether the brand appears. The mix decides where the next hour goes:
-
-| Class | Examples | Where to act |
-|---|---|---|
-| Owned | The brand's site, docs, pricing, blog | The page that should own the fact |
-| Editorial | Trade press, independent reviews, newsletters, analysts, PR | Earned coverage, analyst and directory listings |
-| Community | Reddit, YouTube, LinkedIn, forums, review platforms, marketplaces | Profiles, reviews and participation in your own name |
-
-If owned sources dominate and the site lacks the fact, fix the page. If editorial dominates, pursue coverage. If community dominates, work the profiles. Do not average engines: they disagree, and a blended number hides opposite behaviour. Treat any citation-share figure as a dated snapshot; in Profound's July 2026 analysis of 11.84 billion citations, about 57% went to company-operated sites overall, 47% on ChatGPT and 69% on Gemini (vendor research from one setup).
-
-## Wrong answers
-
-Visibility counts whether the brand appears. Accuracy checks what the answer says when it does. Log the wrong claim instead of arguing with the answer:
-
-| Field | What goes in it |
-|---|---|
-| Claim | The sentence as the model wrote it |
-| Engine, prompt, date | So it can be reproduced |
-| Verdict | Accurate and current / accurate but incomplete / ambiguous / stale / false / subjective framing / unverifiable |
-| Severity | Critical (price, availability, compatibility, safety), high, medium, low |
-| Likely source | The page the claim probably came from: own page, docs, profile, forum, third party |
-| Fix | The owned page or profile that should state the truth |
-
-**Fix the source first.** State the correct fact, plainly and with a date, on the page that should own it (pricing, docs, changelog, comparison, help centre), then on the profiles (LinkedIn, directories, review platforms). Ask third parties only for factual corrections, with the correct fact and a source; never for removing fair criticism. Retest the same prompts with the same portfolio version after 4–8 weeks. Never promise that fixing a source changes the answer: models retrain and re-retrieve on their own schedule.
-
-Off limits: fabricated corrections, editing your own Wikipedia entry, and seeded forum posts.
+Ask verbatim, in a fresh context and the target locale, **3-5 times per engine**, and report the rate with its sample ("cited in 3 of 5"). One run proves nothing. Read results by topic, not prompt by prompt, and never average engines: they disagree and the blend hides it. Using the user's logged-in accounts or paid APIs needs their permission.
 
 ## Interpreting
 
-- **One run proves nothing.** Report the ratio over N runs and state N. If N is one, say one.
-- **"Mentioned" is not "recommended".** Being listed among ten tools and being the first suggestion are different business outcomes, and being recommended against is a third.
-- **Absence is the useful signal.** It points at the entity fact the assistant is missing: no pricing page, no integrations page, no clear statement of who the product is for. Cross-check the absence against the inventory before writing anything.
-- **Separate the causes before writing.** Not being cited is technical (the page cannot be crawled or parsed: see `technical.md`), comprehension (it reaches the page and describes it vaguely or wrongly: fix the page) or trust (it understands the product and does not pick it: that is external reputation, and more content does not fix it).
-- **Do not chase every absence.** Fix the ones that match a real buyer question. An assistant not naming the brand for an irrelevant query is not a gap.
+Separate the causes before writing anything:
 
-## What not to build yet
+- **Technical**: the page cannot be crawled or parsed.
+- **Comprehension**: it is read and described vaguely or wrongly. Fix the page that owns the fact.
+- **Trust**: it is understood and not chosen. That is external reputation; more content does not fix it.
 
-A dashboard with a composite score. Start with the log file. Automate it when a second person needs the data or when run history is long enough that a trend means something — not before.
+The sources cited say where to act: owned (fix the page), editorial (earn coverage) or community (profiles, reviews and participation in your own name). Ignore absences that match no real buyer question.
 
-A deliberately deferred provider script: when a runner is added, it should support whichever model APIs the project already has keys for, write one JSONL line per run, and never compute a score.
+## Wrong answers
 
-Sources: adapted and condensed from Marketing Skills by Corey Haines (MIT, revision 88c79f6): the `ai-seo` references on citations versus recommendations, answer accuracy, prompt portfolio and format volatility. The visibility ladder and the claim ledger are their framework, re-expressed. The Profound figure is vendor research and dated; verify it against your own log.
+Log each wrong claim: the sentence, engine, prompt and date; verdict (accurate but incomplete, ambiguous, stale, false, subjective, unverifiable); severity (critical for price, availability, compatibility and safety); likely source; and the page that should state the truth.
+
+**Fix the source first**: the owning page, plainly and with a date, then the profiles. Ask third parties only for factual corrections, with evidence, never for removing fair criticism. Retest the same prompts after 4-8 weeks, and never promise that the answer will change.
+
+Off limits: fabricated corrections, editing your own Wikipedia entry and seeded forum posts.
+
+## LinkedIn and YouTube
+
+Both are read as text, and which one an engine cites changes within months. Treat them as a portfolio around the owned site, measured with this same log.
+
+- Publish on the owned site first, then adapt: LinkedIn sets its own canonical, so a full republish competes with the original.
+- The first words of a post become its slug. Avoid Unicode bold and italic.
+- LinkedIn can apply `noindex` per crawler, and the author does not see it: request the URL as `Googlebot`, `bingbot` and `OAI-SearchBot` and read the meta tag and `X-Robots-Tag`.
+- On YouTube, correct the captions, title chapters as questions and say product and category names out loud; what appears only on a slide may never reach the transcript.
+
+## Automation
+
+Not until a second person needs the data or the history is long enough to show a trend. Then use the APIs the project already has keys for, one JSONL line per run, and no composite score.
