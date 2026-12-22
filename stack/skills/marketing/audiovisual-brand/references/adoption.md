@@ -1,9 +1,0 @@
-# Adopting an existing style
-
-Use when the brand's style was settled before this skill ran and now lives scattered across style notes, a studio's build sheet, logs and scripts. The skill still starts at framing; these steps rebuild the record the phases assume exists.
-
-1. **Read the record before writing anything.** Read the existing documents and list, by path, where each part of the style is stated today. Recover the conversation where the decisions were made from wherever the runtime stores it (ask the user which one if it is not obvious) and copy the user's messages verbatim to the work area, with index and date.
-2. **Rebuild `decisions.md` from that copy**: one entry per decision with the message's date, the surface and the user's words, extracted with a script rather than by hand. Note every non-literal reading and say it in the chat. A decision not found stays marked as not found until the user confirms it.
-3. **Map each surface from the evidence.** The user's own words over a real piece close the surface; without a sheet in this skill's format it is closed in the map but `validated: no`. A piece an agent accepted without asking the user, or a modality the user never checked, stays pending. Keep the brand's existing names for folders and states.
-4. **Deliver phases 0 and 1 as a draft**, marked as changing no current rule until the user confirms it. Ask only the blocking questions, each with a default; say plainly that the style already decided is not redone. Move nothing before the user confirms the destination, and write no placeholder sheets.
-5. **Ask the production side, read-only and without spending**, for an inventory of the kit by role and resolved path, with what proves parity with each approved piece, and for the split between style and construction in its own documents ([handoff](handoff.md), "Auditing a kit that already exists"). Use the channel it already works from and verify the reply on disk before recording it.
