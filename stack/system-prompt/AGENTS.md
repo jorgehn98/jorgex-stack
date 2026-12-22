@@ -59,6 +59,7 @@
 
 The skill the `browse` MCP provides covers how to drive it, logins and captchas included, and when to use `handoff`. These limits also apply:
 
+- Payments and passkeys always go to the user through `handoff`.
 - Ask before adopting a tab, profile or authenticated session you did not open, before running code (`eval`) in one, and before reading cookies or storage or transferring files. Your own tabs need no permission for `eval`.
 - Set `allowedOrigins` when opening a tab where you will type stored secrets, and never put credentials in code you execute.
 - Use credentials only if the user gave them to you or authorized their source, and never show them.

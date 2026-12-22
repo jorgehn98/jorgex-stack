@@ -56,9 +56,9 @@ Work directly when a handoff adds little. Otherwise launch the runtime's general
 ## Review
 
 - **When:** on the coherent candidate, while the PR is a draft and before Ready, not after each edit or commit. It does not replace tests or CI.
-- **Base:** the one the user chose or the PR's; failing both, the branch directly underneath, or ask. Never assume `main`. Run `git fetch` and diff `origin/<base>...<head>`. If the file list is far larger than the work, the base is wrong.
+- **Base:** the one the user chose or the PR's; failing both, the branch directly underneath, or ask. Never assume `main`. Run `git fetch` and diff `origin/<base>...<head>`. If the file list is far larger than the work, the base is wrong. If the candidate is the working tree, the diff includes modified and untracked files, and the brief says so.
 - **Who:** a fresh subagent that loads `reviewer`, never this conversation, which would not be independent. Give it what any reader gets, plus the scope and the main risk. Launch it yourself: a writing subagent cannot.
-- **High risk or large** (authentication, permissions, secrets, money, data integrity, a migration, a trust boundary, or roughly 500 source lines): N4, one model from each of two providers, in parallel with the same brief. Take them from the user's request, then the N4 line, and only without one from the runtime's model list. If there are not two usable providers, run one review and say so.
+- **High risk or large** (authentication, permissions, secrets, money, personal or legal data, data integrity, a migration, irreversible effects, a trust boundary, or roughly 500 source lines): N4, one model from each of two providers, in parallel with the same brief. Take them from the user's request, then the N4 line, and only without one from the runtime's model list. If there are not two usable providers, run one review and say so.
 - **Findings:** check each one against the code before ordering a fix, also when only one model raised it. The existing writer fixes the real blockers within scope; suggestions are optional.
 - **After fixes:** one second pass by the reviewer, limited to what was corrected and its surroundings, and stop. Repeat only while a real blocker remains; if fixes keep failing, reconsider the cause.
 

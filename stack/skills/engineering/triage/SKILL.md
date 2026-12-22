@@ -39,7 +39,7 @@ Turn an issue or PR into a decision. A PR is an issue with code attached: same c
 - **Fit:** does the diff solve the linked problem, and nothing more? Flag scope creep and unrelated changes.
 - **Quality:** correct, minimal, consistent with existing patterns, tests that protect real behavior, docs updated when behavior changes.
 - Run the relevant tests on the checked-out branch, under the rule in step 3.
-- For non-trivial or risky code, launch a fresh subagent told to load the skill `reviewer`, by that exact ID, with the skill tool; if you cannot launch one, recommend the review in the report.
+- For non-trivial or risky code, launch a fresh subagent told to load the skill `reviewer`, by that exact ID, with the skill tool, and give it the diff in a temporary file outside the repository plus the base and head SHAs; if you cannot launch one, recommend the review in the report.
 - A third-party PR also gets a look at new dependencies, install scripts, workflow changes and anything touching secrets.
 
 ## 6. Verdict

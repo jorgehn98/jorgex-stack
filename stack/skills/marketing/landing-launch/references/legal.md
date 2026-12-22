@@ -25,12 +25,12 @@ The rule that matters is usually that of the place where the **users** live, not
 | Privacy policy, plus a short notice next to the form | Any personal data collected |
 | Owner details (legal notice, imprint) | Economic activity; content depends on the country |
 | Cookie policy and banner | Storage that is not strictly necessary: required in the EU; elsewhere, by default until the local rule is confirmed |
-| Separate marketing consent and unsubscribe | Any commercial email |
+| Separate marketing consent and unsubscribe | Any commercial email or SMS |
 | Terms of sale and withdrawal | Only if the site sells (that pure lead capture stays out is an interpretation: confirm) |
 | Accessibility statement or duties | E-commerce to consumers in the EU, with exemptions (that pure lead capture stays out is an interpretation: confirm) |
 | Anything else the local rule adds | For example, the notice at collection and opt-out link of some US states |
 
-Whatever the market: testimonials and results real, with material connections disclosed; rights exercisable through a visible channel; unsubscribe in every commercial email; a processor contract with hosting, email, CRM, analytics and form providers, with the transfer mechanism checked; and a basic record of processing plus a procedure for rights requests and breaches, whose formal duty depends on size and country.
+Whatever the market: testimonials and results real, with material connections disclosed; rights exercisable through a visible channel; unsubscribe in every commercial email or SMS; a processor contract with hosting, email, CRM, analytics and form providers, with the transfer mechanism checked; and a basic record of processing plus a procedure for rights requests and breaches, whose formal duty depends on size and country.
 
 ## Consent mechanics
 
@@ -66,7 +66,7 @@ Whatever the market: testimonials and results real, with material connections di
 
 ## Checks
 
-- **Blocking**: with the banner untouched, no non-essential cookie, storage or tracking request where consent is required; a full privacy policy linked from the footer and the form.
+- **Blocking**: with the banner untouched, no non-essential cookie, storage or tracking request where consent is required or not yet confirmed; a full privacy policy linked from the footer and the form.
 - **High**: rejecting takes the same clicks as accepting; accept, reject and withdraw change what loads and persist; the policy matches the inventory; short notice next to the form; marketing box separate and unchecked; owner details complete; working unsubscribe; terms and withdrawal if the site sells.
 - **Medium**: consent record with date, text and version (submit with and without the box); embeds controlled before interaction; processor contracts; every volatile fact with its source and date.
 

@@ -53,7 +53,7 @@ An A/B test needs, per variant at 95% confidence and 80% power, roughly `16 × p
 
 ## Checks
 
-- **Blocking**: production without `noindex`; form delivered end to end in production; no tracking before consent where it is required; form usable by keyboard; very poor mobile performance.
+- **Blocking**: production without `noindex`; form delivered end to end in production; no tracking before consent where it is required or not yet confirmed; form usable by keyboard; very poor mobile performance.
 - **High**: metrics within threshold; LCP image early and not lazy; no shift from banner or media; third parties off the critical path; focus visible; errors announced; conversion once on confirmed success; redirects; HTTPS; rollback rehearsed and mail records noted.
 - **Medium**: security headers, also on 404; compression and cache; budget enforced; touch targets, contrast and reflow; uptime alert tested.
 
