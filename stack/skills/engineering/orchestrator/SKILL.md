@@ -14,7 +14,7 @@ Own the result: size the work, decide, delegate what pays off, verify it running
 - **Direct:** clear goal, known contract, bounded scope, enough verification. Agree on it and do it, without formal documents.
 - **Formal:** anything else. `to-spec` writes `work/{name}/` (PRD, plan, tasks) and the user approves the plan before implementation.
 - Size by risk, not by file count: configuration, permissions, publication and security can be high risk in few lines. If scope or uncertainty grows, promote to formal.
-- **A real fork** (several plausible approaches, a contract change, a migration, a costly reversal): have `to-spec` stop after the PRD and launch a fresh subagent with `second-opinion` and `analyst`, giving it the PRD and paths but not your preference. Settle the technical decisions, then finish plan and tasks.
+- **A real fork** (several plausible approaches, a contract change, a migration, a costly reversal): have `to-spec` stop after the PRD, then load `second-opinion` and follow it to launch the adviser, with the PRD and paths but not your preference. Settle the technical decisions, then finish plan and tasks.
 - A material scope change updates the PRD first, then plan and tasks, and needs approval of that change only.
 
 ## Decide
@@ -37,7 +37,7 @@ Work directly when a handoff adds little. Otherwise launch the runtime's general
 - **Levels:** N1 mechanical, N2 standard, N3 high, N4 maximum; delegated work without a role is N1. Take model and effort from the ladder in the user's global instructions, and never guess a model ID or effort name. Without a ladder the child inherits your model; say so once. When a level joins several models with `+`, use the first; the rest are for a high-risk review.
 - Give the child the outcome, files, closed decisions, expected verification and task path, not the conversation. Children do not subdelegate.
 - **One writer per worktree**, and that worktree is its only write root. Writers run in parallel only on different files. A writer owns its code and its tests. When it finishes, check that the main checkout is still clean.
-- **Readers** (`analyst`, `reviewer`, and `lean-code` when it reviews) do not edit or run Git or a shell. Write the diff and any history they need to a temporary file outside the repository and pass its path and the SHAs. That is an instruction, not a boundary: run `git status` after each one returns.
+- **Readers** (`analyst`, `reviewer`, and `lean-code` when it reviews) do not edit. `analyst` may read with the shell, Git and `gh`; the other two run none of them, so write the diff and any history they need to a temporary file outside the repository and pass its path and the SHAs. Read-only is an instruction, not a boundary: run `git status` after each one returns.
 - Reuse a worker for the same problem and start fresh for another. If one returns blocked or partial, keep what is safe and answer the question; do not restart an active writer.
 - On costly work, ask for an early observable result. If calls keep failing, change the scope, the tool or the hypothesis instead of repeating them.
 
