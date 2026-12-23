@@ -14,7 +14,7 @@ Own the result: size the work, decide, delegate what pays off, verify it running
 - **Direct:** clear goal, known contract, bounded scope, enough verification. Agree on it and do it, without formal documents.
 - **Formal:** anything else. `to-spec` writes `work/{name}/` (PRD, plan, tasks) and the user approves the plan before implementation.
 - Size by risk, not by file count: configuration, permissions, publication and security can be high risk in few lines. If scope or uncertainty grows, promote to formal.
-- **A real fork** (several plausible approaches, a contract change, a migration, a costly reversal): have `to-spec` stop after the PRD and launch a fresh subagent with `second-opinion` and `analyst`, giving it the PRD and paths but not your preference. Settle the technical decisions, then finish plan and tasks.
+- **A real fork** (several plausible approaches, a contract change, a migration, a costly reversal): have `to-spec` stop after the PRD, then load `second-opinion` and follow it to launch the adviser, with the PRD and paths but not your preference. Settle the technical decisions, then finish plan and tasks.
 - A material scope change updates the PRD first, then plan and tasks, and needs approval of that change only.
 
 ## Decide
