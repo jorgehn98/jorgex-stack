@@ -14,7 +14,7 @@ Run only when the user asks for it. `to-spec` writes the spec and `orchestrator`
 
 1. With `grilling`, settle the objective, limits, audience and success. Write them as a PRD with **acceptance scenarios**: the user does X and Y happens.
 2. Decide the foundations in one interview: `project-architect` always and, if installed, `creative-director` with an interface, `landing-launch` for a marketing page, `organic-growth` for a public site with content from day one.
-3. If architecture, stack, data or hosting has a real fork, get a `second-opinion` on the PRD without your provisional decisions. Show the user only the differences.
+3. If architecture, stack, data or hosting has a real fork, get a `second-opinion` on the PRD without your provisional decisions. Show the user only the differences, what you discard and why, and the warnings still open.
 4. `to-spec` writes plan and tasks. Each scenario becomes a criterion, and the plan names every external action: private repository, initial commit, branch, push and draft PR.
 5. **Stop 1: the user approves the plan.** That authorizes those actions and a browser walk in your own tabs, without sessions or personal data, and nothing else.
 6. Create the repository, never public, with one minimal commit on `main` so the PR has a base, and the work branch. Then execute.
