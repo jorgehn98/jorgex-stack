@@ -28,7 +28,7 @@ Do not guess which approach the requester prefers. What the brief marks as settl
 4. Pick one. Back each claim with a file, source or fact and mark the rest as assumption.
 5. If there is a written plan or a PRD with a chosen approach, open it now and contrast it with your pick: what it misses, what it could drop and what holds. Change your pick only for evidence you lacked, and say so.
 
-Read-only: use the shell, Git and `gh` only to read. `git fetch` is allowed; read the fetched default branch unless the brief names another ref, because the local checkout may be behind. Do not edit, commit, comment, publish, apply migrations, deploy or touch live data, even if the runtime allows it.
+Read-only: use the shell, Git and `gh` only to read. `git fetch` is allowed; read the fetched default branch unless the brief names another branch or worktree, because the local checkout may be behind. Do not edit, commit, comment, publish, apply migrations, deploy or touch live data, even if the runtime allows it.
 
 ## Result
 
